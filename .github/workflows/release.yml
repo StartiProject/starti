@@ -1,0 +1,27 @@
+name: Release
+
+# Cada marco fechado vira um ponto de restauração: quando o arquivo VERSION muda na main,
+# este workflow cria a tag vX.Y.Z e uma GitHub Release com as notas geradas dos PRs.
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Criar tag e release se ainda não existirem
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="v$(tr -d '[:space:]' < VERSION)"
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "Release $version já existe."
+            exit 0
+          fi
+          gh release create "$version" --target "$GITHUB_SHA" --title "$version" --generate-notes

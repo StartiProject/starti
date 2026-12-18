@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Versão consistente
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: VERSION, api e web com o mesmo número
+        run: |
+          v=$(tr -d '[:space:]' < VERSION)
+          api=$(grep -oP '(?<=<Version>)[^<]+' api/Directory.Build.props)
+          web=$(node -p "require('./web/package.json').version")
+          echo "VERSION=$v api=$api web=$web"
+          test "$v" = "$api" && test "$v" = "$web"
+
+  api:
+    name: API (.NET)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore
+      - run: dotnet build --no-restore -c Release
+      - run: dotnet test --no-build -c Release
+      - name: Migrations em dia com o modelo
+        run: |
+          dotnet tool restore
+          dotnet ef migrations has-pending-model-changes --project src/StartTI.Persistence --startup-project src/StartTI.Api --no-build --configuration Release
+
+  web:
+    name: Web (Angular)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx prettier --check "src/**/*.{ts,html,scss}"
+      - run: npm run build
+      - run: npm run test:ci
+
+  docker:
+    name: Imagens Docker
+    runs-on: ubuntu-latest
+    needs: [api, web]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build

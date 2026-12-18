@@ -1,0 +1,40 @@
+# Ambiente local completo: docker compose up --build
+# Web em http://localhost:8080 · API em http://localhost:5080 · Postgres em localhost:5432
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: startti
+      POSTGRES_USER: startti
+      POSTGRES_PASSWORD: startti
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U startti -d startti"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=db;Port=5432;Database=startti;Username=startti;Password=startti;Gss Encryption Mode=Disable
+      Database__ApplyMigrationsOnStartup: "true"
+    ports:
+      - "5080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  db-data:

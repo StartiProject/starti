@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StartTI.Api/StartTI.Api.csproj" />
+    <Project Path="src/StartTI.Application/StartTI.Application.csproj" />
+    <Project Path="src/StartTI.Domain/StartTI.Domain.csproj" />
+    <Project Path="src/StartTI.Infrastructure/StartTI.Infrastructure.csproj" />
+    <Project Path="src/StartTI.Persistence/StartTI.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StartTI.Api.Tests/StartTI.Api.Tests.csproj" />
+  </Folder>
+</Solution>

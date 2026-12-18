@@ -1,0 +1,23 @@
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Segredos e ambiente local: nunca versionar
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+
+# IDE / SO
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
