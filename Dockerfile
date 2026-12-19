@@ -3,7 +3,7 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Restaura primeiro, só com os .csproj, para aproveitar o cache de camadas.
-COPY Directory.Build.props StartTI.slnx ./
+COPY Directory.Build.props StartTI.slnx .editorconfig ./
 COPY src/StartTI.Domain/StartTI.Domain.csproj src/StartTI.Domain/
 COPY src/StartTI.Application/StartTI.Application.csproj src/StartTI.Application/
 COPY src/StartTI.Infrastructure/StartTI.Infrastructure.csproj src/StartTI.Infrastructure/
