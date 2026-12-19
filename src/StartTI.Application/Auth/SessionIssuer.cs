@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Options;
 using StartTI.Application.Abstractions;
 using StartTI.Domain.Users;
 
@@ -8,6 +9,7 @@ internal sealed class SessionIssuer(
     IAccessTokenService accessTokens,
     IRefreshTokenGenerator refreshTokens,
     IRefreshTokenRepository refreshTokenRepository,
+    IOptions<TermsOptions> terms,
     TimeProvider timeProvider)
 {
     public AuthResult StartSession(User user)
@@ -34,6 +36,6 @@ internal sealed class SessionIssuer(
             access.ExpiresAt,
             refreshValue,
             token.ExpiresAt,
-            new AuthenticatedUser(user.Id, user.Name, user.Email.Value));
+            AuthenticatedUser.From(user, terms.Value.CurrentVersion));
     }
 }

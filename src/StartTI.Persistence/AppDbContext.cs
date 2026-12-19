@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using StartTI.Domain.Auditing;
 using StartTI.Domain.Common;
+using StartTI.Domain.Diagnostics;
 using StartTI.Domain.Users;
 
 namespace StartTI.Persistence;
@@ -14,6 +15,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options, TimePro
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
 
     public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
+
+    public DbSet<DiagnosticAttempt> DiagnosticAttempts => Set<DiagnosticAttempt>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

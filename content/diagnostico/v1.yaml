@@ -1,0 +1,131 @@
+# Questionário do diagnóstico, versão 1 (ADR 0010).
+# Versão publicada não muda: para ajustar texto ou peso, crie v2.yaml e aponte Diagnostic:CurrentVersion para ela.
+# Perguntas de contexto (context) não pontuam; as demais distribuem pesos entre as dimensões.
+version: diagnostico-v1
+estimatedMinutes: 5
+
+dimensions:
+  - id: logica
+    name: Lógica
+    description: Você gosta de raciocinar passo a passo, entender como as coisas funcionam e resolver problemas.
+  - id: visual
+    name: Visual
+    description: Você repara na aparência e na facilidade de uso, e gosta de ver o resultado do trabalho na tela.
+  - id: pessoas
+    name: Pessoas
+    description: Você gosta de conversar, explicar e ajudar alguém a sair de um problema.
+  - id: dados
+    name: Dados
+    description: Você se interessa por números e padrões, e gosta de tirar conclusões a partir de informações.
+  - id: qualidade
+    name: Qualidade
+    description: Você é cuidadoso com detalhes, gosta de organização e de achar erros antes que virem problema.
+
+blocks:
+  - id: momento
+    title: Seu momento
+    description: Para o plano caber na sua rotina.
+    questions:
+      - id: situacao
+        text: Qual é o seu momento hoje?
+        type: choice
+        context: Momento
+        options:
+          - { id: estudando, text: Estou estudando }
+          - { id: outra-area, text: Trabalho em outra área }
+          - { id: procurando, text: Estou procurando trabalho }
+          - { id: outro, text: Outro momento }
+      - id: horas-semana
+        text: Quantas horas por semana você consegue estudar?
+        type: choice
+        context: Horas por semana
+        options:
+          - { id: ate-3, text: Até 3 horas }
+          - { id: 4-a-7, text: De 4 a 7 horas }
+          - { id: 8-a-14, text: De 8 a 14 horas }
+          - { id: 15-ou-mais, text: 15 horas ou mais }
+      - id: experiencia
+        text: Qual é a sua experiência com tecnologia?
+        type: choice
+        context: Experiência
+        options:
+          - { id: nenhuma, text: Nenhuma ainda }
+          - { id: cursos, text: Fiz cursos ou vi vídeos soltos }
+          - { id: projetos, text: Já fiz projetos pequenos }
+          - { id: perto, text: Já trabalhei perto da área }
+      - id: objetivo
+        text: O que você mais quer agora?
+        type: choice
+        context: Objetivo
+        options:
+          - { id: primeiro-emprego, text: Meu primeiro emprego na área }
+          - { id: mudar-carreira, text: Mudar de carreira }
+          - { id: descobrir, text: Descobrir se tecnologia combina comigo }
+          - { id: crescer, text: Crescer onde já estou }
+
+  - id: afinidades
+    title: Afinidades
+    description: Quanto você concorda com cada frase? Não há resposta certa.
+    questions:
+      - id: quebra-cabeca
+        text: Gosto de resolver quebra-cabeças e problemas de lógica.
+        type: scale
+        weights: { logica: 2 }
+      - id: visual-das-coisas
+        text: Reparo em cores, espaçamento e no visual das coisas.
+        type: scale
+        weights: { visual: 2 }
+      - id: achar-a-causa
+        text: Quando algo dá errado, gosto de testar até achar a causa.
+        type: scale
+        weights: { qualidade: 1, logica: 1 }
+      - id: ajudar-pessoas
+        text: Gosto de explicar coisas e ajudar pessoas a resolver problemas.
+        type: scale
+        weights: { pessoas: 2 }
+      - id: numeros-e-padroes
+        text: Gosto de planilhas, números e de descobrir padrões.
+        type: scale
+        weights: { dados: 2 }
+      - id: organizado-sem-erros
+        text: Fico satisfeito quando deixo algo organizado e sem erros.
+        type: scale
+        weights: { qualidade: 2 }
+      - id: resultado-na-tela
+        text: Prefiro ver o resultado do meu trabalho rápido, na tela.
+        type: scale
+        weights: { visual: 1 }
+      - id: partes-de-um-sistema
+        text: Gosto de entender como as partes de um sistema se conectam.
+        type: scale
+        weights: { logica: 1, dados: 1 }
+
+  - id: situacoes
+    title: Situações
+    description: Escolha o que mais parece com você.
+    questions:
+      - id: trabalho-em-grupo
+        text: Num trabalho em grupo, você costuma…
+        type: choice
+        options:
+          - { id: conferir, text: Conferir e organizar o que foi feito, weights: { qualidade: 2 } }
+          - { id: apresentacao, text: Montar a apresentação, weights: { visual: 2 } }
+          - { id: contas, text: Fazer as contas e as análises, weights: { dados: 2 } }
+          - { id: alinhar, text: Conversar com todo mundo e alinhar o time, weights: { pessoas: 2 } }
+      - id: app-travou
+        text: Um app trava no seu celular. Você…
+        type: choice
+        options:
+          - { id: causa, text: Tenta descobrir o que causou, weights: { logica: 2 } }
+          - { id: mais-simples, text: Pensa em como ele poderia ser mais simples, weights: { visual: 2 } }
+          - { id: explica, text: Procura ajuda e explica o problema com clareza, weights: { pessoas: 2 } }
+          - { id: anota, text: Anota quando acontece para ver se há um padrão, weights: { dados: 1, qualidade: 1 } }
+      - id: tarefa-interessante
+        text: Qual tarefa parece mais interessante?
+        type: choice
+        options:
+          - { id: tela, text: Criar uma tela fácil de usar, weights: { visual: 2 } }
+          - { id: relatorio, text: Descobrir num relatório por que as vendas caíram, weights: { dados: 2 } }
+          - { id: falhas, text: Achar falhas antes de um sistema ir ao ar, weights: { qualidade: 2 } }
+          - { id: ajudar, text: Ajudar alguém com um problema técnico, weights: { pessoas: 2 } }
+          - { id: automatizar, text: Automatizar uma tarefa repetitiva, weights: { logica: 2 } }

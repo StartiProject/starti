@@ -75,9 +75,10 @@ public sealed record RegisterRequest(string? Name, string? Email, string? Passwo
 
 public sealed record LoginRequest(string? Email, string? Password);
 
-public sealed record UserResponse(Guid Id, string Name, string Email)
+/// <summary><c>pendingTermsVersion</c> vem preenchido quando a pessoa precisa aceitar uma versão nova dos termos.</summary>
+public sealed record UserResponse(Guid Id, string Name, string Email, string? PendingTermsVersion)
 {
-    internal static UserResponse From(AuthenticatedUser user) => new(user.Id, user.Name, user.Email);
+    internal static UserResponse From(AuthenticatedUser user) => new(user.Id, user.Name, user.Email, user.PendingTermsVersion);
 }
 
 /// <summary>Sessão para o front. O token de renovação não aparece aqui: vai só no cookie HttpOnly.</summary>

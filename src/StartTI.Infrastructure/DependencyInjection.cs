@@ -1,8 +1,11 @@
 using System.Text;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using StartTI.Application.Abstractions;
+using StartTI.Application.Diagnostics;
 using StartTI.Infrastructure.Auth;
+using StartTI.Infrastructure.Content;
 
 namespace StartTI.Infrastructure;
 
@@ -21,6 +24,20 @@ public static class DependencyInjection
         services.AddSingleton<IAccessTokenService, JwtAccessTokenService>();
         services.AddSingleton<IPasswordHasher, PasswordHasherAdapter>();
         services.AddSingleton<IRefreshTokenGenerator, RefreshTokenGenerator>();
+
+        services.AddOptions<DiagnosticOptions>()
+            .Bind(configuration.GetSection(DiagnosticOptions.SectionName))
+            .Validate(o => !string.IsNullOrWhiteSpace(o.CurrentVersion), "Diagnostic:CurrentVersion é obrigatório.")
+            .ValidateOnStart();
+        services.AddSingleton<IQuestionnaireCatalog>(sp =>
+        {
+            var options = sp.GetRequiredService<IOptions<DiagnosticOptions>>().Value;
+            var directory = Path.IsPathRooted(options.ContentPath)
+                ? options.ContentPath
+                : Path.Combine(AppContext.BaseDirectory, options.ContentPath);
+            return YamlQuestionnaireCatalog.Load(directory, options.CurrentVersion);
+        });
+        services.AddHostedService<ContentWarmup>();
 
         return services;
     }
