@@ -8,6 +8,8 @@ public enum AuditEventType
     LoginFailed,
     Logout,
     RefreshReuseDetected,
+    DiagnosticStarted,
+    DiagnosticCompleted,
 }
 
 /// <summary>
