@@ -17,7 +17,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options, TimePro
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // pgvector é habilitado desde o início: a recomendação por RAG (Marco 3) guarda embeddings no próprio Postgres.
+        // pgvector é habilitado desde o início: a recomendação por RAG (Sprint 3) guarda embeddings no próprio Postgres.
         modelBuilder.HasPostgresExtension("vector");
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
     }
