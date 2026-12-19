@@ -15,6 +15,11 @@
     <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
   </ItemGroup>
 
+  <!-- Conteúdo curado (ADR 0010): copiado para a pasta da aplicação, local e na imagem Docker. -->
+  <ItemGroup>
+    <Content Include="..\..\..\content\**\*.yaml" LinkBase="content" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\StartTI.Application\StartTI.Application.csproj" />
     <ProjectReference Include="..\StartTI.Infrastructure\StartTI.Infrastructure.csproj" />
