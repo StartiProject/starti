@@ -7,7 +7,7 @@
 
 - **Logs** com Serilog, estruturados: texto legível em Development e JSON compacto nos outros ambientes.
   Um enricher (`SensitiveDataEnricher`) remove propriedades com senha, token, segredo, cookie ou autorização
-  e mascara e-mails (`d***@gmail.com`). `Email.ToString()` também devolve a forma mascarada.
+  e mascara e-mails (`a***@example.com`). `Email.ToString()` também devolve a forma mascarada.
 - **Auditoria** na tabela `audit_events`: cadastro, aceite dos termos (com a versão), login com sucesso e com falha,
   logout e reuso de token. Os detalhes ficam em `jsonb`.
 

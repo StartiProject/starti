@@ -12,7 +12,7 @@ public sealed class SensitiveDataEnricherTests
         var logEvent = new LogEvent(DateTimeOffset.UtcNow, LogEventLevel.Information, null, new MessageTemplateParser().Parse("x"),
         [
             new LogEventProperty("Password", new ScalarValue("senha123")),
-            new LogEventProperty("Email", new ScalarValue("diogo@gmail.com")),
+            new LogEventProperty("Email", new ScalarValue("ana@example.com")),
             new LogEventProperty("Request", new StructureValue(
             [
                 new LogEventProperty("Email", new ScalarValue("ana@example.com")),
@@ -24,7 +24,7 @@ public sealed class SensitiveDataEnricherTests
         new SensitiveDataEnricher().Enrich(logEvent, null!);
 
         Assert.False(logEvent.Properties.ContainsKey("Password"));
-        Assert.Equal("d***@gmail.com", ((ScalarValue)logEvent.Properties["Email"]).Value);
+        Assert.Equal("a***@example.com", ((ScalarValue)logEvent.Properties["Email"]).Value);
         var request = (StructureValue)logEvent.Properties["Request"];
         Assert.DoesNotContain(request.Properties, p => p.Name == "RefreshToken");
         Assert.Equal("a***@example.com", ((ScalarValue)request.Properties.Single(p => p.Name == "Email").Value).Value);

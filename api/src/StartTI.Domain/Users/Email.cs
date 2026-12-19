@@ -25,7 +25,7 @@ public sealed record Email
     /// <summary>Reconstrói a partir do banco, onde o valor já foi validado.</summary>
     public static Email FromTrusted(string value) => new(value);
 
-    /// <summary>E-mail mascarado para logs: d***@gmail.com.</summary>
+    /// <summary>E-mail mascarado para logs: a***@example.com.</summary>
     public string Masked()
     {
         var at = Value.IndexOf('@', StringComparison.Ordinal);
