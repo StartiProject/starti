@@ -9,7 +9,7 @@ Uma pasta por funcionalidade ou marco, com três arquivos:
 | Marco | Pasta | Versão |
 |---|---|---|
 | 0. App abre | [`marco-0`](marco-0) | 0.1.0 |
-| 1. Cadastro e login | a criar | 0.2.0 |
+| 1. Cadastro e login | [`marco-1`](marco-1) (aguardando aprovação) | 0.2.0 |
 | 2. Diagnóstico sem IA | a criar | 0.3.0 |
 | 3. Recomendação de trilhas | a criar | 0.4.0 |
 | 4. Camada de IA | a criar | 0.5.0 |
