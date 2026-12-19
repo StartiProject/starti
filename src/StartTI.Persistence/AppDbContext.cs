@@ -1,10 +1,20 @@
 using Microsoft.EntityFrameworkCore;
+using StartTI.Domain.Auditing;
 using StartTI.Domain.Common;
+using StartTI.Domain.Users;
 
 namespace StartTI.Persistence;
 
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options, TimeProvider timeProvider) : DbContext(options)
 {
+    public DbSet<User> Users => Set<User>();
+
+    public DbSet<Consent> Consents => Set<Consent>();
+
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+
+    public DbSet<AuditEvent> AuditEvents => Set<AuditEvent>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // pgvector é habilitado desde o início: a recomendação por RAG (Marco 3) guarda embeddings no próprio Postgres.
