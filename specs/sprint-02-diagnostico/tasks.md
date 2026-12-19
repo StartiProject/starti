@@ -43,5 +43,5 @@ Cada tarefa cabe numa sessão e termina com o CI verde. Entre parênteses, as us
 
 ## Fechamento
 
-- [ ] **T13. Fechar a sprint.** Versão 0.3.0, README, roadmap, matriz de stacks, review e retrospectiva.
+- [x] **T13. Fechar a sprint.** Versão 0.3.0, README, roadmap, matriz de stacks, review e retrospectiva.
   *Pronto quando:* o critério de aceite da sprint foi verificado no compose, num viewport de celular, com capturas.

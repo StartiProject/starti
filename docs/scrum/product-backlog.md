@@ -10,6 +10,12 @@ Sprint 5 (regra do doc de estratégia: nada fora do MVP antes da semana 12).
 - Login com Google.
 - Rate limiting próprio para o cadastro (hoje divide a política `login`).
 - Política de retenção da tabela `audit_events`.
+- A exclusão da conta precisa levar junto os diagnósticos (a FK já é em cascata).
+
+## Qualidade
+
+- Teste e2e com Playwright do fluxo principal (cadastro → diagnóstico em duas sessões → perfil) rodando no CI, contra
+  o `docker compose`. Vem do roteiro da demo da Sprint 2. **Refinar na Sprint 3.**
 
 ## Épicos do MVP
 

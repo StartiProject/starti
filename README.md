@@ -3,9 +3,20 @@
 Orientador de carreira em tecnologia com IA: descobre o perfil de quem quer entrar na área, indica de 1 a 3
 trilhas possíveis e acompanha a pessoa num plano prático de 30 dias.
 
-![Área logada da Sprint 1](docs/img/sprint-01-inicio.png)
+![Perfil da Sprint 2](docs/img/sprint-02-perfil.png)
 
-## Estado atual: Sprint 1 concluída (v0.2.0)
+## Estado atual: Sprint 2 concluída (v0.3.0)
+
+A pessoa responde a um diagnóstico de 15 perguntas em 3 etapas, pode parar e continuar depois (até em outro
+aparelho) e vê o próprio perfil em cinco dimensões, com as duas mais fortes explicadas. O questionário é conteúdo
+curado em YAML, versionado e validado no CI; as respostas ficam em `jsonb` com concorrência otimista, e o front usa
+NgRx SignalStore. Os termos subiram para a versão 2027-01, e quem aceitou a anterior aceita de novo antes de continuar.
+
+| Diagnóstico no celular | Perfil | Novo aceite dos termos |
+|---|---|---|
+| ![Etapa do diagnóstico](docs/img/sprint-02-diagnostico-etapa.png) | ![Perfil](docs/img/sprint-02-perfil.png) | ![Termos atualizados](docs/img/sprint-02-termos-atualizados.png) |
+
+### Sprint 1 (v0.2.0)
 
 Dá para criar conta, entrar e continuar logado. O cadastro registra o aceite dos termos (LGPD), a senha fica em hash,
 a sessão usa JWT curto com token de renovação em cookie `HttpOnly` (com rotação e detecção de reuso), o login tem
@@ -25,7 +36,7 @@ review e retrospectiva. Tudo em [`docs/scrum/`](docs/scrum) e [`specs/`](specs).
 |---|---|---|---|
 | 0 | A aplicação abre: estrutura, banco, CI | v0.1.0 | ✅ |
 | 1 | Cadastro e login reais, consentimento LGPD | v0.2.0 | ✅ |
-| 2 | Diagnóstico (sem IA) e perfil | v0.3.0 | ⏳ |
+| 2 | Diagnóstico (sem IA) e perfil | v0.3.0 | ✅ |
 | 3 | Recomendação de trilhas (regras → RAG) | v0.4.0 | ⏳ |
 | 4 | Camada de IA: explicação personalizada e conversa | v0.5.0 | ⏳ |
 | 5 | Plano de 30 dias, check-in e demo online | v0.6.0 | ⏳ |
@@ -35,7 +46,8 @@ review e retrospectiva. Tudo em [`docs/scrum/`](docs/scrum) e [`specs/`](specs).
 - **API:** .NET 10 (LTS), Clean Architecture, CQRS (mediador próprio + FluentValidation), EF Core, PostgreSQL + pgvector,
   JWT + refresh token em cookie, Serilog, rate limiting
 - **Testes:** xUnit, Testcontainers (Postgres real), Vitest
-- **Web:** Angular 22 com signals, `httpResource`, Angular Material, interceptors e guards funcionais
+- **Web:** Angular 22 com signals, NgRx SignalStore, `httpResource`, Angular Material, formulários dinâmicos, interceptors e guards funcionais
+- **Conteúdo:** questionário curado em YAML (YamlDotNet), versionado no Git e validado no CI
 - **Infra:** Docker Compose, nginx, GitHub Actions (CI e uma release por sprint)
 
 As decisões estão em [`docs/adr/`](docs/adr) e o mapa de stacks em [`docs/portfolio/matriz-de-stacks.md`](docs/portfolio/matriz-de-stacks.md).
