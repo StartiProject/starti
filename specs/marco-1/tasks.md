@@ -47,7 +47,7 @@ Entre parênteses, a história (H1–H6) que a tarefa atende.
 - [x] **T13. Telas de cadastro e de login.** Formulários reativos, mensagens de erro por campo e genéricas, resumo dos termos
   com link, botão desabilitado sem 18+ e aceite. Página estática com os termos (versão `2026-12`). *Pronto quando:*
   os testes cobrem as validações e o envio. (H1, H2, H3)
-- [ ] **T14. Área logada e cabeçalho.** `/inicio` com "Olá, {nome}" e o próximo passo desabilitado, cabeçalho com
+- [x] **T14. Área logada e cabeçalho.** `/inicio` com "Olá, {nome}" e o próximo passo desabilitado, cabeçalho com
   Entrar/Sair, sessão restaurada ao recarregar. *Pronto quando:* testado no `docker compose up`, com captura de tela no PR. (H4, H5)
 
 ## Fechamento
