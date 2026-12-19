@@ -7,7 +7,7 @@ Cada tarefa cabe numa sessão e termina com o CI verde. Entre parênteses, as us
 
 - [x] **T1. ADRs 0010 a 0012.** Conteúdo como código, respostas em `jsonb` com `xmin`, NgRx SignalStore.
   *Pronto quando:* os três arquivos estão em `docs/adr/` e a matriz de stacks aponta para eles.
-- [ ] **T2. Questionário v1 e catálogo.** `content/diagnostico/v1.yaml` com as 15 perguntas, `YamlQuestionnaireCatalog`,
+- [x] **T2. Questionário v1 e catálogo.** `content/diagnostico/v1.yaml` com as 15 perguntas, `YamlQuestionnaireCatalog`,
   validação na inicialização e contexto do build Docker na raiz (CI e compose juntos). *Pronto quando:* testes cobrem
   cada erro de validação e o arquivo real do repositório passa; `docker compose build` funciona. (US-12)
 

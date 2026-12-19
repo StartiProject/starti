@@ -27,7 +27,7 @@ blocks:
     title: Seu momento
     questions:
       - id: situacao
-        type: single          # contexto: não pontua
+        type: choice          # contexto: não pontua
         options: [...]
   - id: afinidades
     questions:
@@ -121,7 +121,7 @@ core/auth/        termsGuard: área logada exige termos em dia
 pages/start/      botão conforme o estado: começar, continuar ou ver perfil
 ```
 
-- Perguntas `scale` como 5 botões de opção com rótulos nas pontas; `single` como lista de opções. Tudo gerado a
+- Perguntas `scale` como 5 botões de opção com rótulos nas pontas; `choice` como lista de opções. Tudo gerado a
   partir do questionário vindo da API (formulário dinâmico), sem pergunta fixa no código.
 - Ao avançar um bloco, o store salva; em `409`, mostra "Este diagnóstico foi alterado em outra aba" e recarrega.
 - O perfil usa barras simples em CSS (sem biblioteca de gráficos), com o valor em texto para leitores de tela.
