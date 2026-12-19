@@ -34,7 +34,7 @@ Cada tarefa cabe numa sessão e termina com o CI verde. Entre parênteses, as us
 
 - [x] **T9. `DiagnosticStore` e API.** SignalStore com carregar, salvar bloco, conflito e concluir. *Pronto quando:*
   os testes cobrem salvar, retomar e `409`. (US-08, US-09)
-- [ ] **T10. Tela do diagnóstico.** Introdução, stepper por bloco, formulário gerado do questionário, validação,
+- [x] **T10. Tela do diagnóstico.** Introdução, stepper por bloco, formulário gerado do questionário, validação,
   voltar e concluir; layout de celular. *Pronto quando:* os testes cobrem pergunta faltando, voltar e conclusão. (US-07, US-08)
 - [ ] **T11. Perfil e área logada.** `/perfil`, refazer e botão da área logada por estado. *Pronto quando:* os testes
   cobrem os três estados e as barras com valor em texto. (US-10, US-11)
