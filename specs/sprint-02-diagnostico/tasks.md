@@ -36,7 +36,7 @@ Cada tarefa cabe numa sessão e termina com o CI verde. Entre parênteses, as us
   os testes cobrem salvar, retomar e `409`. (US-08, US-09)
 - [x] **T10. Tela do diagnóstico.** Introdução, stepper por bloco, formulário gerado do questionário, validação,
   voltar e concluir; layout de celular. *Pronto quando:* os testes cobrem pergunta faltando, voltar e conclusão. (US-07, US-08)
-- [ ] **T11. Perfil e área logada.** `/perfil`, refazer e botão da área logada por estado. *Pronto quando:* os testes
+- [x] **T11. Perfil e área logada.** `/perfil`, refazer e botão da área logada por estado. *Pronto quando:* os testes
   cobrem os três estados e as barras com valor em texto. (US-10, US-11)
 - [ ] **T12. Novo aceite dos termos.** Página de termos 2027-01, tela "o que mudou" e `termsGuard`. *Pronto quando:*
   os testes provam que o guard bloqueia a área logada até o aceite. (US-13)
