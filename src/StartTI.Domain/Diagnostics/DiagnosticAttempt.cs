@@ -55,6 +55,12 @@ public sealed class DiagnosticAttempt : Entity
 
     public DateTimeOffset? CompletedAt { get; private set; }
 
+    /// <summary>
+    /// Versão da linha no banco (o <c>xmin</c> do Postgres, ADR 0011). O cliente devolve a versão que carregou;
+    /// se outra aba salvou antes, as versões não batem e o salvamento é recusado.
+    /// </summary>
+    public uint Version { get; private set; }
+
     public static DiagnosticAttempt Start(Guid userId, Questionnaire questionnaire, DateTimeOffset now)
     {
         ArgumentNullException.ThrowIfNull(questionnaire);
