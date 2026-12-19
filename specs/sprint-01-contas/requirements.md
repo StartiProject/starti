@@ -63,7 +63,7 @@ Como responsável pelo produto, quero saber o que aconteceu com cada conta, sem 
 
 - Ficam registrados em banco: conta criada, termos aceitos, login com sucesso, login recusado, logout.
 - Cada registro tem tipo do evento, data, id do usuário (quando houver) e detalhes não sensíveis.
-- Os logs da aplicação são estruturados e não contêm senha, token nem e-mail completo (o e-mail aparece mascarado: `d***@gmail.com`).
+- Os logs da aplicação são estruturados e não contêm senha, token nem e-mail completo (o e-mail aparece mascarado: `a***@example.com`).
 
 ## Requisitos não funcionais
 
