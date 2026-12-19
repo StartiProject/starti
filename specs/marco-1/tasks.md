@@ -41,10 +41,10 @@ Entre parênteses, a história (H1–H6) que a tarefa atende.
 
 ## Front
 
-- [ ] **T12. Angular Material e `AuthService`.** Tema a partir dos tokens atuais, `AuthService` com signals, interceptor
+- [x] **T12. Angular Material e `AuthService`.** Tema a partir dos tokens atuais, `AuthService` com signals, interceptor
   com refresh único e guards. *Pronto quando:* os testes provam que dois `401` simultâneos disparam um só refresh e que o
   guard redireciona com `voltar`. (H4)
-- [ ] **T13. Telas de cadastro e de login.** Formulários reativos, mensagens de erro por campo e genéricas, resumo dos termos
+- [x] **T13. Telas de cadastro e de login.** Formulários reativos, mensagens de erro por campo e genéricas, resumo dos termos
   com link, botão desabilitado sem 18+ e aceite. Página estática com os termos (versão `2026-12`). *Pronto quando:*
   os testes cobrem as validações e o envio. (H1, H2, H3)
 - [ ] **T14. Área logada e cabeçalho.** `/inicio` com "Olá, {nome}" e o próximo passo desabilitado, cabeçalho com
