@@ -92,7 +92,7 @@ perguntas obrigatórias respondidas e valores válidos para a versão; ao conclu
 | `POST /api/diagnostic/attempts/{id}/complete` | Valida, calcula e grava o perfil | 200 / 400 (faltam respostas) |
 | `GET /api/profile` | Perfil do diagnóstico concluído mais recente | 200 / 404 |
 | `GET /api/me` | Passa a incluir `pendingTermsVersion` (null quando em dia) | 200 |
-| `POST /api/me/consents` | Aceita a versão atual dos termos | 204 / 400 |
+| `POST /api/me/consents` | Aceita a versão atual dos termos e devolve o usuário atualizado | 200 / 400 |
 
 Todas exigem login. Um usuário nunca lê nem altera o diagnóstico de outro (404, para não revelar que existe).
 Os pesos ficam só na API: o front não precisa deles, e expô-los ensinaria a "acertar" o perfil.

@@ -25,7 +25,7 @@ Cada tarefa cabe numa sessão e termina com o CI verde. Entre parênteses, as us
   conflito `409` e o 404 para outro usuário. (US-07, US-08, US-09, US-14)
 - [x] **T6. Concluir e perfil.** `POST complete`, `GET /api/profile`, refazer, auditoria `diagnostic_completed`.
   *Pronto quando:* os testes cobrem conclusão incompleta (400), perfil gravado e perfil do mais recente. (US-10, US-11, US-14)
-- [ ] **T7. Termos 2027-01.** `pendingTermsVersion` em `/api/me`, `POST /api/me/consents`, versão nova na configuração.
+- [x] **T7. Termos 2027-01.** `pendingTermsVersion` em `/api/me`, `POST /api/me/consents`, versão nova na configuração.
   *Pronto quando:* os testes cobrem usuário pendente, aceite registrado e cadastro já na versão nova. (US-13)
 - [ ] **T8. Métrica de conclusão.** `docs/metricas/conclusao-diagnostico.sql`. *Pronto quando:* um teste de integração
   roda a consulta sobre dados conhecidos e confere a taxa. (US-14)
