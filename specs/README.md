@@ -1,16 +1,14 @@
 # Specs
 
-Uma pasta por funcionalidade ou marco, com três arquivos:
+Uma pasta por sprint (`sprint-NN-tema`), escrita antes do código e aprovada na Sprint Planning:
 
-- `requirements.md`: o quê e os critérios de aceite
-- `design.md`: como
-- `tasks.md`: passos pequenos, cada um cabendo numa sessão de trabalho
+- `requirements.md`: Sprint Goal, user stories (US-NN) e critérios de aceite
+- `design.md`: como (decisões viram ADR)
+- `tasks.md`: Sprint Backlog, tarefas pequenas ligadas às user stories
 
-| Marco | Pasta | Versão |
+O planejamento das sprints está no [roadmap](../docs/scrum/roadmap.md) e o processo em [`docs/scrum/`](../docs/scrum).
+
+| Sprint | Pasta | Incremento |
 |---|---|---|
-| 0. App abre | [`marco-0`](marco-0) | 0.1.0 |
-| 1. Cadastro e login | [`marco-1`](marco-1) (aguardando aprovação) | 0.2.0 |
-| 2. Diagnóstico sem IA | a criar | 0.3.0 |
-| 3. Recomendação de trilhas | a criar | 0.4.0 |
-| 4. Camada de IA | a criar | 0.5.0 |
-| 5. Plano, check-in e demo online | a criar | 0.6.0 |
+| 0. Fundação | [`sprint-00-fundacao`](sprint-00-fundacao) | 0.1.0 |
+| 1. Contas | [`sprint-01-contas`](sprint-01-contas) | 0.2.0 |

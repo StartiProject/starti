@@ -19,9 +19,9 @@ web/                 Angular 22 (standalone, signals, zoneless)
   src/app/core/      serviços e contratos com a API
   src/app/layout/    casca da aplicação (header etc.)
   src/app/pages/     uma pasta por tela, carregada sob demanda
-specs/               uma pasta por funcionalidade: requirements.md, design.md, tasks.md
+specs/               uma pasta por sprint (sprint-NN-tema): requirements.md, design.md, tasks.md
 docs/adr/            decisões de arquitetura, uma por arquivo
-docs/log/            diário de bordo, um arquivo por sessão de trabalho
+docs/scrum/          processo: roadmap, Product Backlog, Definition of Done, review e retro de cada sprint
 docs/portfolio/      matriz de stacks: onde cada uma está no código e qual ADR a justifica
 ```
 
@@ -38,7 +38,7 @@ docs/portfolio/      matriz de stacks: onde cada uma está no código e qual ADR
 - **Front:** URLs da API sempre relativas (`/api/...`). Em dev o `proxy.conf.json` encaminha; em produção, o nginx.
 - **Sem dados de empregadores ou clientes:** o projeto recria padrões a partir do zero. Não copie código, nomes internos
   ou estruturas de sistemas corporativos.
-- **Escopo:** ideia nova que não está na spec vai para `backlog-futuro.md`, não para o código.
+- **Escopo:** ideia nova que não está na spec vai para `docs/scrum/product-backlog.md`, não para o código.
 - **Casos de uso:** um comando ou consulta por classe (`IRequest<T>` + handler), validação em FluentValidation,
   erro de negócio como `Result`, nunca exceção. Mediador próprio em `Application/Messaging` (ADR 0006).
 - **Dados sensíveis:** senha, token e cookie nunca vão para log; e-mail só mascarado. Evento de conta vai para `audit_events`.
@@ -79,11 +79,14 @@ Nova migration:
 cd api && dotnet ef migrations add NomeDaMudanca --project src/StartTI.Persistence --startup-project src/StartTI.Api -o Migrations
 ```
 
-## Fluxo de trabalho
+## Fluxo de trabalho (Scrum, ver `docs/scrum/README.md`)
 
-1. Pegue uma tarefa de `specs/<funcionalidade>/tasks.md`, pequena o bastante para uma sessão.
-2. Branch nova, implementação com testes, PR. O CI precisa ficar verde.
-3. Ao fechar um marco: atualize `VERSION`, `api/Directory.Build.props` e `web/package.json` com o mesmo número.
-   O merge na `main` cria a tag e a release (ponto de restauração).
-4. Registre o que foi feito em `docs/log/AAAA-MM-DD.md` e, se houve decisão de arquitetura, um ADR.
-5. Se um erro da IA se repetir, corrija a regra neste arquivo, não só o código.
+1. **Planning:** escreva `specs/sprint-NN-tema/` (Sprint Goal, user stories `US-NN`, design, Sprint Backlog) na branch
+   `sprint-NN/spec`. Só comece o código depois da aprovação do Product Owner.
+2. **Desenvolvimento:** branch `sprint-NN/feat`, uma tarefa por vez, com testes. Commits citam a tarefa ou a story
+   (`T10: ...`). Marque a caixa no `tasks.md`.
+3. **Definition of Done:** confira `docs/scrum/definition-of-done.md` antes de dar uma story ou a sprint por pronta.
+4. **Fechamento:** atualize `VERSION`, `api/Directory.Build.props` e `web/package.json` com o mesmo número.
+   O merge na `main` cria a tag e a release (o incremento, ponto de restauração).
+5. **Review e retrospectiva** em `docs/scrum/sprints/sprint-NN.md`. Decisão de arquitetura vira ADR.
+6. Se um erro da IA se repetir, corrija a regra neste arquivo (ação de retrospectiva), não só o código.

@@ -1,19 +1,22 @@
-# Marco 1: cadastro e login (v0.2.0)
+# Sprint 1: contas (v0.2.0)
 
-## Objetivo
+- **Épico:** Contas e privacidade
+- **Timebox:** 2 semanas
+
+## Sprint Goal
 
 Uma pessoa cria a conta, aceita os termos, entra e sai do StartTI com segurança. É a base para salvar o
-diagnóstico (Marco 2) no perfil de alguém.
+diagnóstico (Sprint 2) no perfil de alguém.
 
-## Fora do escopo deste marco
+## Fora do escopo desta sprint
 
-- Login com Google (vai para o backlog do Marco 1.x).
+- Login com Google (fica no Product Backlog).
 - Recuperação de senha por e-mail e confirmação de e-mail (precisam de um serviço de envio; ficam para depois do MVP).
 - Edição de perfil e exclusão de conta pela interface (a exclusão entra antes do beta, por causa da LGPD).
 
-## Histórias e critérios de aceite
+## User stories e critérios de aceite
 
-### H1. Criar conta
+### US-01. Criar conta
 
 Como pessoa interessada em tecnologia, quero criar uma conta com nome, e-mail e senha para guardar meu progresso.
 
@@ -25,7 +28,7 @@ Como pessoa interessada em tecnologia, quero criar uma conta com nome, e-mail e 
 - **QUANDO** não confirmo ter 18 anos ou mais, ou não aceito os termos **ENTÃO** não consigo enviar o formulário.
 - O e-mail é guardado em minúsculas e sem espaços nas pontas. A senha nunca é guardada em texto: só o hash.
 
-### H2. Consentimento (LGPD)
+### US-02. Consentimento (LGPD)
 
 Como titular dos dados, quero saber com o que estou concordando e ter isso registrado.
 
@@ -33,7 +36,7 @@ Como titular dos dados, quero saber com o que estou concordando e ter isso regis
 - **QUANDO** a conta é criada **ENTÃO** fica registrado qual versão dos termos aceitei e quando.
 - Só são coletados nome, e-mail e senha. Não é pedida data de nascimento: só a declaração de ter 18 anos ou mais.
 
-### H3. Entrar
+### US-03. Entrar
 
 Como pessoa cadastrada, quero entrar com e-mail e senha.
 
@@ -42,19 +45,19 @@ Como pessoa cadastrada, quero entrar com e-mail e senha.
 - **QUANDO** há mais de 5 tentativas de login em 1 minuto a partir do mesmo endereço **ENTÃO** as próximas são
   recusadas com "Muitas tentativas, aguarde um minuto".
 
-### H4. Continuar logado e sair
+### US-04. Continuar logado e sair
 
 - **QUANDO** recarrego a página ou volto no dia seguinte (até 7 dias) **ENTÃO** continuo logado, sem digitar a senha.
 - **QUANDO** clico em "Sair" **ENTÃO** a sessão é encerrada neste navegador e preciso entrar de novo.
 - **QUANDO** tento abrir a área logada sem estar logado **ENTÃO** sou levado para a tela de entrar e,
   depois de entrar, volto para onde queria ir.
 
-### H5. Área logada
+### US-05. Área logada
 
 - **QUANDO** estou logado **ENTÃO** vejo "Olá, {primeiro nome}" no cabeçalho e um botão "Sair".
-- A área logada mostra o próximo passo ("Fazer meu diagnóstico"), que fica desabilitado até o Marco 2.
+- A área logada mostra o próximo passo ("Fazer meu diagnóstico"), que fica desabilitado até a Sprint 2.
 
-### H6. Trilha de auditoria
+### US-06. Trilha de auditoria
 
 Como responsável pelo produto, quero saber o que aconteceu com cada conta, sem expor dados pessoais nos logs.
 
@@ -70,6 +73,8 @@ Como responsável pelo produto, quero saber o que aconteceu com cada conta, sem 
   (Testcontainers); telas e serviços do front com Vitest.
 - **CI verde** e versão 0.2.0 em `VERSION`, `api/Directory.Build.props` e `web/package.json`.
 
-## Critério de pronto
+## Critério de aceite da sprint
+
+Além da [Definition of Done](../../docs/scrum/definition-of-done.md):
 
 Uma pessoa de fora cria a conta, sai, entra de novo, recarrega a página e continua logada, sem ajuda.

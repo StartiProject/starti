@@ -1,8 +1,11 @@
-# Marco 0: a aplicação abre
+# Sprint 0: fundação (v0.1.0)
 
-## Objetivo
+- **Épico:** Fundação técnica (enablers, sem user story de usuário final)
+- **Timebox:** 2 semanas
 
-Ter a base do projeto rodando de ponta a ponta para que os próximos marcos só acrescentem funcionalidade.
+## Sprint Goal
+
+Ter a base do projeto rodando de ponta a ponta para que os próximas sprints só acrescentem funcionalidade.
 
 ## Critérios de aceite
 

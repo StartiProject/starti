@@ -1,4 +1,4 @@
-# Marco 1: design
+# Sprint 1: design
 
 ## Visão geral
 
@@ -107,7 +107,7 @@ layout/header/  mostra "Entrar" ou "Olá, {nome} · Sair"
 | Nível | Ferramenta | Cobre |
 |---|---|---|
 | Unidade (Domain/Application) | xUnit | `User`, `Email`, rotação de token, validadores, handlers com dublês |
-| Integração (API + banco) | xUnit + WebApplicationFactory + **Testcontainers** (pgvector) | fluxos H1–H4 de ponta a ponta, rate limiting, reuso de refresh token, auditoria gravada |
+| Integração (API + banco) | xUnit + WebApplicationFactory + **Testcontainers** (pgvector) | fluxos US-01 a US-04 de ponta a ponta, rate limiting, reuso de refresh token, auditoria gravada |
 | Front | Vitest | AuthService, interceptor (refresh único), guards, validações dos formulários |
 
 ## Riscos

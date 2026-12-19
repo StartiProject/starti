@@ -1,0 +1,26 @@
+# Product Backlog
+
+Ordenado pelo Product Owner. Os épicos do MVP seguem o [roadmap](roadmap.md); o resto só é refinado depois da
+Sprint 5 (regra do doc de estratégia: nada fora do MVP antes da semana 12).
+
+## Épico: Contas e privacidade (continua após a Sprint 1)
+
+- Exclusão da conta pela própria pessoa (direito da LGPD; hoje o pedido é manual, como dizem os termos). **Antes do beta.**
+- Recuperação de senha por e-mail (precisa de serviço de envio).
+- Login com Google.
+- Rate limiting próprio para o cadastro (hoje divide a política `login`).
+- Política de retenção da tabela `audit_events`.
+
+## Épicos do MVP
+
+- **Diagnóstico** (Sprint 2), **Recomendação** (Sprint 3), **IA** (Sprint 4), **Plano e demo** (Sprint 5).
+  As user stories são escritas no refinamento, ao fim da sprint anterior.
+
+## Depois do MVP
+
+- Agentes, servidor MCP e evals contínuos da camada de IA.
+- Painel institucional (B2B) como microfrontend.
+- App nativo (o protótipo em Expo está arquivado no repositório antigo).
+- Match com empresas e vagas.
+- Marketplace de mentores e pagamento entre usuários.
+- Gamificação: níveis, ranking, comunidade.

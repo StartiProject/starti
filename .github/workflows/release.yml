@@ -1,6 +1,6 @@
 name: Release
 
-# Cada marco fechado vira um ponto de restauração: quando o arquivo VERSION muda na main,
+# Cada sprint fechada (incremento) vira um ponto de restauração: quando o arquivo VERSION muda na main,
 # este workflow cria a tag vX.Y.Z e uma GitHub Release com as notas geradas dos PRs.
 on:
   push:

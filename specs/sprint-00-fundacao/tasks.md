@@ -1,4 +1,4 @@
-# Marco 0: tarefas
+# Sprint 0: Sprint Backlog
 
 - [x] Solução .NET 10 com Domain, Application, Infrastructure, Persistence, Api e testes
 - [x] `AppDbContext` com snake_case, pgvector e datas de auditoria
