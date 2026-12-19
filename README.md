@@ -37,9 +37,15 @@ review e retrospectiva. Tudo em [`docs/scrum/`](docs/scrum) e [`specs/`](specs).
 | 0 | A aplicação abre: estrutura, banco, CI | v0.1.0 | ✅ |
 | 1 | Cadastro e login reais, consentimento LGPD | v0.2.0 | ✅ |
 | 2 | Diagnóstico (sem IA) e perfil | v0.3.0 | ✅ |
-| 3 | Recomendação de trilhas (regras → RAG) | v0.4.0 | ⏳ |
-| 4 | Camada de IA: explicação personalizada e conversa | v0.5.0 | ⏳ |
-| 5 | Plano de 30 dias, check-in e demo online | v0.6.0 | ⏳ |
+| 3 | Recomendação de trilhas calculada por evento (RabbitMQ, outbox) | v0.4.0 | ⏳ |
+| 4 | No ar para pessoas reais: GCP (Cloud Run) e deploy automático | v0.5.0 | ⏳ |
+| 5 | OpenTelemetry de ponta a ponta e Redis | v0.6.0 | ⏳ |
+| 6 | Plano de 30 dias, check-in e painel (CQRS com modelo de leitura) | v0.7.0 | ⏳ |
+| 7 | IA: RAG com pgvector e explicação das trilhas | v0.8.0 | ⏳ |
+| 8 | Acessibilidade, performance e comparações (Kafka, gRPC) | v0.9.0 | ⏳ |
+
+O roadmap completo está em [`docs/scrum/roadmap.md`](docs/scrum/roadmap.md), e os critérios de aceite de cada stack em
+[`specs/epicos/`](specs/epicos/README.md).
 
 ## Stack
 

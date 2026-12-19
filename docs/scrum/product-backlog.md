@@ -1,32 +1,33 @@
 # Product Backlog
 
-Ordenado pelo Product Owner. Os épicos do MVP seguem o [roadmap](roadmap.md); o resto só é refinado depois da
-Sprint 5 (regra do doc de estratégia: nada fora do MVP antes da semana 12).
+Ordenado pelo Product Owner. As sprints seguem o [roadmap v2](roadmap.md), e os épicos técnicos, com critérios de
+aceite, estão em [`specs/epicos/`](../../specs/epicos/README.md).
 
 ## Épico: Contas e privacidade (continua após a Sprint 1)
 
-- Exclusão da conta pela própria pessoa (direito da LGPD; hoje o pedido é manual, como dizem os termos). **Antes do beta.**
+- Exclusão da conta pela própria pessoa (direito da LGPD; hoje o pedido é manual, como dizem os termos). **Sprint 4, antes da demo pública (R-03.5).**
 - Recuperação de senha por e-mail (precisa de serviço de envio).
 - Login com Google.
-- Rate limiting próprio para o cadastro (hoje divide a política `login`).
+- Rate limiting próprio para o cadastro (hoje divide a política `login`). Junto com o rate limiting distribuído (E05, Sprint 5).
 - Política de retenção da tabela `audit_events`.
-- A exclusão da conta precisa levar junto os diagnósticos (a FK já é em cascata).
 
 ## Qualidade
 
-- Teste e2e com Playwright do fluxo principal (cadastro → diagnóstico em duas sessões → perfil) rodando no CI, contra
-  o `docker compose`. Vem do roteiro da demo da Sprint 2. **Refinar na Sprint 3.**
+- Teste e2e com Playwright do fluxo principal, rodando no CI contra o `docker compose`. Vem do roteiro da demo da
+  Sprint 2. **Sprint 4 (R-08.4).**
 
-## Épicos do MVP
+## Itens com gatilho (só entram quando o produto pedir)
 
-- **Diagnóstico** (Sprint 2), **Recomendação** (Sprint 3), **IA** (Sprint 4), **Plano e demo** (Sprint 5).
-  As user stories são escritas no refinamento, ao fim da sprint anterior.
+- **Kubernetes:** quando o Cloud Run não atender (E04).
+- **MongoDB:** quando houver conteúdo editado fora do repositório ou consultas que o `jsonb` atende mal (E06).
+- **Microfrontend:** com o painel institucional (E10).
+- **Kafka e gRPC:** só o ADR comparativo, salvo necessidade real (E11).
 
 ## Depois do MVP
 
 - Agentes, servidor MCP e evals contínuos da camada de IA.
 - Painel institucional (B2B) como microfrontend.
-- App nativo (o protótipo em Expo está arquivado no repositório antigo).
-- Match com empresas e vagas.
+- Match com vagas: fase 2 da E09, depende de uma fonte de vagas com uso permitido.
+- App mobile (React Native com Expo) consumindo a mesma API.
 - Marketplace de mentores e pagamento entre usuários.
 - Gamificação: níveis, ranking, comunidade.

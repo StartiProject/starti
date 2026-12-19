@@ -23,8 +23,13 @@ Onde cada stack aparece no código e qual decisão a justifica. Atualizada na Sp
 | Conteúdo curado como código (YAML versionado + validação no CI) | `content/`, `api/src/StartTI.Infrastructure/Content` | 0010 | ✅ Sprint 2 |
 | Postgres `jsonb` + concorrência otimista (`xmin`) | `api/src/StartTI.Persistence/Configurations` | 0011 | ✅ Sprint 2 |
 | NgRx SignalStore | `web/src/app/core/diagnostic` | 0012 | ✅ Sprint 2 |
-| RAG | — | — | ⏳ Sprint 3 |
-| Microsoft.Extensions.AI + Polly | — | — | ⏳ Sprint 4 |
-| BackgroundService → RabbitMQ + MassTransit | — | — | ⏳ Sprint 5 / v2 |
-| Agentes, MCP, evals | — | — | ⏳ pós-MVP |
-| Microfrontend (painel institucional) | — | — | ⏳ pós-beta |
+| Mensageria (RabbitMQ, outbox, retry, DLQ, idempotência) | — | — | ⏳ Sprint 3 (E01) |
+| Deploy no GCP (Cloud Run, Secret Manager, Artifact Registry) + CD com Workload Identity | — | — | ⏳ Sprint 4 (E03, E08) |
+| OpenTelemetry (traces pela fila, métricas) | — | — | ⏳ Sprint 5 (E07) |
+| Redis (cache e rate limiting distribuído) | — | — | ⏳ Sprint 5 (E05) |
+| CQRS com modelo de leitura (projeções por evento) | — | — | ⏳ Sprint 6 (E02) |
+| RAG com pgvector + Microsoft.Extensions.AI + Polly + evals | — | — | ⏳ Sprint 7 (E09) |
+| Acessibilidade (axe no CI, WCAG 2.2 AA) | — | — | ⏳ Sprint 8 (E10) |
+| Kafka, gRPC, Pub/Sub (comparação em ADR) | — | — | ⏳ Sprint 8 (E11) |
+| Kubernetes, MongoDB, microfrontend | — | — | ⏳ com gatilho (E04, E06, E10) |
+| Agentes, MCP | — | — | ⏳ pós-MVP |

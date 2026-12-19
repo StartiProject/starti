@@ -6,7 +6,8 @@ Uma pasta por sprint (`sprint-NN-tema`), escrita antes do código e aprovada na 
 - `design.md`: como (decisões viram ADR)
 - `tasks.md`: Sprint Backlog, tarefas pequenas ligadas às user stories
 
-O planejamento das sprints está no [roadmap](../docs/scrum/roadmap.md) e o processo em [`docs/scrum/`](../docs/scrum).
+Os épicos técnicos, com critérios de aceite no formato WHEN/SHALL, estão em [`epicos/`](epicos/README.md). O
+planejamento das sprints está no [roadmap](../docs/scrum/roadmap.md) e o processo em [`docs/scrum/`](../docs/scrum).
 
 | Sprint | Pasta | Incremento |
 |---|---|---|
