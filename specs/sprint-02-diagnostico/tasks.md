@@ -15,7 +15,7 @@ Cada tarefa cabe numa sessão e termina com o CI verde. Entre parênteses, as us
 
 - [x] **T3. `DiagnosticAttempt` e `ProfileCalculator`.** *Pronto quando:* testes de unidade cobrem resposta inválida,
   conclusão incompleta, perfil calculado com casos fixos e somente leitura depois de concluído. (US-08, US-10)
-- [ ] **T4. Persistência.** Configuração EF com `jsonb`, `xmin`, índice único parcial e migration `AddDiagnostics`.
+- [x] **T4. Persistência.** Configuração EF com `jsonb`, `xmin`, índice único parcial e migration `AddDiagnostics`.
   *Pronto quando:* a checagem de migrations passa e um teste de integração grava e lê um diagnóstico. (US-09)
 
 ## Casos de uso e API

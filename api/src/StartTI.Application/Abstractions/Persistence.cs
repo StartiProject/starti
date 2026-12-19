@@ -1,4 +1,5 @@
 using StartTI.Domain.Auditing;
+using StartTI.Domain.Diagnostics;
 using StartTI.Domain.Users;
 
 namespace StartTI.Application.Abstractions;
@@ -30,7 +31,30 @@ public interface IAuditLog
     void Record(AuditEventType type, Guid? userId, IReadOnlyDictionary<string, string>? details = null);
 }
 
+/// <summary>Diagnósticos sempre filtrados pelo dono: o de outra pessoa não existe para quem pergunta.</summary>
+public interface IDiagnosticRepository
+{
+    Task<DiagnosticAttempt?> GetAsync(Guid id, Guid userId, CancellationToken cancellationToken);
+
+    Task<DiagnosticAttempt?> GetInProgressAsync(Guid userId, CancellationToken cancellationToken);
+
+    Task<DiagnosticAttempt?> GetLatestCompletedAsync(Guid userId, CancellationToken cancellationToken);
+
+    void Add(DiagnosticAttempt attempt);
+}
+
 public interface IUnitOfWork
 {
+    /// <summary>Grava tudo numa transação. Lança <see cref="ConcurrencyConflictException"/> se outra gravação veio antes.</summary>
     Task SaveChangesAsync(CancellationToken cancellationToken);
+}
+
+/// <summary>Outra requisição alterou o mesmo registro entre a leitura e a gravação (concorrência otimista).</summary>
+public sealed class ConcurrencyConflictException : Exception
+{
+    public ConcurrencyConflictException() { }
+
+    public ConcurrencyConflictException(string message) : base(message) { }
+
+    public ConcurrencyConflictException(string message, Exception innerException) : base(message, innerException) { }
 }
