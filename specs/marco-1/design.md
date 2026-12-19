@@ -113,5 +113,6 @@ layout/header/  mostra "Entrar" ou "Olá, {nome} · Sair"
 ## Riscos
 
 - **Licença do MediatR:** confirmar os termos da edição Community no momento da instalação. Plano B no ADR 0006.
+  *Resolvido na implementação:* a licença é RPL 1.5 com edição comercial; adotado o plano B (mediador próprio, ADR 0006).
 - **Testcontainers no CI:** os runners do GitHub têm Docker, então funciona sem configuração extra.
 - **Cookie `Secure` em `http://localhost`:** os navegadores aceitam em localhost. No compose (porta 8080) também.
