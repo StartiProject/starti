@@ -9,10 +9,10 @@ namespace StartTI.Persistence.Repositories;
 internal sealed class UserRepository(AppDbContext db) : IUserRepository
 {
     public Task<User?> GetByIdAsync(Guid id, CancellationToken cancellationToken) =>
-        db.Users.FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
+        db.Users.Include(u => u.Consents).FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
 
     public Task<User?> GetByEmailAsync(Email email, CancellationToken cancellationToken) =>
-        db.Users.FirstOrDefaultAsync(u => u.Email == email, cancellationToken);
+        db.Users.Include(u => u.Consents).FirstOrDefaultAsync(u => u.Email == email, cancellationToken);
 
     public Task<bool> ExistsAsync(Email email, CancellationToken cancellationToken) =>
         db.Users.AnyAsync(u => u.Email == email, cancellationToken);

@@ -39,4 +39,17 @@ public sealed class UserTests
 
         Assert.False(user.IsSuccess);
     }
+
+    [Fact]
+    public void Accepting_a_new_terms_version_adds_a_consent_once()
+    {
+        var user = User.Register("Ana", AnyEmail, "hash", "2026-12", Now).Value;
+
+        Assert.False(user.HasAccepted("2027-01"));
+        Assert.True(user.AcceptTerms("2027-01", Now.AddDays(10)));
+        Assert.False(user.AcceptTerms("2027-01", Now.AddDays(11)));
+
+        Assert.True(user.HasAccepted("2027-01"));
+        Assert.Equal(["2026-12", "2027-01"], user.Consents.Select(c => c.TermsVersion));
+    }
 }
