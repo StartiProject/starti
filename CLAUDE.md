@@ -15,6 +15,7 @@ api/                 .NET 10 (LTS), Clean Architecture
   src/StartTI.Api             controllers, composição de DI, configuração. Única camada que conhece todas.
   tests/StartTI.UnitTests     domínio, pipeline e serviços, sem banco
   tests/StartTI.Api.Tests     integração: WebApplicationFactory + Postgres real via Testcontainers (precisa de Docker)
+content/             conteúdo curado em YAML (questionário; trilhas na Sprint 3), versionado (ADR 0010)
 web/                 Angular 22 (standalone, signals, zoneless)
   src/app/core/      serviços e contratos com a API
   src/app/layout/    casca da aplicação (header etc.)
@@ -39,6 +40,8 @@ docs/portfolio/      matriz de stacks: onde cada uma está no código e qual ADR
 - **Sem dados de empregadores ou clientes:** o projeto recria padrões a partir do zero. Não copie código, nomes internos
   ou estruturas de sistemas corporativos.
 - **Escopo:** ideia nova que não está na spec vai para `docs/scrum/product-backlog.md`, não para o código.
+- **Conteúdo curado:** versão publicada em `content/` não muda. Ajuste vira arquivo novo (`v2.yaml`) e a configuração
+  aponta a versão atual. O build Docker da API usa a raiz do repositório como contexto para levar `content/`.
 - **Casos de uso:** um comando ou consulta por classe (`IRequest<T>` + handler), validação em FluentValidation,
   erro de negócio como `Result`, nunca exceção. Mediador próprio em `Application/Messaging` (ADR 0006).
 - **Dados sensíveis:** senha, token e cookie nunca vão para log; e-mail só mascarado. Evento de conta vai para `audit_events`.

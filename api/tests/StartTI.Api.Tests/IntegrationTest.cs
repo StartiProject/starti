@@ -8,7 +8,7 @@ namespace StartTI.Api.Tests;
 [Collection(IntegrationTestGroup.Name)]
 public abstract class IntegrationTest(PostgresFixture database) : IAsyncLifetime
 {
-    protected const string TermsVersion = "2026-12";
+    protected const string TermsVersion = "2027-01";
     protected const string ValidPassword = "startti2026";
 
     private StartTIApiFactory? factory;

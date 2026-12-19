@@ -18,7 +18,10 @@ services:
       retries: 10
 
   api:
-    build: ./api
+    build:
+      # Raiz como contexto: a imagem leva o conteúdo curado de content/ (ADR 0010).
+      context: .
+      dockerfile: api/Dockerfile
     environment:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__Default: Host=db;Port=5432;Database=startti;Username=startti;Password=startti;Gss Encryption Mode=Disable

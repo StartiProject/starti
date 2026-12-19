@@ -42,6 +42,19 @@ public sealed class User : Entity
         return user;
     }
 
+    public bool HasAccepted(string termsVersion) => consents.Any(c => c.TermsVersion == termsVersion);
+
+    /// <summary>Registra o aceite de uma nova versão dos termos. Devolve <c>false</c> se ela já tinha sido aceita.</summary>
+    public bool AcceptTerms(string termsVersion, DateTimeOffset now)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(termsVersion);
+        if (HasAccepted(termsVersion))
+            return false;
+
+        consents.Add(new Consent(Id, termsVersion, now));
+        return true;
+    }
+
     /// <summary>Troca o hash quando o algoritmo evolui (rehash transparente no login).</summary>
     public void UpgradePasswordHash(string newHash)
     {

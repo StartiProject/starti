@@ -20,6 +20,9 @@ Onde cada stack aparece no código e qual decisão a justifica. Atualizada na Sp
 | DDD tático (agregado, value object) | `api/src/StartTI.Domain/Users` | 0006 | ✅ Sprint 1 |
 | Angular Material, interceptor e guards funcionais | `web/src/app/core/auth`, `web/src/app/pages` | 0005 | ✅ Sprint 1 |
 | Serilog com mascaramento + trilha de auditoria (LGPD) | `api/src/StartTI.Api/Logging`, `StartTI.Domain/Auditing` | 0008 | ✅ Sprint 1 |
+| Conteúdo curado como código (YAML versionado + validação no CI) | `content/`, `api/src/StartTI.Infrastructure/Content` | 0010 | ✅ Sprint 2 |
+| Postgres `jsonb` + concorrência otimista (`xmin`) | `api/src/StartTI.Persistence/Configurations` | 0011 | ✅ Sprint 2 |
+| NgRx SignalStore | `web/src/app/core/diagnostic` | 0012 | ✅ Sprint 2 |
 | RAG | — | — | ⏳ Sprint 3 |
 | Microsoft.Extensions.AI + Polly | — | — | ⏳ Sprint 4 |
 | BackgroundService → RabbitMQ + MassTransit | — | — | ⏳ Sprint 5 / v2 |
