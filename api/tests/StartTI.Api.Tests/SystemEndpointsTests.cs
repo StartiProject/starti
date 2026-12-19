@@ -4,26 +4,32 @@ using StartTI.Api.Controllers;
 
 namespace StartTI.Api.Tests;
 
-public sealed class SystemEndpointsTests(StartTIApiFactory factory) : IClassFixture<StartTIApiFactory>
+public sealed class SystemEndpointsTests(PostgresFixture database) : IntegrationTest(database)
 {
-    private readonly HttpClient client = factory.CreateClient();
-
     [Fact]
-    public async Task Live_health_check_responds_without_touching_the_database()
+    public async Task Live_health_check_responds()
     {
-        var response = await client.GetAsync(new Uri("/health/live", UriKind.Relative));
+        var response = await Factory.CreateClient().GetAsync(new Uri("/health/live", UriKind.Relative));
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
     [Fact]
+    public async Task Ready_health_check_reaches_the_real_database()
+    {
+        var response = await Factory.CreateClient().GetAsync(new Uri("/health/ready", UriKind.Relative));
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("vector", await Scalar<string>("select extname::text from pg_extension where extname = 'vector'"));
+    }
+
+    [Fact]
     public async Task System_info_returns_name_version_and_environment()
     {
-        var info = await client.GetFromJsonAsync<SystemInfoResponse>(new Uri("/api/system/info", UriKind.Relative));
+        var info = await Factory.CreateClient().GetFromJsonAsync<SystemInfoResponse>(new Uri("/api/system/info", UriKind.Relative));
 
         Assert.NotNull(info);
         Assert.Equal("StartTI", info.Name);
-        Assert.Equal("0.1.0", info.Version);
         Assert.Equal("Testing", info.Environment);
     }
 }

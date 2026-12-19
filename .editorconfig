@@ -13,6 +13,11 @@ indent_size = 4
 csharp_style_namespace_declarations = file_scoped:warning
 dotnet_sort_system_directives_first = true
 
+# Código só em C#: conflito com palavras reservadas de VB (ex.: Error) não se aplica.
+dotnet_diagnostic.CA1716.severity = none
+# Fábricas estáticas em tipos genéricos (Result<T>.Success) são o idioma do padrão Result.
+dotnet_diagnostic.CA1000.severity = none
+
 # Testes usam nomes descritivos com sublinhado: Metodo_cenario_resultado.
 [api/tests/**.cs]
 dotnet_diagnostic.CA1707.severity = none

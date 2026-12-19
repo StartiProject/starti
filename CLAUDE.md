@@ -13,7 +13,8 @@ api/                 .NET 10 (LTS), Clean Architecture
   src/StartTI.Infrastructure  serviços externos: JWT, hash de senha, camada de IA. Implementa portas da Application.
   src/StartTI.Persistence     EF Core + PostgreSQL (pgvector). Implementa portas da Application.
   src/StartTI.Api             controllers, composição de DI, configuração. Única camada que conhece todas.
-  tests/                      xUnit + WebApplicationFactory
+  tests/StartTI.UnitTests     domínio, pipeline e serviços, sem banco
+  tests/StartTI.Api.Tests     integração: WebApplicationFactory + Postgres real via Testcontainers (precisa de Docker)
 web/                 Angular 22 (standalone, signals, zoneless)
   src/app/core/      serviços e contratos com a API
   src/app/layout/    casca da aplicação (header etc.)
@@ -38,6 +39,9 @@ docs/portfolio/      matriz de stacks: onde cada uma está no código e qual ADR
 - **Sem dados de empregadores ou clientes:** o projeto recria padrões a partir do zero. Não copie código, nomes internos
   ou estruturas de sistemas corporativos.
 - **Escopo:** ideia nova que não está na spec vai para `backlog-futuro.md`, não para o código.
+- **Casos de uso:** um comando ou consulta por classe (`IRequest<T>` + handler), validação em FluentValidation,
+  erro de negócio como `Result`, nunca exceção. Mediador próprio em `Application/Messaging` (ADR 0006).
+- **Dados sensíveis:** senha, token e cookie nunca vão para log; e-mail só mascarado. Evento de conta vai para `audit_events`.
 - **Build sem avisos:** o .NET compila com `TreatWarningsAsErrors`. Não desligue regras sem justificar no `.editorconfig`.
 
 ## Como rodar
@@ -52,6 +56,13 @@ Desenvolvimento com recarga:
 docker compose up -d db
 cd api && dotnet run --project src/StartTI.Api     # http://localhost:5080 (aplica migrations em Development)
 cd web && npm start                                # http://localhost:4200 (proxy para a API)
+```
+
+Sem `Jwt:SigningKey`, a API em Development gera uma chave aleatória a cada execução (as sessões caem ao reiniciar).
+Para manter uma chave fixa na sua máquina:
+
+```bash
+cd api && dotnet user-secrets set "Jwt:SigningKey" "$(openssl rand -base64 48)" --project src/StartTI.Api
 ```
 
 ## Testes e verificações (o CI roda os mesmos)

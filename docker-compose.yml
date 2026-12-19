@@ -23,6 +23,10 @@ services:
       ASPNETCORE_ENVIRONMENT: Development
       ConnectionStrings__Default: Host=db;Port=5432;Database=startti;Username=startti;Password=startti;Gss Encryption Mode=Disable
       Database__ApplyMigrationsOnStartup: "true"
+      # Chave só para o ambiente local. Em qualquer outro lugar ela vem de um segredo do provedor.
+      Jwt__SigningKey: chave-local-do-compose-nao-use-em-producao-0001
+      # O nginx do serviço web repassa o IP do cliente; o rate limiting do login depende dele.
+      ReverseProxy__TrustForwardedHeaders: "true"
     ports:
       - "5080:8080"
     depends_on:

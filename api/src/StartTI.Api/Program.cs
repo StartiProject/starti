@@ -1,6 +1,12 @@
+using System.Globalization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
+using Serilog.Formatting.Compact;
+using StartTI.Api.Auth;
 using StartTI.Api.Configuration;
+using StartTI.Api.Logging;
 using StartTI.Application;
 using StartTI.Application.Abstractions;
 using StartTI.Infrastructure;
@@ -8,12 +14,30 @@ using StartTI.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddSerilog((services, logger) =>
+{
+    logger.ReadFrom.Configuration(builder.Configuration)
+        .ReadFrom.Services(services)
+        .Enrich.FromLogContext()
+        .Enrich.With<SensitiveDataEnricher>();
+
+    // Em desenvolvimento, texto legível; nos outros ambientes, JSON (um evento por linha) para agregadores de log.
+    if (builder.Environment.IsDevelopment())
+        logger.WriteTo.Console(
+            outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {SourceContext}: {Message:lj}{NewLine}{Exception}",
+            formatProvider: CultureInfo.InvariantCulture);
+    else
+        logger.WriteTo.Console(new RenderedCompactJsonFormatter());
+});
+
 builder.Services
-    .AddApplication()
+    .AddApplication(builder.Configuration)
     .AddInfrastructure(builder.Configuration)
     .AddPersistence(builder.Configuration);
 
 builder.Services.AddSingleton<IApplicationInfo, ApplicationInfo>();
+builder.Services.AddStartTIAuthentication(builder.Environment);
+builder.Services.AddStartTIRateLimiting(builder.Configuration);
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
@@ -23,7 +47,20 @@ var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
     .WithOrigins(allowedOrigins)
     .AllowAnyHeader()
-    .AllowAnyMethod()));
+    .AllowAnyMethod()
+    .AllowCredentials()));
+
+// Atrás do nginx, o IP real do cliente vem no X-Forwarded-For. Só ligar quando a API não estiver exposta
+// diretamente; senão qualquer um forja o cabeçalho e escapa do rate limiting.
+if (builder.Configuration.GetValue<bool>("ReverseProxy:TrustForwardedHeaders"))
+{
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        options.KnownIPNetworks.Clear();
+        options.KnownProxies.Clear();
+    });
+}
 
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<AppDbContext>("database", tags: [HealthTags.Ready]);
@@ -36,6 +73,10 @@ if (app.Configuration.GetValue<bool>("Database:ApplyMigrationsOnStartup"))
     await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
 }
 
+if (app.Configuration.GetValue<bool>("ReverseProxy:TrustForwardedHeaders"))
+    app.UseForwardedHeaders();
+
+app.UseSerilogRequestLogging();
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
@@ -43,6 +84,9 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 
 app.UseCors();
+app.UseAuthentication();
+app.UseAuthorization();
+app.UseRateLimiter();
 app.MapControllers();
 
 // live: o processo responde. ready: o processo e as dependências (banco) estão prontos.

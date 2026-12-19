@@ -5,37 +5,37 @@ Entre parênteses, a história (H1–H6) que a tarefa atende.
 
 ## Base
 
-- [ ] **T1. ADRs 0005 a 0008.** Registrar as quatro decisões do design (JWT + cookie, CQRS com MediatR,
+- [x] **T1. ADRs 0005 a 0008.** Registrar as quatro decisões do design (JWT + cookie, CQRS com MediatR,
   hash de senha, Serilog + auditoria). *Pronto quando:* os quatro arquivos estão em `docs/adr/` e a matriz de stacks aponta para eles.
-- [ ] **T2. Serilog.** Logs estruturados no console, enriquecidos com id da requisição. Destructuring que mascara
+- [x] **T2. Serilog.** Logs estruturados no console, enriquecidos com id da requisição. Destructuring que mascara
   e-mail e omite campos `Password`, `Token` e similares. *Pronto quando:* um teste prova que um objeto com senha
   e e-mail é logado sem a senha e com o e-mail mascarado. (H6)
-- [ ] **T3. MediatR + pipeline.** `ValidationBehavior` (FluentValidation) e `LoggingBehavior` (nome do caso de uso e duração),
+- [x] **T3. MediatR + pipeline.** `ValidationBehavior` (FluentValidation) e `LoggingBehavior` (nome do caso de uso e duração),
   e o tipo `Result<T>`. *Pronto quando:* um comando de teste inválido volta como erro de validação sem chegar ao handler.
-- [ ] **T4. Testcontainers.** Fixture de testes de integração que sobe um Postgres com pgvector, aplica as migrations
+- [x] **T4. Testcontainers.** Fixture de testes de integração que sobe um Postgres com pgvector, aplica as migrations
   e limpa os dados entre testes. *Pronto quando:* o teste de `/health/ready` passa contra o banco real, local e no CI.
 
 ## Domínio e banco
 
-- [ ] **T5. Agregado `User` e value object `Email`.** Normalização, validação de nome e e-mail, `Consent`. *Pronto quando:*
+- [x] **T5. Agregado `User` e value object `Email`.** Normalização, validação de nome e e-mail, `Consent`. *Pronto quando:*
   testes de unidade cobrem e-mail inválido, normalização e nome vazio. (H1, H2)
-- [ ] **T6. `RefreshToken` e rotação.** Regras de expiração, revogação, troca e detecção de reuso na família.
+- [x] **T6. `RefreshToken` e rotação.** Regras de expiração, revogação, troca e detecção de reuso na família.
   *Pronto quando:* testes de unidade cobrem uso normal, expirado, revogado e reuso. (H4)
-- [ ] **T7. `AuditEvent` e persistência.** Configurações EF, repositórios, `IUnitOfWork`, `AuditLog`,
+- [x] **T7. `AuditEvent` e persistência.** Configurações EF, repositórios, `IUnitOfWork`, `AuditLog`,
   migration `AddUsersAndAuth` com índice único em `email` e `token_hash`. *Pronto quando:* a checagem de migrations
   do CI passa e um teste de integração grava e lê cada entidade. (H1, H2, H6)
 
 ## Casos de uso e API
 
-- [ ] **T8. Infraestrutura de autenticação.** `JwtTokenService`, adaptador do `PasswordHasher<T>`, gerador de token
+- [x] **T8. Infraestrutura de autenticação.** `JwtTokenService`, adaptador do `PasswordHasher<T>`, gerador de token
   de renovação, configuração do JWT Bearer, chave via variável de ambiente e user-secrets. *Pronto quando:*
   um token gerado é aceito pelo middleware e um token adulterado é recusado.
-- [ ] **T9. Cadastro.** `RegisterUser` + validador + `POST /api/auth/register` + cookie + auditoria
+- [x] **T9. Cadastro.** `RegisterUser` + validador + `POST /api/auth/register` + cookie + auditoria
   (`user_registered`, `terms_accepted`). *Pronto quando:* os testes de integração cobrem sucesso, e-mail repetido
   (resposta genérica), senha fraca, sem 18+ e versão de termos errada. (H1, H2, H6)
-- [ ] **T10. Login e rate limiting.** `LoginUser` + `POST /api/auth/login` + política `login` (5/min por IP) + auditoria.
+- [x] **T10. Login e rate limiting.** `LoginUser` + `POST /api/auth/login` + política `login` (5/min por IP) + auditoria.
   *Pronto quando:* os testes cobrem sucesso, senha errada, e-mail inexistente (mesma resposta) e a 6ª tentativa com `429`. (H3, H6)
-- [ ] **T11. Renovação, logout e `/api/me`.** `RefreshSession`, `LogoutUser`, `GetCurrentUser`.
+- [x] **T11. Renovação, logout e `/api/me`.** `RefreshSession`, `LogoutUser`, `GetCurrentUser`.
   *Pronto quando:* os testes cobrem renovação com troca de cookie, reuso de token revogando a família, logout
   invalidando o cookie e `/api/me` com e sem token. (H4, H5, H6)
 
