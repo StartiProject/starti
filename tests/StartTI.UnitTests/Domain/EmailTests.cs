@@ -33,9 +33,9 @@ public sealed class EmailTests
     [Fact]
     public void Masked_hides_the_local_part_and_ToString_never_shows_the_full_email()
     {
-        var email = Email.Create("diogo@gmail.com").Value;
+        var email = Email.Create("ana@example.com").Value;
 
-        Assert.Equal("d***@gmail.com", email.Masked());
-        Assert.Equal("d***@gmail.com", email.ToString());
+        Assert.Equal("a***@example.com", email.Masked());
+        Assert.Equal("a***@example.com", email.ToString());
     }
 }
