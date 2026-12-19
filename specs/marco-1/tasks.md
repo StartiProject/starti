@@ -52,6 +52,6 @@ Entre parênteses, a história (H1–H6) que a tarefa atende.
 
 ## Fechamento
 
-- [ ] **T15. Fechar o marco.** Versão 0.2.0 nos três arquivos, README (tabela de marcos e captura nova), matriz de stacks,
+- [x] **T15. Fechar o marco.** Versão 0.2.0 nos três arquivos, README (tabela de marcos e captura nova), matriz de stacks,
   diário de bordo e `backlog-futuro.md` (Google login, recuperação de senha, exclusão de conta).
   *Pronto quando:* o critério de pronto do `requirements.md` foi verificado no compose. O merge cria a release `v0.2.0`.

@@ -7,3 +7,11 @@ Ideias fora do escopo do MVP. Só são lidas depois da semana 12 (regra do doc d
 - Match com empresas e vagas.
 - Gamificação: níveis, ranking, comunidade.
 - Painel institucional (B2B) como microfrontend.
+
+## Vindos do Marco 1
+
+- Login com Google.
+- Recuperação de senha por e-mail.
+- Exclusão da conta pela própria pessoa (direito da LGPD; hoje o pedido é manual, como dizem os termos).
+- Política de retenção da tabela `audit_events`.
+- Rate limiting separado para cadastro (hoje divide a política `login`).
