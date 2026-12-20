@@ -1,0 +1,38 @@
+# API sozinha para desenvolvimento: docker compose up --build
+# API em http://localhost:5080 · Postgres em localhost:5432
+# O sistema inteiro (web + API) sobe pelo repositório starti (plataforma).
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: startti
+      POSTGRES_USER: startti
+      POSTGRES_PASSWORD: startti
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U startti -d startti"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=db;Port=5432;Database=startti;Username=startti;Password=startti;Gss Encryption Mode=Disable
+      Database__ApplyMigrationsOnStartup: "true"
+      # Chave só para o ambiente local. Em qualquer outro lugar ela vem de um segredo do provedor.
+      Jwt__SigningKey: chave-local-do-compose-nao-use-em-producao-0001
+    ports:
+      - "5080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API (.NET)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: VERSION igual à versão do Directory.Build.props
+        run: |
+          v=$(tr -d '[:space:]' < VERSION)
+          props=$(grep -oP '(?<=<Version>)[^<]+' Directory.Build.props)
+          echo "VERSION=$v props=$props"
+          test "$v" = "$props"
+      - run: dotnet restore
+      - run: dotnet build --no-restore -c Release
+      - run: dotnet test --no-build -c Release
+      - name: Migrations em dia com o modelo
+        run: |
+          dotnet tool restore
+          dotnet ef migrations has-pending-model-changes --project src/StartTI.Persistence --startup-project src/StartTI.Api --no-build --configuration Release
+
+  docker:
+    name: Imagem Docker
+    runs-on: ubuntu-latest
+    needs: api
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t starti-api .

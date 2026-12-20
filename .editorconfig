@@ -22,11 +22,11 @@ dotnet_diagnostic.CA1716.severity = none
 dotnet_diagnostic.CA1000.severity = none
 
 # Testes usam nomes descritivos com sublinhado: Metodo_cenario_resultado.
-[api/tests/**.cs]
+[tests/**.cs]
 dotnet_diagnostic.CA1707.severity = none
 dotnet_diagnostic.CA2007.severity = none
 
 # Migrations são geradas pelo dotnet ef: fora das regras de estilo.
-[api/src/StartTI.Persistence/Migrations/**.cs]
+[src/StartTI.Persistence/Migrations/**.cs]
 generated_code = true
 dotnet_analyzer_diagnostic.severity = none

@@ -17,7 +17,7 @@
 
   <!-- Conteúdo curado (ADR 0010): copiado para a pasta da aplicação, local e na imagem Docker. -->
   <ItemGroup>
-    <Content Include="..\..\..\content\**\*.yaml" LinkBase="content" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="..\..\content\**\*.yaml" LinkBase="content" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

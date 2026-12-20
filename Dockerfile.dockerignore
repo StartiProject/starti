@@ -1,9 +1,9 @@
-# Contexto = raiz do repositório. Só entram o que o Dockerfile da API copia.
+# Só entra o que o Dockerfile copia.
 **
 !.editorconfig
-!api/Directory.Build.props
-!api/StartTI.slnx
-!api/src/**
+!Directory.Build.props
+!StartTI.slnx
+!src/**
 !content/**
-api/src/**/bin/
-api/src/**/obj/
+src/**/bin/
+src/**/obj/
