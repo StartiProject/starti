@@ -22,6 +22,7 @@ web/                 Angular 22 (standalone, signals, zoneless)
   src/app/pages/     uma pasta por tela, carregada sob demanda
 specs/               uma pasta por sprint (sprint-NN-tema): requirements.md, design.md, tasks.md
 docs/adr/            decisões de arquitetura, uma por arquivo
+docs/arquitetura/    mapa dos fluxos (fluxos.md): para onde cada ação leva, com links para os arquivos
 docs/scrum/          processo: roadmap, Product Backlog, Definition of Done, review e retro de cada sprint
 docs/portfolio/      matriz de stacks: onde cada uma está no código e qual ADR a justifica
 ```
@@ -45,6 +46,8 @@ docs/portfolio/      matriz de stacks: onde cada uma está no código e qual ADR
 - **Casos de uso:** um comando ou consulta por classe (`IRequest<T>` + handler), validação em FluentValidation,
   erro de negócio como `Result`, nunca exceção. Mediador próprio em `Application/Messaging` (ADR 0006).
 - **Dados sensíveis:** senha, token e cookie nunca vão para log; e-mail só mascarado. Evento de conta vai para `audit_events`.
+- **Mapa dos fluxos:** fluxo novo ou alterado (endpoint, caso de uso, tabela, tela) atualiza
+  `docs/arquitetura/fluxos.md` na mesma tarefa, com diagrama Mermaid vertical (lido no celular) e links para os arquivos.
 - **Build sem avisos:** o .NET compila com `TreatWarningsAsErrors`. Não desligue regras sem justificar no `.editorconfig`.
 
 ## Como rodar

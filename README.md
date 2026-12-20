@@ -50,6 +50,7 @@ review e retrospectiva. Tudo em [`docs/scrum/`](docs/scrum) e [`specs/`](specs).
 - **Conteúdo:** questionário curado em YAML (YamlDotNet), versionado no Git e validado no CI
 - **Infra:** Docker Compose, nginx, GitHub Actions (CI e uma release por sprint)
 
+Para onde cada ação leva (tela → API → caso de uso → banco) está no [mapa dos fluxos](docs/arquitetura/fluxos.md).
 As decisões estão em [`docs/adr/`](docs/adr) e o mapa de stacks em [`docs/portfolio/matriz-de-stacks.md`](docs/portfolio/matriz-de-stacks.md).
 
 ## Rodando
