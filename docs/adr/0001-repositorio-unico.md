@@ -1,6 +1,6 @@
 # ADR 0001: Repositório único e repositórios antigos como legado
 
-- **Status:** aceito
+- **Status:** substituído pelo [ADR 0013](0013-repositorios-separados-na-organizacao.md)
 - **Data:** 2026-12-18
 
 ## Contexto

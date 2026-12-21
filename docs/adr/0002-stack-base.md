@@ -1,6 +1,6 @@
 # ADR 0002: Stack base do MVP
 
-- **Status:** aceito
+- **Status:** aceito; a linha "Web" foi substituída pelo [ADR 0014](0014-stacks-por-repositorio.md)
 - **Data:** 2026-12-18
 
 ## Decisão
