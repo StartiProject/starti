@@ -14,8 +14,10 @@ Sprint 5 (regra do doc de estratégia: nada fora do MVP antes da semana 12).
 
 ## Qualidade
 
-- Teste e2e com Playwright do fluxo principal (cadastro → diagnóstico em duas sessões → perfil) rodando no CI, contra
-  o `docker compose`. Vem do roteiro da demo da Sprint 2. **Refinar na Sprint 3.**
+- Teste e2e com Playwright do fluxo principal rodando no CI, contra o `docker compose` da plataforma: app (cadastro →
+  diagnóstico em duas sessões → perfil) e CMS (curadoria vê a fila, conta comum barrada). Vem dos roteiros das demos
+  das Sprints 2 e 3, que acharam defeitos de tela que os testes de unidade não pegavam. Cuidar do rate limiting do
+  login (retro da Sprint 3).
 
 ## Épicos do MVP
 
