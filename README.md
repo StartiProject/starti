@@ -5,6 +5,18 @@ trilhas possíveis e acompanha a pessoa num plano prático de 30 dias.
 
 ![Perfil da Sprint 2](docs/img/sprint-02-perfil.png)
 
+## Repositórios
+
+O sistema é dividido em repositórios na organização StartiProject ([ADR 0013](docs/adr/0013-repositorios-separados-na-organizacao.md)).
+Este é o da **plataforma**: specs, decisões, processo e o compose que sobe tudo.
+
+| Repositório | Stack | Papel |
+|---|---|---|
+| [`starti-api`](https://github.com/StartiProject/starti-api) | .NET 10 | API principal: contas, diagnóstico, planos |
+| [`starti-app`](https://github.com/StartiProject/starti-app) | Expo (React Native + web) | App da pessoa usuária, no navegador e no celular |
+| [`starti-web`](https://github.com/StartiProject/starti-web) | Angular 22 | CMS da curadoria (a renomear para `starti-cms`) |
+| [`starti-cms-api`](https://github.com/StartiProject/starti-cms-api) | Python + FastAPI | Conteúdo e camada de IA, com revisão humana |
+
 ## Estado atual: Sprint 2 concluída (v0.3.0)
 
 A pessoa responde a um diagnóstico de 15 perguntas em 3 etapas, pode parar e continuar depois (até em outro
@@ -37,16 +49,19 @@ review e retrospectiva. Tudo em [`docs/scrum/`](docs/scrum) e [`specs/`](specs).
 | 0 | A aplicação abre: estrutura, banco, CI | v0.1.0 | ✅ |
 | 1 | Cadastro e login reais, consentimento LGPD | v0.2.0 | ✅ |
 | 2 | Diagnóstico (sem IA) e perfil | v0.3.0 | ✅ |
-| 3 | Recomendação de trilhas (regras → RAG) | v0.4.0 | ⏳ |
-| 4 | Camada de IA: explicação personalizada e conversa | v0.5.0 | ⏳ |
-| 5 | Plano de 30 dias, check-in e demo online | v0.6.0 | ⏳ |
+| 3 | App do usuário em Expo e base do CMS | v0.4.0 | 🚧 |
+
+As sprints seguintes estão sendo replanejadas a partir do [backlog](docs/scrum/product-backlog.md) e dos épicos de
+produto (P01 a P07) nas issues.
 
 ## Stack
 
 - **API:** .NET 10 (LTS), Clean Architecture, CQRS (mediador próprio + FluentValidation), EF Core, PostgreSQL + pgvector,
   JWT + refresh token em cookie, Serilog, rate limiting
 - **Testes:** xUnit, Testcontainers (Postgres real), Vitest
-- **Web:** Angular 22 com signals, NgRx SignalStore, `httpResource`, Angular Material, formulários dinâmicos, interceptors e guards funcionais
+- **App:** Expo (React Native + React Native Web), a partir da Sprint 3
+- **CMS:** Angular 22 com signals, NgRx SignalStore, `httpResource`, Angular Material, interceptors e guards funcionais
+- **Conteúdo e IA:** Python 3.13, FastAPI, Pydantic, uv, Ruff e mypy
 - **Conteúdo:** questionário curado em YAML (YamlDotNet), versionado no Git e validado no CI
 - **Infra:** Docker Compose, nginx, GitHub Actions (CI e uma release por sprint)
 
@@ -56,7 +71,9 @@ As decisões estão em [`docs/adr/`](docs/adr) e o mapa de stacks em [`docs/port
 ## Rodando
 
 ```bash
+./compose/clonar.sh          # clona os outros repositórios ao lado deste
 docker compose up --build
 ```
 
-Abra http://localhost:8080. Detalhes de desenvolvimento e testes estão no [`CLAUDE.md`](CLAUDE.md).
+App em http://localhost:8080 e CMS em http://localhost:8081. Detalhes estão no [`CLAUDE.md`](CLAUDE.md) e no de cada
+repositório.

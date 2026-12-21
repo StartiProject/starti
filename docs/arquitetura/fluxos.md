@@ -20,8 +20,8 @@ flowchart LR
 
 **Atalho para ler qualquer fluxo:** comece no controller; o nome do comando em `sender.Send(new XXX(...))` leva ao
 arquivo do caso de uso, onde ficam juntos o comando, o validador e o handler. Antes de chegar ao handler, toda chamada
-passa pelo [LoggingBehavior](../../api/src/StartTI.Application/Behaviors/LoggingBehavior.cs) e pelo
-[ValidationBehavior](../../api/src/StartTI.Application/Behaviors/ValidationBehavior.cs).
+passa pelo [LoggingBehavior](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Behaviors/LoggingBehavior.cs) e pelo
+[ValidationBehavior](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Behaviors/ValidationBehavior.cs).
 
 ## Sumário
 
@@ -65,10 +65,10 @@ para `/inicio` (guestGuard).
 
 | O quê | Arquivo |
 |---|---|
-| Rotas | [app.routes.ts](../../web/src/app/app.routes.ts) |
-| Guards | [auth.guards.ts](../../web/src/app/core/auth/auth.guards.ts) |
-| Token em toda chamada e renovação no 401 | [auth.interceptor.ts](../../web/src/app/core/auth/auth.interceptor.ts) |
-| Cabeçalho (Entrar, Criar conta, Sair) | [header.ts](../../web/src/app/layout/header/header.ts) |
+| Rotas | [app.routes.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/app.routes.ts) |
+| Guards | [auth.guards.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/auth/auth.guards.ts) |
+| Token em toda chamada e renovação no 401 | [auth.interceptor.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/auth/auth.interceptor.ts) |
+| Cabeçalho (Entrar, Criar conta, Sair) | [header.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/layout/header/header.ts) |
 
 ---
 
@@ -83,10 +83,10 @@ flowchart TD
 
 | Camada | Arquivo |
 |---|---|
-| Tela | [home.ts](../../web/src/app/pages/home/home.ts) · [system-info.service.ts](../../web/src/app/core/system/system-info.service.ts) |
-| API | [SystemController.cs](../../api/src/StartTI.Api/Controllers/SystemController.cs) |
+| Tela | [home.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/pages/home/home.ts) · [system-info.service.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/system/system-info.service.ts) |
+| API | [SystemController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/SystemController.cs) |
 
-Os health checks (`/health/live` e `/health/ready`) ficam no [Program.cs](../../api/src/StartTI.Api/Program.cs).
+Os health checks (`/health/live` e `/health/ready`) ficam no [Program.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Program.cs).
 
 ---
 
@@ -117,12 +117,12 @@ muitas tentativas → 429.
 
 | Camada | Arquivo |
 |---|---|
-| Tela | [register.ts](../../web/src/app/pages/register/register.ts) · [auth.service.ts](../../web/src/app/core/auth/auth.service.ts) |
-| API | [AuthController.cs](../../api/src/StartTI.Api/Controllers/AuthController.cs) · [RefreshCookie.cs](../../api/src/StartTI.Api/Auth/RefreshCookie.cs) · [AuthConfiguration.cs](../../api/src/StartTI.Api/Auth/AuthConfiguration.cs) (rate limiting) |
-| Caso de uso | [RegisterUser.cs](../../api/src/StartTI.Application/Auth/RegisterUser.cs) · [SessionIssuer.cs](../../api/src/StartTI.Application/Auth/SessionIssuer.cs) |
-| Domínio | [User.cs](../../api/src/StartTI.Domain/Users/User.cs) · [Email.cs](../../api/src/StartTI.Domain/Users/Email.cs) · [Consent.cs](../../api/src/StartTI.Domain/Users/Consent.cs) · [AuditEvent.cs](../../api/src/StartTI.Domain/Auditing/AuditEvent.cs) |
-| Infraestrutura | [PasswordHasherAdapter.cs](../../api/src/StartTI.Infrastructure/Auth/PasswordHasherAdapter.cs) · [JwtAccessTokenService.cs](../../api/src/StartTI.Infrastructure/Auth/JwtAccessTokenService.cs) · [RefreshTokenGenerator.cs](../../api/src/StartTI.Infrastructure/Auth/RefreshTokenGenerator.cs) |
-| Banco | [UserConfiguration.cs](../../api/src/StartTI.Persistence/Configurations/UserConfiguration.cs) · [Repositories.cs](../../api/src/StartTI.Persistence/Repositories/Repositories.cs) |
+| Tela | [register.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/pages/register/register.ts) · [auth.service.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/auth/auth.service.ts) |
+| API | [AuthController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/AuthController.cs) · [RefreshCookie.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Auth/RefreshCookie.cs) · [AuthConfiguration.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Auth/AuthConfiguration.cs) (rate limiting) |
+| Caso de uso | [RegisterUser.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Auth/RegisterUser.cs) · [SessionIssuer.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Auth/SessionIssuer.cs) |
+| Domínio | [User.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/User.cs) · [Email.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/Email.cs) · [Consent.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/Consent.cs) · [AuditEvent.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Auditing/AuditEvent.cs) |
+| Infraestrutura | [PasswordHasherAdapter.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Infrastructure/Auth/PasswordHasherAdapter.cs) · [JwtAccessTokenService.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Infrastructure/Auth/JwtAccessTokenService.cs) · [RefreshTokenGenerator.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Infrastructure/Auth/RefreshTokenGenerator.cs) |
+| Banco | [UserConfiguration.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Persistence/Configurations/UserConfiguration.cs) · [Repositories.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Persistence/Repositories/Repositories.cs) |
 
 ---
 
@@ -147,10 +147,10 @@ flowchart TD
 
 | Camada | Arquivo |
 |---|---|
-| Tela | [login.ts](../../web/src/app/pages/login/login.ts) · [auth.service.ts](../../web/src/app/core/auth/auth.service.ts) |
-| API | [AuthController.cs](../../api/src/StartTI.Api/Controllers/AuthController.cs) |
-| Caso de uso | [LoginUser.cs](../../api/src/StartTI.Application/Auth/LoginUser.cs) · [SessionIssuer.cs](../../api/src/StartTI.Application/Auth/SessionIssuer.cs) |
-| Domínio | [User.cs](../../api/src/StartTI.Domain/Users/User.cs) · [RefreshToken.cs](../../api/src/StartTI.Domain/Users/RefreshToken.cs) |
+| Tela | [login.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/pages/login/login.ts) · [auth.service.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/auth/auth.service.ts) |
+| API | [AuthController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/AuthController.cs) |
+| Caso de uso | [LoginUser.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Auth/LoginUser.cs) · [SessionIssuer.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Auth/SessionIssuer.cs) |
+| Domínio | [User.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/User.cs) · [RefreshToken.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/RefreshToken.cs) |
 
 ---
 
@@ -179,10 +179,10 @@ flowchart TD
 
 | Camada | Arquivo |
 |---|---|
-| Front | [auth.service.ts](../../web/src/app/core/auth/auth.service.ts) (`restore`, `refresh`) · [auth.interceptor.ts](../../web/src/app/core/auth/auth.interceptor.ts) |
-| API | [AuthController.cs](../../api/src/StartTI.Api/Controllers/AuthController.cs) · [RefreshCookie.cs](../../api/src/StartTI.Api/Auth/RefreshCookie.cs) |
-| Caso de uso | [RefreshSession.cs](../../api/src/StartTI.Application/Auth/RefreshSession.cs) |
-| Domínio | [RefreshToken.cs](../../api/src/StartTI.Domain/Users/RefreshToken.cs) |
+| Front | [auth.service.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/auth/auth.service.ts) (`restore`, `refresh`) · [auth.interceptor.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/auth/auth.interceptor.ts) |
+| API | [AuthController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/AuthController.cs) · [RefreshCookie.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Auth/RefreshCookie.cs) |
+| Caso de uso | [RefreshSession.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Auth/RefreshSession.cs) |
+| Domínio | [RefreshToken.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/RefreshToken.cs) |
 | Decisão | [ADR 0005](../adr/0005-jwt-e-cookie-de-renovacao.md) (sessão com JWT curto e refresh em cookie) |
 
 ---
@@ -201,9 +201,9 @@ flowchart TD
 
 | Camada | Arquivo |
 |---|---|
-| Front | [header.ts](../../web/src/app/layout/header/header.ts) · [auth.service.ts](../../web/src/app/core/auth/auth.service.ts) · [diagnostic.store.ts](../../web/src/app/core/diagnostic/diagnostic.store.ts) (esquece o diagnóstico ao trocar de conta) |
-| API | [AuthController.cs](../../api/src/StartTI.Api/Controllers/AuthController.cs) |
-| Caso de uso | [LogoutUser.cs](../../api/src/StartTI.Application/Auth/LogoutUser.cs) |
+| Front | [header.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/layout/header/header.ts) · [auth.service.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/auth/auth.service.ts) · [diagnostic.store.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/diagnostic/diagnostic.store.ts) (esquece o diagnóstico ao trocar de conta) |
+| API | [AuthController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/AuthController.cs) |
+| Caso de uso | [LogoutUser.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Auth/LogoutUser.cs) |
 
 ---
 
@@ -229,10 +229,10 @@ flowchart TD
 
 | Camada | Arquivo |
 |---|---|
-| Front | [auth.guards.ts](../../web/src/app/core/auth/auth.guards.ts) (`termsGuard`) · [terms-update.ts](../../web/src/app/pages/terms-update/terms-update.ts) · [terms.ts](../../web/src/app/pages/terms/terms.ts) (texto e versão) |
-| API | [MeController.cs](../../api/src/StartTI.Api/Controllers/MeController.cs) |
-| Caso de uso | [GetCurrentUser.cs](../../api/src/StartTI.Application/Users/GetCurrentUser.cs) (`AcceptTerms`) · [AuthResult.cs](../../api/src/StartTI.Application/Auth/AuthResult.cs) (`pendingTermsVersion`) |
-| Domínio | [User.cs](../../api/src/StartTI.Domain/Users/User.cs) · [Consent.cs](../../api/src/StartTI.Domain/Users/Consent.cs) |
+| Front | [auth.guards.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/auth/auth.guards.ts) (`termsGuard`) · [terms-update.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/pages/terms-update/terms-update.ts) · [terms.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/pages/terms/terms.ts) (texto e versão) |
+| API | [MeController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/MeController.cs) |
+| Caso de uso | [GetCurrentUser.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Users/GetCurrentUser.cs) (`AcceptTerms`) · [AuthResult.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Auth/AuthResult.cs) (`pendingTermsVersion`) |
+| Domínio | [User.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/User.cs) · [Consent.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/Consent.cs) |
 
 ---
 
@@ -259,12 +259,12 @@ flowchart TD
 
 | Camada | Arquivo |
 |---|---|
-| Tela | [diagnostic.ts](../../web/src/app/pages/diagnostic/diagnostic.ts) · [diagnostic.html](../../web/src/app/pages/diagnostic/diagnostic.html) · [start.ts](../../web/src/app/pages/start/start.ts) (botão do /inicio) |
-| Estado e API do front | [diagnostic.store.ts](../../web/src/app/core/diagnostic/diagnostic.store.ts) · [diagnostic.api.ts](../../web/src/app/core/diagnostic/diagnostic.api.ts) |
-| API | [DiagnosticController.cs](../../api/src/StartTI.Api/Controllers/DiagnosticController.cs) |
-| Caso de uso | [DiagnosticUseCases.cs](../../api/src/StartTI.Application/Diagnostics/DiagnosticUseCases.cs) (todos os do diagnóstico) |
-| Domínio | [DiagnosticAttempt.cs](../../api/src/StartTI.Domain/Diagnostics/DiagnosticAttempt.cs) · [Questionnaire.cs](../../api/src/StartTI.Domain/Diagnostics/Questionnaire.cs) |
-| Conteúdo | [content/diagnostico/v1.yaml](../../content/diagnostico/v1.yaml) · [YamlQuestionnaireCatalog.cs](../../api/src/StartTI.Infrastructure/Content/YamlQuestionnaireCatalog.cs) · [QuestionnaireRules.cs](../../api/src/StartTI.Domain/Diagnostics/QuestionnaireRules.cs) (validação do YAML) |
+| Tela | [diagnostic.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/pages/diagnostic/diagnostic.ts) · [diagnostic.html](https://github.com/StartiProject/starti-web/blob/main/src/app/pages/diagnostic/diagnostic.html) · [start.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/pages/start/start.ts) (botão do /inicio) |
+| Estado e API do front | [diagnostic.store.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/diagnostic/diagnostic.store.ts) · [diagnostic.api.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/diagnostic/diagnostic.api.ts) |
+| API | [DiagnosticController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/DiagnosticController.cs) |
+| Caso de uso | [DiagnosticUseCases.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Diagnostics/DiagnosticUseCases.cs) (todos os do diagnóstico) |
+| Domínio | [DiagnosticAttempt.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Diagnostics/DiagnosticAttempt.cs) · [Questionnaire.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Diagnostics/Questionnaire.cs) |
+| Conteúdo | [content/diagnostico/v1.yaml](https://github.com/StartiProject/starti-api/blob/main/content/diagnostico/v1.yaml) · [YamlQuestionnaireCatalog.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Infrastructure/Content/YamlQuestionnaireCatalog.cs) · [QuestionnaireRules.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Diagnostics/QuestionnaireRules.cs) (validação do YAML) |
 
 ---
 
@@ -291,11 +291,11 @@ flowchart TD
 
 | Camada | Arquivo |
 |---|---|
-| Tela e estado | [diagnostic.ts](../../web/src/app/pages/diagnostic/diagnostic.ts) (`next`) · [diagnostic.store.ts](../../web/src/app/core/diagnostic/diagnostic.store.ts) (`saveAnswers`) |
-| API | [DiagnosticController.cs](../../api/src/StartTI.Api/Controllers/DiagnosticController.cs) |
-| Caso de uso | [DiagnosticUseCases.cs](../../api/src/StartTI.Application/Diagnostics/DiagnosticUseCases.cs) (`SaveDiagnosticAnswers`) |
-| Domínio | [DiagnosticAttempt.cs](../../api/src/StartTI.Domain/Diagnostics/DiagnosticAttempt.cs) |
-| Banco | [DiagnosticAttemptConfiguration.cs](../../api/src/StartTI.Persistence/Configurations/DiagnosticAttemptConfiguration.cs) (`jsonb`, `xmin`) · [Repositories.cs](../../api/src/StartTI.Persistence/Repositories/Repositories.cs) |
+| Tela e estado | [diagnostic.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/pages/diagnostic/diagnostic.ts) (`next`) · [diagnostic.store.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/diagnostic/diagnostic.store.ts) (`saveAnswers`) |
+| API | [DiagnosticController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/DiagnosticController.cs) |
+| Caso de uso | [DiagnosticUseCases.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Diagnostics/DiagnosticUseCases.cs) (`SaveDiagnosticAnswers`) |
+| Domínio | [DiagnosticAttempt.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Diagnostics/DiagnosticAttempt.cs) |
+| Banco | [DiagnosticAttemptConfiguration.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Persistence/Configurations/DiagnosticAttemptConfiguration.cs) (`jsonb`, `xmin`) · [Repositories.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Persistence/Repositories/Repositories.cs) |
 | Decisão | [ADR 0011](../adr/0011-diagnostico-em-jsonb-com-xmin.md) |
 
 ---
@@ -324,10 +324,10 @@ A taxa de conclusão (começaram × concluíram) sai dos eventos de auditoria:
 
 | Camada | Arquivo |
 |---|---|
-| Estado | [diagnostic.store.ts](../../web/src/app/core/diagnostic/diagnostic.store.ts) (`complete`) |
-| API | [DiagnosticController.cs](../../api/src/StartTI.Api/Controllers/DiagnosticController.cs) |
-| Caso de uso | [DiagnosticUseCases.cs](../../api/src/StartTI.Application/Diagnostics/DiagnosticUseCases.cs) (`CompleteDiagnostic`) |
-| Domínio | [DiagnosticAttempt.cs](../../api/src/StartTI.Domain/Diagnostics/DiagnosticAttempt.cs) (`Complete`) · [DiagnosticProfile.cs](../../api/src/StartTI.Domain/Diagnostics/DiagnosticProfile.cs) (cálculo do perfil) |
+| Estado | [diagnostic.store.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/core/diagnostic/diagnostic.store.ts) (`complete`) |
+| API | [DiagnosticController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/DiagnosticController.cs) |
+| Caso de uso | [DiagnosticUseCases.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Diagnostics/DiagnosticUseCases.cs) (`CompleteDiagnostic`) |
+| Domínio | [DiagnosticAttempt.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Diagnostics/DiagnosticAttempt.cs) (`Complete`) · [DiagnosticProfile.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Diagnostics/DiagnosticProfile.cs) (cálculo do perfil) |
 
 ---
 
@@ -346,10 +346,10 @@ flowchart TD
 
 | Camada | Arquivo |
 |---|---|
-| Tela | [profile.ts](../../web/src/app/pages/profile/profile.ts) · [profile.html](../../web/src/app/pages/profile/profile.html) |
-| API | [DiagnosticController.cs](../../api/src/StartTI.Api/Controllers/DiagnosticController.cs) (`ProfileController`, no fim do arquivo) |
-| Caso de uso | [DiagnosticUseCases.cs](../../api/src/StartTI.Application/Diagnostics/DiagnosticUseCases.cs) (`GetProfile`) |
-| Domínio | [DiagnosticProfile.cs](../../api/src/StartTI.Domain/Diagnostics/DiagnosticProfile.cs) |
+| Tela | [profile.ts](https://github.com/StartiProject/starti-web/blob/main/src/app/pages/profile/profile.ts) · [profile.html](https://github.com/StartiProject/starti-web/blob/main/src/app/pages/profile/profile.html) |
+| API | [DiagnosticController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/DiagnosticController.cs) (`ProfileController`, no fim do arquivo) |
+| Caso de uso | [DiagnosticUseCases.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Diagnostics/DiagnosticUseCases.cs) (`GetProfile`) |
+| Domínio | [DiagnosticProfile.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Diagnostics/DiagnosticProfile.cs) |
 
 ---
 
