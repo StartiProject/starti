@@ -6,7 +6,7 @@ Sprint 5 (regra do doc de estratégia: nada fora do MVP antes da semana 12).
 ## Épico: Contas e privacidade (continua após a Sprint 1)
 
 - Exclusão da conta pela própria pessoa (direito da LGPD; hoje o pedido é manual, como dizem os termos). **Antes do beta.**
-- Recuperação de senha por e-mail (precisa de serviço de envio).
+- Serviço de envio de e-mail de verdade (a recuperação de senha da Sprint 4 usa um servidor de teste local). Entra com o deploy público.
 - Login com Google.
 - Rate limiting próprio para o cadastro (hoje divide a política `login`).
 - Política de retenção da tabela `audit_events`.
