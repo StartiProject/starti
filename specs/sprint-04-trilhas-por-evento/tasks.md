@@ -97,7 +97,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t7"></a>
 ### T7. Consumidor da recomendação e endpoint
 
-- [ ] **Pronto quando:** `RecommendTrails` roda no Worker e grava em `recommendations`, `GET /api/recommendation`
+- [x] **Pronto quando:** `RecommendTrails` roda no Worker e grava em `recommendations`, `GET /api/recommendation`
   responde `pending`, `ready` e `404`, e testes de integração cobrem as três situações, a anterior durante o recálculo
   e o refazer.
 - **Atende:** [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) ([#42](https://github.com/StartiProject/starti/issues/42))
@@ -107,7 +107,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t8"></a>
 ### T8. Escolha da trilha
 
-- [ ] **Pronto quando:** a tabela `trail_choices`, o `PUT /api/recommendation/choice`, o `chosenTrailId` e o
+- [x] **Pronto quando:** a tabela `trail_choices`, o `PUT /api/recommendation/choice`, o `chosenTrailId` e o
   `chosenTrailOutdated` no `GET` e a auditoria `TrailChosen` existem, e testes cobrem escolher, trocar, trilha fora da
   recomendação (`400`) e a escolha que fica depois de refazer.
 - **Atende:** [US-24](requirements.md#us-24-escolher-a-minha-trilha) ([#43](https://github.com/StartiProject/starti/issues/43))
