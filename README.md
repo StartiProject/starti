@@ -17,10 +17,10 @@ Este é o da **plataforma**: specs, decisões, processo e o compose que sobe tud
 | [`starti-web`](https://github.com/StartiProject/starti-web) | Angular 22 | CMS da curadoria (a renomear para `starti-cms`) |
 | [`starti-cms-api`](https://github.com/StartiProject/starti-cms-api) | Python + FastAPI | Conteúdo e camada de IA, com revisão humana |
 
-## Estado atual: Sprint 3 concluída (v0.4.0)
+## Estado atual: Sprint 3 concluída (v0.4.1)
 
 A pessoa usa o StartTI por um app em Expo, o mesmo código no navegador e no celular: cria a conta, faz o diagnóstico
-em etapas (pode parar e continuar em outro aparelho) e vê o perfil. No celular, o token de renovação fica no
+em etapas (pode parar e continuar em outro aparelho) e vê os seus níveis. No celular, o token de renovação fica no
 armazenamento seguro do sistema. O front Angular virou o CMS da curadoria: só contas com perfil de curadoria entram,
 e a fila de revisão já lê o serviço Python, que tem banco próprio com pgvector e valida o mesmo JWT da API.
 
@@ -70,7 +70,7 @@ produto (P01 a P07) nas issues.
 - **API:** .NET 10 (LTS), Clean Architecture, CQRS (mediador próprio + FluentValidation), EF Core, PostgreSQL + pgvector,
   JWT + refresh token em cookie, Serilog, rate limiting
 - **Testes:** xUnit, Testcontainers (Postgres real, no .NET e no Python), jest-expo + Testing Library, Vitest, pytest
-- **App:** Expo (React Native + React Native Web), expo-router, TanStack Query, react-hook-form + zod, expo-secure-store
+- **App:** Expo (React Native + React Native Web), React Navigation, Redux Toolkit + RTK Query, styled-components, react-hook-form + zod, expo-secure-store
 - **CMS:** Angular 22 com signals, `httpResource`, Angular Material, interceptors e guards funcionais
 - **Conteúdo e IA:** Python 3.13, FastAPI, Pydantic, SQLAlchemy 2, Alembic, PyJWT, uv, Ruff e mypy
 - **Conteúdo:** questionário curado em YAML (YamlDotNet), versionado no Git e validado no CI

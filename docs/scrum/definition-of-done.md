@@ -23,3 +23,5 @@ um problema escapa.
 - [ ] Review e retrospectiva escritas em `docs/scrum/sprints/`.
 - [ ] Merge na `main` de cada repositório tocado, que cria as releases (pontos de restauração).
 - [ ] Captura de tela olhada antes da review: telas reaproveitadas e avisos sobrepostos só aparecem nela. *(Retro da Sprint 3)*
+- [ ] Tela nova ou alterada do app aberta no celular (Expo Go, Android e iPhone), não só na web: a nova arquitetura do
+  React Native e o Babel se comportam diferente. *(Depois da review da Sprint 3)*

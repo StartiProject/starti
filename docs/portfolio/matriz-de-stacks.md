@@ -24,9 +24,10 @@ Onde cada stack aparece no código e qual decisão a justifica. Atualizada na Sp
 | Postgres `jsonb` + concorrência otimista (`xmin`) | `starti-api`: `src/StartTI.Persistence/Configurations` | 0011 | ✅ Sprint 2 |
 | NgRx SignalStore | — (saiu com as telas da pessoa usuária) | 0012 | ✅ Sprint 2 · retirado na Sprint 3; volta quando o CMS tiver estado compartilhado |
 | Repositórios separados por parte do sistema | organização StartiProject: `starti`, `starti-api`, `starti-app`, `starti-web`, `starti-cms-api` | 0013 | ✅ Sprint 3 |
-| Expo (React Native + React Native Web) + expo-router | `starti-app`: `src/app` | 0014 | ✅ Sprint 3 |
-| TanStack Query + react-hook-form + zod | `starti-app`: `src/diagnostic/queries.ts`, `src/app/cadastro.tsx` | 0014 | ✅ Sprint 3 |
-| Sessão no app nativo (token no corpo + `expo-secure-store`) | `starti-api`: `src/StartTI.Api/Auth/NativeClient.cs` · `starti-app`: `src/auth` | 0015 | ✅ Sprint 3 |
+| Expo (React Native + React Native Web) + React Navigation | `starti-app`: `src/starter`, `src/pages` | 0014, 0017 | ✅ Sprint 3 |
+| Redux Toolkit + RTK Query + react-hook-form + zod | `starti-app`: `src/redux`, `src/pages/Register` | 0017 | ✅ Sprint 3 |
+| styled-components com tema claro e escuro | `starti-app`: `src/components`, `src/common/theme` | 0017 | ✅ Sprint 3 |
+| Sessão no app nativo (token no corpo + `expo-secure-store`) | `starti-api`: `src/StartTI.Api/Auth/NativeClient.cs` · `starti-app`: `src/core/auth` | 0015 | ✅ Sprint 3 |
 | jest-expo + Testing Library (React Native) | `starti-app`: `src/__tests__` | 0014 | ✅ Sprint 3 |
 | Perfis de acesso (claim `role`) e JWT validado por dois serviços | `starti-api`: `src/StartTI.Domain/Users/UserRole.cs` · `starti-cms-api`: `api/auth.py` · `starti-web`: `curatorGuard` | 0016 | ✅ Sprint 3 |
 | Python 3.13 + FastAPI + Pydantic + uv + Ruff + mypy strict | `starti-cms-api` | 0014 | ✅ Sprint 3 |
