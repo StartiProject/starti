@@ -19,6 +19,14 @@ Sprint 5 (regra do doc de estratégia: nada fora do MVP antes da semana 12).
   das Sprints 2 e 3, que acharam defeitos de tela que os testes de unidade não pegavam. Cuidar do rate limiting do
   login (retro da Sprint 3).
 
+## Experiência do app
+
+- Revisão de UX e design do `starti-app` com padrões atuais: tema e componentes base, revisão das telas (login,
+  cadastro, abas, diagnóstico) e contraste conferido nos dois temas. O layout vem da versão inicial, de 2022
+  (ADR 0017). Começa por uma referência visual das telas principais, aprovada pelo Product Owner. **Antes da demo
+  pública.** As telas novas já saem no padrão novo.
+- Pesquisas e Chat: as abas existem, mas são só a tela de "em breve".
+
 ## Épicos do MVP
 
 - **Diagnóstico** (Sprint 2), **Recomendação** (Sprint 3), **IA** (Sprint 4), **Plano e demo** (Sprint 5).
@@ -28,7 +36,6 @@ Sprint 5 (regra do doc de estratégia: nada fora do MVP antes da semana 12).
 
 - Agentes, servidor MCP e evals contínuos da camada de IA.
 - Painel institucional (B2B) como microfrontend.
-- App nativo (o protótipo em Expo está arquivado no repositório antigo).
 - Match com empresas e vagas.
 - Marketplace de mentores e pagamento entre usuários.
 - Gamificação: níveis, ranking, comunidade.

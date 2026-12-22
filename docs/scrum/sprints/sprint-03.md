@@ -2,13 +2,13 @@
 
 - **Período:** 2026-12-20 a 2026-12-21 (timebox de 2 semanas, encerrada antes)
 - **Sprint Goal:** a pessoa usa o StartTI pelo app em Expo (web e celular) e a curadoria entra no CMS. ✅ atingido
-- **Incremento:** v0.4.0 · spec em [`specs/sprint-03-app-e-cms`](../../../specs/sprint-03-app-e-cms)
+- **Incremento:** v0.4.0, e v0.4.1 com o app sobre a versão inicial (abaixo) · spec em [`specs/sprint-03-app-e-cms`](../../../specs/sprint-03-app-e-cms)
 
 | Repositório | Versão | O que entrou |
 |---|---|---|
 | `starti` | 0.4.0 | Plataforma: compose dos cinco serviços, ADRs 0013 a 0016, mapa dos fluxos com o app e o CMS |
 | `starti-api` | 0.4.0 | Token de renovação no corpo para o app nativo (ADR 0015) e perfil de curadoria (ADR 0016) |
-| `starti-app` | 0.1.0 | App Expo: conta, termos, diagnóstico em etapas com retomada, perfil |
+| `starti-app` | 0.1.0 → 0.2.0 | App Expo: conta, termos, diagnóstico em etapas com retomada, perfil. Na v0.2.0, sobre a versão inicial |
 | `starti-web` | 0.4.0 | Vira o CMS: só curadoria (`curatorGuard`) e a fila de revisão |
 | `starti-cms-api` | 0.2.0 | Banco próprio com Alembic e pgvector, JWT da API validado, `GET /api/rascunhos` |
 
@@ -63,3 +63,23 @@ repositórios, por um roteiro Playwright:
 | Testes do app pelas rotas reais (`renderRouter`) com a API simulada por rotas: pegaram o salto de etapa | Defeitos de tela reaproveitada e de layout só apareceram na captura, de novo (como na Sprint 2) | DoD: olhar a captura antes da review. Product Backlog: o roteiro Playwright desta review vira o e2e no CI |
 | Contrato primeiro: a API entregou `role` e o modo nativo antes dos fronts | O push para `starti-api` e `starti-app` precisou de ponte e de aprovação manual, porque os nomes colidem com repositórios pessoais | Product Owner arquiva os repositórios pessoais antigos; a ponte some quando a colisão acabar |
 | Testcontainers também no Python: a migration roda num Postgres real com pgvector | O rate limiting do login barrou o roteiro da demo, que entrava várias vezes do mesmo IP | O e2e do backlog usa contas e logins mínimos, ou uma política própria no compose de teste |
+
+## Depois da review (v0.4.1)
+
+O Product Owner decidiu que o app parte da versão inicial do projeto, com o fluxo novo de conta e diagnóstico
+dentro dela (ADR 0017). O `starti-app` sobe para a v0.2.0:
+
+- **Base:** React Navigation com abas (Níveis, Pesquisas, Início, Chat e Perfil), Redux Toolkit + RTK Query e
+  styled-components. O perfil do diagnóstico passa a ser a aba Níveis.
+- **Logo:** "Starti", com o "ti" nas cores da marca.
+- **Testado no celular de verdade**, pelo Expo Go no Android e no iPhone, contra a API do compose. Foi o que achou os
+  dois bugs abaixo, que a web e os testes não mostravam:
+  - [#55](https://github.com/StartiProject/starti/issues/55): o app não abria no Expo Go por causa de plugins do
+    Babel em modo `loose`.
+  - [#56](https://github.com/StartiProject/starti/issues/56): cabeçalho e rodapé das abas deslocados pela área
+    segura. Ganhou um teste que barra a volta do erro.
+- **Testes do app:** 24, com o app inteiro aberto num link (`renderApp`).
+- **Mapa dos fluxos, matriz de stacks e README** atualizados para os arquivos novos.
+
+**Lição para a próxima sprint:** tela de app só está pronta depois de aberta no celular, não só na web. Entra na
+Definition of Done.
