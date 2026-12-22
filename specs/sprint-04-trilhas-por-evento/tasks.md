@@ -38,7 +38,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t1"></a>
 ### T1. ADR 0018 e catálogo de trilhas
 
-- [ ] **Pronto quando:** o ADR da mensageria está em `docs/adr/`, e o Product Owner aprovou as trilhas e os pesos.
+- [x] **Pronto quando:** o ADR da mensageria está em `docs/adr/`, e o Product Owner aprovou as trilhas e os pesos.
 - **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)) · [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) ([#42](https://github.com/StartiProject/starti/issues/42))
 - **Desenho:** [ADR 0018](design.md#adr-0018) · [Catálogo de trilhas](design.md#catálogo-de-trilhas)
 - **Estimativa:** 1,5 h
@@ -57,7 +57,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t3"></a>
 ### T3. Outbox
 
-- [ ] **Pronto quando:** a tabela `outbox_messages`, a migration e o `IOutbox` existem, `CompleteDiagnostic` grava
+- [x] **Pronto quando:** a tabela `outbox_messages`, a migration e o `IOutbox` existem, `CompleteDiagnostic` grava
   `DiagnosticoConcluido`, e um teste de integração mostra o evento e a conclusão na mesma transação, e nenhum dos dois
   quando o `Commit` falha.
 - **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.1
@@ -67,7 +67,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t4"></a>
 ### T4. Projeto de mensageria e Worker
 
-- [ ] **Pronto quando:** `StartTI.Messaging.RabbitMq` (conexão, topologia, publicador com confirmação) e
+- [x] **Pronto quando:** `StartTI.Messaging.RabbitMq` (conexão, topologia, publicador com confirmação) e
   `StartTI.Worker` com o relay existem, o Dockerfile tem o alvo `worker`, e testes com RabbitMQ real cobrem a
   publicação em até 5 s e o broker fora do ar sem perder o evento.
 - **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.2 e R-06.3
@@ -77,7 +77,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t5"></a>
 ### T5. Consumidor com inbox, retry e DLQ
 
-- [ ] **Pronto quando:** a base de consumidor tem `ack` manual, filas de retry e DLQ, e testes com RabbitMQ real
+- [x] **Pronto quando:** a base de consumidor tem `ack` manual, filas de retry e DLQ, e testes com RabbitMQ real
   cobrem mensagem repetida sem efeito duplo e 3 falhas indo para a DLQ.
 - **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.4 a R-06.6
 - **Desenho:** [Topologia no RabbitMQ](design.md#topologia-no-rabbitmq) · [Inbox](design.md#inbox)
@@ -88,7 +88,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t6"></a>
 ### T6. Recomendação no domínio
 
-- [ ] **Pronto quando:** `content/trilhas/v1.yaml` é validado no CI, `TrailCatalog` e `TrailRecommender` existem, e
+- [x] **Pronto quando:** `content/trilhas/v1.yaml` é validado no CI, `TrailCatalog` e `TrailRecommender` existem, e
   testes de unidade cobrem o mínimo de 60, o máximo de 3, o perfil equilibrado, o empate e o porquê.
 - **Atende:** [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) ([#42](https://github.com/StartiProject/starti/issues/42))
 - **Desenho:** [Catálogo de trilhas](design.md#catálogo-de-trilhas) · [Regra da recomendação](design.md#regra-da-recomendação)
