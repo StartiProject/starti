@@ -119,7 +119,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t9"></a>
 ### T9. Pedido e troca de senha na API
 
-- [ ] **Pronto quando:** `POST /api/auth/password-reset` (sempre `202`, rate limiting próprio) e
+- [x] **Pronto quando:** `POST /api/auth/password-reset` (sempre `202`, rate limiting próprio) e
   `POST /api/auth/password-reset/confirm` existem, com a tabela `password_reset_tokens`, a revogação das sessões e a
   auditoria; testes cobrem conta inexistente com a mesma resposta, token usado, vencido e substituído, senha fraca e as
   sessões revogadas.
@@ -130,7 +130,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t10"></a>
 ### T10. Consumidor do e-mail
 
-- [ ] **Pronto quando:** `SendPasswordResetEmail` roda no Worker com o `IEmailSender` (MailKit) e o link usa
+- [x] **Pronto quando:** `SendPasswordResetEmail` roda no Worker com o `IEmailSender` (MailKit) e o link usa
   `App:PublicUrl`; um teste de integração com o Mailpit (Testcontainers) recebe o e-mail com um link que funciona na
   [T9](#t9), e o retry depois de uma falha do SMTP envia um link novo.
 - **Atende:** [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) ([#49](https://github.com/StartiProject/starti/issues/49)) · [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.7

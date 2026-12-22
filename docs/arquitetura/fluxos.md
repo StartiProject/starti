@@ -40,6 +40,7 @@ passa pelo [LoggingBehavior](https://github.com/StartiProject/starti-api/blob/ma
 13. [Publicar os eventos da outbox (Worker)](#13-publicar-os-eventos-da-outbox-worker)
 14. [Calcular a recomendação (Worker)](#14-calcular-a-recomendação-worker)
 15. [Ver e escolher a trilha](#15-ver-e-escolher-a-trilha)
+16. [Recuperar a senha](#16-recuperar-a-senha)
 
 ---
 
@@ -488,3 +489,39 @@ flowchart TD
 | API | [RecommendationController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/RecommendationController.cs) |
 | Caso de uso | [RecommendationUseCases.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Recommendations/RecommendationUseCases.cs) (`GetRecommendation`, `ChooseTrail`) |
 | Domínio | [Recommendation.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Recommendations/Recommendation.cs) (`Recommendation`, `TrailChoice`) |
+
+---
+
+## 16. Recuperar a senha
+
+As telas do app chegam na [T12](../../specs/sprint-04-trilhas-por-evento/tasks.md#t12). O e-mail sai pelo Worker; no
+compose, ele cai no Mailpit (http://localhost:8025).
+
+```mermaid
+flowchart TD
+  P["POST /api/auth/password-reset<br/>(limite por IP)"]:::api --> U["RequestPasswordReset"]:::app
+  U --> R["202, exista a conta ou não"]:::front
+  U -->|conta existe, até 3 pedidos em 15 min| O[("outbox: recuperacao-de-senha.solicitada.v1<br/>+ audit_events: password_reset_requested")]:::db
+  O -.->|fluxo 13| C["PasswordResetConsumer → SendPasswordResetEmail"]:::app
+  C --> T[("password_reset_tokens: só o hash, 30 min<br/>(nova tentativa troca o token)")]:::db
+  T --> M["SmtpEmailSender: e-mail com<br/>App:PublicUrl/redefinir-senha?token=…"]:::infra
+  M --> I[("inbox_messages, só depois do envio")]:::db
+  M --> L["POST /api/auth/password-reset/confirm"]:::api --> H["ResetPassword"]:::app
+  H --> V{"token existe, não usado, não vencido<br/>e o mais novo da conta?"}:::dom
+  V -->|não| B["400, a mesma mensagem"]:::front
+  V -->|sim| S[("users: senha nova; token usado;<br/>refresh_tokens revogados; audit_events: password_reset")]:::db
+  classDef front fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+  classDef api fill:#ede7f6,stroke:#5e35b1,color:#311b92
+  classDef app fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+  classDef dom fill:#fff8e1,stroke:#f9a825,color:#6d4c00
+  classDef db fill:#eceff1,stroke:#546e7a,color:#263238
+  classDef infra fill:#fce4ec,stroke:#ad1457,color:#880e4f
+```
+
+| Camada | Arquivo |
+|---|---|
+| API | [AuthController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/AuthController.cs) (`password-reset`) · [AuthConfiguration.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Auth/AuthConfiguration.cs) (limite por IP) |
+| Caso de uso | [PasswordReset.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Auth/PasswordReset.cs) (`RequestPasswordReset`, `ResetPassword`, `SendPasswordResetEmail`, texto do e-mail) |
+| Consumidor | [PasswordResetConsumer.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Worker/Consumers/PasswordResetConsumer.cs) |
+| Domínio | [PasswordResetToken.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/PasswordResetToken.cs) · [User.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/User.cs) (`ChangePassword`) |
+| E-mail | [SmtpEmailSender.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Infrastructure/Email/SmtpEmailSender.cs) (MailKit) |
