@@ -6,6 +6,8 @@
 #   API .NET                http://localhost:5080
 #   Serviço Python (CMS)    http://localhost:5090
 #   Postgres                localhost:5432
+#   RabbitMQ (painel)       http://localhost:15672   (startti / startti)
+#   E-mail de teste         http://localhost:8025    (Mailpit: nada sai para fora)
 services:
   db:
     image: pgvector/pgvector:pg17
@@ -42,6 +44,54 @@ services:
       db:
         condition: service_healthy
 
+  # Publica a outbox no RabbitMQ e roda os consumidores (ADR 0018). A API não depende dele.
+  worker:
+    build:
+      context: ../starti-api
+      target: worker
+    environment:
+      DOTNET_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=db;Port=5432;Database=startti;Username=startti;Password=startti;Gss Encryption Mode=Disable
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: startti
+      RabbitMq__Password: startti
+      Smtp__Host: mailpit
+      Smtp__Port: "1025"
+      Smtp__From: StartTI <nao-responda@startti.local>
+      App__PublicUrl: http://localhost:8080
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+      api:
+        condition: service_started
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    environment:
+      # Credenciais só para o ambiente local.
+      RABBITMQ_DEFAULT_USER: startti
+      RABBITMQ_DEFAULT_PASS: startti
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Servidor de e-mail de teste: recebe o SMTP do Worker e mostra a caixa de entrada. Não entrega nada.
+  mailpit:
+    image: axllent/mailpit:v1.35
+    ports:
+      - "8025:8025"
+
   cms-api:
     build: ../starti-cms-api
     environment:
@@ -72,3 +122,4 @@ services:
 
 volumes:
   db-data:
+  rabbitmq-data:
