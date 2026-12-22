@@ -1,7 +1,9 @@
 # Sprint 4: trilhas calculadas por um evento
 
+**Navegação:** Requisitos (este) · [Desenho](design.md) · [Tarefas](tasks.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
+
 - **Marco:** [Sprint 4 · Trilhas por evento](https://github.com/StartiProject/starti/milestone/5)
-- **Épicos:** P04 Recomendação de trilhas (#30) e Contas e privacidade (#27)
+- **Épicos:** P04 Recomendação de trilhas ([#30](https://github.com/StartiProject/starti/issues/30)) e Contas e privacidade ([#27](https://github.com/StartiProject/starti/issues/27))
 - **Período:** 2026-12-22 a 2027-01-11 (3 semanas)
 - **Timebox:** ~32 h (estimativa de 34,5 h, com a folga definida no [tasks.md](tasks.md))
 
@@ -13,18 +15,18 @@ mesma fila envia o e-mail de recuperação de senha.
 
 ## Sprint Backlog (escolhido na Planning de 2026-12-22)
 
-| Issue | Item | Estimativa |
-|---|---|---|
-| #42 | US-23. Receber as trilhas recomendadas | 8,5 h |
-| #43 | US-24. Escolher a minha trilha | 2,5 h |
-| #49 | US-30. Recuperar a senha por e-mail | 7 h |
-| #57 | EN-06. Mensageria com outbox, inbox, retry e DLQ | 12,5 h |
-| #58 | EN-07. RabbitMQ, Worker e e-mail de teste no compose | 1,5 h |
-| — | Review, retrospectiva e documentação | 2,5 h |
-| | **Total** | **34,5 h** |
+| Issue | Item | Tarefas | Estimativa |
+|---|---|---|---|
+| [#42](https://github.com/StartiProject/starti/issues/42) | [US-23. Receber as trilhas recomendadas](#us-23-receber-as-trilhas-recomendadas) | [T1](tasks.md#t1) · [T6](tasks.md#t6) · [T7](tasks.md#t7) · [T11](tasks.md#t11) | 8,5 h |
+| [#43](https://github.com/StartiProject/starti/issues/43) | [US-24. Escolher a minha trilha](#us-24-escolher-a-minha-trilha) | [T8](tasks.md#t8) · [T11](tasks.md#t11) | 2,5 h |
+| [#49](https://github.com/StartiProject/starti/issues/49) | [US-30. Recuperar a senha por e-mail](#us-30-recuperar-a-senha-por-e-mail) | [T9](tasks.md#t9) · [T10](tasks.md#t10) · [T12](tasks.md#t12) | 7 h |
+| [#57](https://github.com/StartiProject/starti/issues/57) | [EN-06. Mensageria com outbox e inbox](#en-06-mensageria-com-outbox-e-inbox) | [T1](tasks.md#t1) · [T3](tasks.md#t3) · [T4](tasks.md#t4) · [T5](tasks.md#t5) · [T10](tasks.md#t10) | 12,5 h |
+| [#58](https://github.com/StartiProject/starti/issues/58) | [EN-07. RabbitMQ, Worker e e-mail de teste no compose](#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) | [T2](tasks.md#t2) | 1,5 h |
+| — | Review, retrospectiva e documentação | [T13](tasks.md#t13) | 2,5 h |
+| | **Total** | | **34,5 h** |
 
-A sprint passa de 2 para 3 semanas para caber as cinco histórias (decisão do Product Owner). A divisão por tarefa
-está no [tasks.md](tasks.md).
+A sprint passa de 2 para 3 semanas para caber as cinco histórias (decisão do Product Owner). Cada tarefa está no
+[tasks.md](tasks.md), com o link de volta para a história e para o desenho.
 
 ## Por que mensageria agora
 
@@ -51,7 +53,9 @@ consumidores novos entram depois sem mudar quem publica.
 
 ## User stories e critérios de aceite
 
-### US-23. Receber as trilhas recomendadas (#42)
+### US-23. Receber as trilhas recomendadas
+
+> **Issue:** [#42](https://github.com/StartiProject/starti/issues/42) · **Tarefas:** [T6](tasks.md#t6) · [T7](tasks.md#t7) · [T11](tasks.md#t11) · **Desenho:** [Recomendação](design.md#recomendação) · [Tabela e endpoint](design.md#tabela-e-endpoint) · [App](design.md#app)
 
 - **QUANDO** a pessoa conclui o diagnóstico **ENTÃO** a resposta chega sem esperar o cálculo, e a aba Níveis mostra
   "Calculando as suas trilhas…" até a recomendação ficar pronta.
@@ -64,7 +68,9 @@ consumidores novos entram depois sem mudar quem publica.
 - **QUANDO** a recomendação demora mais de 30 segundos **ENTÃO** o app para de esperar e mostra "As trilhas ainda
   estão sendo calculadas. Volte daqui a pouco.", sem erro.
 
-### US-24. Escolher a minha trilha (#43)
+### US-24. Escolher a minha trilha
+
+> **Issue:** [#43](https://github.com/StartiProject/starti/issues/43) · **Tarefas:** [T8](tasks.md#t8) · [T11](tasks.md#t11) · **Desenho:** [Escolha da trilha](design.md#escolha-da-trilha) · [App](design.md#app)
 
 - **QUANDO** a pessoa toca em "Seguir esta trilha" numa das trilhas recomendadas **ENTÃO** ela vira a trilha atual,
   marcada na aba Níveis e mostrada na aba Início ("Sua trilha: …").
@@ -74,7 +80,9 @@ consumidores novos entram depois sem mudar quem publica.
   continua, com o aviso "Sua trilha atual não está entre as novas recomendações".
 - **QUANDO** a pessoa ainda não escolheu **ENTÃO** a aba Início mostra "Escolha a sua trilha" como próximo passo.
 
-### US-30. Recuperar a senha por e-mail (#49)
+### US-30. Recuperar a senha por e-mail
+
+> **Issue:** [#49](https://github.com/StartiProject/starti/issues/49) · **Tarefas:** [T9](tasks.md#t9) · [T10](tasks.md#t10) · [T12](tasks.md#t12) · **Desenho:** [Recuperação de senha](design.md#recuperação-de-senha) · [App](design.md#app)
 
 - **QUANDO** a pessoa toca em "Esqueci a senha" e informa o e-mail **ENTÃO** vê "Se houver uma conta com esse e-mail,
   enviamos um link" na hora, exista a conta ou não.
@@ -86,7 +94,9 @@ consumidores novos entram depois sem mudar quem publica.
   vale mais e oferece pedir outro.
 - **QUANDO** alguém pede a recuperação muitas vezes seguidas **ENTÃO** o pedido é limitado (rate limiting), como o login.
 
-### EN-06. Mensageria com outbox e inbox (#57)
+### EN-06. Mensageria com outbox e inbox
+
+> **Issue:** [#57](https://github.com/StartiProject/starti/issues/57) · **Tarefas:** [T1](tasks.md#t1) · [T3](tasks.md#t3) · [T4](tasks.md#t4) · [T5](tasks.md#t5) · [T10](tasks.md#t10) · **Desenho:** [Outbox](design.md#outbox) · [Eventos](design.md#eventos) · [Topologia](design.md#topologia-no-rabbitmq) · [Inbox](design.md#inbox) · [ADR 0018](design.md#adr-0018)
 
 Critérios no formato EARS (WHEN/IF … SHALL), com ids para citar nos commits:
 
@@ -106,7 +116,9 @@ Critérios no formato EARS (WHEN/IF … SHALL), com ids para citar nos commits:
   recuperação de senha é gerado pelo consumidor, nunca trafega na fila.
 - **R-06.8** Os dois primeiros eventos são `DiagnosticoConcluido` (US-23) e `RecuperacaoDeSenhaSolicitada` (US-30).
 
-### EN-07. RabbitMQ, Worker e e-mail de teste no compose (#58)
+### EN-07. RabbitMQ, Worker e e-mail de teste no compose
+
+> **Issue:** [#58](https://github.com/StartiProject/starti/issues/58) · **Tarefas:** [T2](tasks.md#t2) · **Desenho:** [Compose da plataforma](design.md#compose-da-plataforma)
 
 - **QUANDO** o `docker compose up --build` da plataforma sobe **ENTÃO** o RabbitMQ, o Worker e o servidor de e-mail de
   teste sobem junto, e o Worker espera o RabbitMQ e o banco ficarem prontos.
@@ -115,6 +127,8 @@ Critérios no formato EARS (WHEN/IF … SHALL), com ids para citar nos commits:
   nada a ninguém de verdade.
 
 ## Critério de aceite da sprint (para a review)
+
+> **Tarefa:** [T13](tasks.md#t13)
 
 Pelo compose da plataforma, num roteiro Playwright no viewport de celular, e no Expo Go:
 

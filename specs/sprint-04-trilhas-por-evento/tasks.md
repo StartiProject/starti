@@ -1,77 +1,175 @@
 # Sprint 4: Sprint Backlog
 
-Marco: [Sprint 4 · Trilhas por evento](https://github.com/StartiProject/starti/milestone/5), de 2026-12-22 a
-2027-01-11 (3 semanas, ~32 h).
+**Navegação:** [Requisitos](requirements.md) · [Desenho](design.md) · Tarefas (este) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
 
-Cada tarefa termina com o CI verde no repositório dela. Entre parênteses, os itens atendidos e a estimativa.
-A [Definition of Done](../../docs/scrum/definition-of-done.md) vale para todas. Ordem: o contrato primeiro (API),
-depois quem consome (app). A mensageria vem antes das histórias que a usam.
+De 2026-12-22 a 2027-01-11 (3 semanas, ~32 h). Cada tarefa termina com o CI verde no repositório dela, e a
+[Definition of Done](../../docs/scrum/definition-of-done.md) vale para todas. Ordem: o contrato primeiro (API), depois
+quem consome (app); a mensageria vem antes das histórias que a usam.
 
-## Plataforma
+## Índice
 
-- [ ] **T1. ADR 0018 e catálogo de trilhas revisado.** ADR da mensageria; o Product Owner revisa as trilhas e os pesos
-  do desenho. *Pronto quando:* o ADR está em `docs/adr/` e o catálogo está aprovado. (#57, #42 · 1,5 h)
-- [ ] **T2. RabbitMQ, Worker e Mailpit no compose.** Serviços `rabbitmq`, `worker` e `mailpit`, healthchecks,
-  `depends_on`. *Pronto quando:* o compose sobe os oito serviços, o painel do RabbitMQ abre em `:15672` e a caixa do
-  Mailpit em `:8025`. (#58 · 1,5 h)
+| Tarefa | Repositório | Atende | Estimativa |
+|---|---|---|---|
+| [T1. ADR 0018 e catálogo de trilhas](#t1) | `starti` | [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) · [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) | 1,5 h |
+| [T2. RabbitMQ, Worker e Mailpit no compose](#t2) | `starti` | [EN-07](requirements.md#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) | 1,5 h |
+| [T3. Outbox](#t3) | `starti-api` | [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) | 2,5 h |
+| [T4. Projeto de mensageria e Worker](#t4) | `starti-api` | [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) | 4 h |
+| [T5. Consumidor com inbox, retry e DLQ](#t5) | `starti-api` | [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) | 4,5 h |
+| [T6. Recomendação no domínio](#t6) | `starti-api` | [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) | 3 h |
+| [T7. Consumidor da recomendação e endpoint](#t7) | `starti-api` | [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) | 2,5 h |
+| [T8. Escolha da trilha](#t8) | `starti-api` | [US-24](requirements.md#us-24-escolher-a-minha-trilha) | 1,5 h |
+| [T9. Pedido e troca de senha na API](#t9) | `starti-api` | [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) | 3 h |
+| [T10. Consumidor do e-mail](#t10) | `starti-api` | [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) · [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) | 2 h |
+| [T11. Trilhas na aba Níveis e escolha](#t11) | `starti-app` | [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) · [US-24](requirements.md#us-24-escolher-a-minha-trilha) | 4 h |
+| [T12. Esqueci a senha](#t12) | `starti-app` | [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) | 2 h |
+| [T13. Review e retrospectiva](#t13) | todos | a sprint inteira | 2,5 h |
+| | | **Total** | **34,5 h** |
 
-## API (`starti-api`)
+**Folga, nesta ordem, se apertar** (a sprint não estica além de 11/01):
 
-### Mensageria (EN-06)
+1. As três filas de retry com intervalo crescente da [T5](#t5) viram uma só; o intervalo crescente volta para o
+   backlog.
+2. O aviso de trilha fora da recomendação ([T8](#t8) e [T11](#t11)) volta para o backlog.
 
-- [ ] **T3. Outbox.** Tabela, migration, `IOutbox`, `DiagnosticoConcluido` gravado em `CompleteDiagnostic`. *Pronto
-  quando:* um teste de integração mostra o evento e a conclusão na mesma transação, e nenhum dos dois quando o
-  `Commit` falha. (R-06.1 · 2,5 h)
-- [ ] **T4. Projeto de mensageria e Worker.** `StartTI.Messaging.RabbitMq` (conexão, topologia, publicador com
-  confirmação) e `StartTI.Worker` com o relay. Alvo `worker` no Dockerfile. *Pronto quando:* testes com RabbitMQ real
-  cobrem a publicação em até 5 s e o broker fora do ar sem perder o evento. (R-06.2, R-06.3 · 4 h)
-- [ ] **T5. Consumidor genérico com inbox, retry e DLQ.** Base de consumidor com `ack` manual, filas de retry e DLQ.
-  *Pronto quando:* testes com RabbitMQ real cobrem mensagem repetida sem efeito duplo e 3 falhas indo para a DLQ.
-  (R-06.4, R-06.5, R-06.6 · 4,5 h)
+---
 
-### Trilhas (US-23 e US-24)
+## Plataforma (`starti`)
 
-- [ ] **T6. Recomendação no domínio.** `content/trilhas/v1.yaml` com validação no CI, `TrailCatalog` e
-  `TrailRecommender`. *Pronto quando:* testes de unidade cobrem o mínimo de 60, o máximo de 3, o perfil equilibrado,
-  o empate e o porquê. (#42 · 3 h)
-- [ ] **T7. Consumidor da recomendação e `GET /api/recommendation`.** `RecommendTrails` no Worker, tabela
-  `recommendations`, endpoint com `pending`, `ready` e `404`. *Pronto quando:* testes de integração cobrem as três
-  situações, a anterior durante o recálculo e o refazer. (#42 · 2,5 h)
-- [ ] **T8. Escolha da trilha.** Tabela `trail_choices`, `PUT /api/recommendation/choice`, `chosenTrailId` e
-  `chosenTrailOutdated` no `GET`, auditoria `TrailChosen`. *Pronto quando:* testes cobrem escolher, trocar, trilha fora
-  da recomendação (`400`) e a escolha que fica depois de refazer. (#43 · 1,5 h)
+<a id="t1"></a>
+### T1. ADR 0018 e catálogo de trilhas
 
-### Senha (US-30)
+- [ ] **Pronto quando:** o ADR da mensageria está em `docs/adr/`, e o Product Owner aprovou as trilhas e os pesos.
+- **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)) · [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) ([#42](https://github.com/StartiProject/starti/issues/42))
+- **Desenho:** [ADR 0018](design.md#adr-0018) · [Catálogo de trilhas](design.md#catálogo-de-trilhas)
+- **Estimativa:** 1,5 h
 
-- [ ] **T9. Pedido e troca de senha na API.** `POST /api/auth/password-reset` (sempre `202`, rate limiting próprio) e
-  `POST /api/auth/password-reset/confirm`, tabela `password_reset_tokens`, revogação das sessões, auditoria. *Pronto
-  quando:* testes cobrem conta inexistente com a mesma resposta, token usado, vencido e substituído, senha fraca e as
-  sessões revogadas. (#49 · 3 h)
-- [ ] **T10. Consumidor do e-mail.** `SendPasswordResetEmail` no Worker, `IEmailSender` com MailKit, link com
-  `App:PublicUrl`. *Pronto quando:* um teste de integração com o Mailpit (Testcontainers) recebe o e-mail com um link
-  que funciona na T9, e o retry depois de uma falha do SMTP envia um link novo. (#49, R-06.7 · 2 h)
+<a id="t2"></a>
+### T2. RabbitMQ, Worker e Mailpit no compose
+
+- [ ] **Pronto quando:** o compose sobe os oito serviços, com healthchecks e `depends_on`; o painel do RabbitMQ abre em
+  `:15672` e a caixa do Mailpit em `:8025`.
+- **Atende:** [EN-07](requirements.md#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) ([#58](https://github.com/StartiProject/starti/issues/58))
+- **Desenho:** [Compose da plataforma](design.md#compose-da-plataforma)
+- **Estimativa:** 1,5 h
+
+## API (`starti-api`): mensageria
+
+<a id="t3"></a>
+### T3. Outbox
+
+- [ ] **Pronto quando:** a tabela `outbox_messages`, a migration e o `IOutbox` existem, `CompleteDiagnostic` grava
+  `DiagnosticoConcluido`, e um teste de integração mostra o evento e a conclusão na mesma transação, e nenhum dos dois
+  quando o `Commit` falha.
+- **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.1
+- **Desenho:** [Outbox](design.md#outbox) · [Eventos](design.md#eventos)
+- **Estimativa:** 2,5 h
+
+<a id="t4"></a>
+### T4. Projeto de mensageria e Worker
+
+- [ ] **Pronto quando:** `StartTI.Messaging.RabbitMq` (conexão, topologia, publicador com confirmação) e
+  `StartTI.Worker` com o relay existem, o Dockerfile tem o alvo `worker`, e testes com RabbitMQ real cobrem a
+  publicação em até 5 s e o broker fora do ar sem perder o evento.
+- **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.2 e R-06.3
+- **Desenho:** [Projetos no starti-api](design.md#projetos-no-starti-api) · [Outbox](design.md#outbox) · [Topologia no RabbitMQ](design.md#topologia-no-rabbitmq)
+- **Estimativa:** 4 h
+
+<a id="t5"></a>
+### T5. Consumidor com inbox, retry e DLQ
+
+- [ ] **Pronto quando:** a base de consumidor tem `ack` manual, filas de retry e DLQ, e testes com RabbitMQ real
+  cobrem mensagem repetida sem efeito duplo e 3 falhas indo para a DLQ.
+- **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.4 a R-06.6
+- **Desenho:** [Topologia no RabbitMQ](design.md#topologia-no-rabbitmq) · [Inbox](design.md#inbox)
+- **Estimativa:** 4,5 h
+
+## API (`starti-api`): trilhas
+
+<a id="t6"></a>
+### T6. Recomendação no domínio
+
+- [ ] **Pronto quando:** `content/trilhas/v1.yaml` é validado no CI, `TrailCatalog` e `TrailRecommender` existem, e
+  testes de unidade cobrem o mínimo de 60, o máximo de 3, o perfil equilibrado, o empate e o porquê.
+- **Atende:** [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) ([#42](https://github.com/StartiProject/starti/issues/42))
+- **Desenho:** [Catálogo de trilhas](design.md#catálogo-de-trilhas) · [Regra da recomendação](design.md#regra-da-recomendação)
+- **Estimativa:** 3 h
+
+<a id="t7"></a>
+### T7. Consumidor da recomendação e endpoint
+
+- [ ] **Pronto quando:** `RecommendTrails` roda no Worker e grava em `recommendations`, `GET /api/recommendation`
+  responde `pending`, `ready` e `404`, e testes de integração cobrem as três situações, a anterior durante o recálculo
+  e o refazer.
+- **Atende:** [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) ([#42](https://github.com/StartiProject/starti/issues/42))
+- **Desenho:** [Tabela e endpoint](design.md#tabela-e-endpoint) · [Inbox](design.md#inbox)
+- **Estimativa:** 2,5 h
+
+<a id="t8"></a>
+### T8. Escolha da trilha
+
+- [ ] **Pronto quando:** a tabela `trail_choices`, o `PUT /api/recommendation/choice`, o `chosenTrailId` e o
+  `chosenTrailOutdated` no `GET` e a auditoria `TrailChosen` existem, e testes cobrem escolher, trocar, trilha fora da
+  recomendação (`400`) e a escolha que fica depois de refazer.
+- **Atende:** [US-24](requirements.md#us-24-escolher-a-minha-trilha) ([#43](https://github.com/StartiProject/starti/issues/43))
+- **Desenho:** [Escolha da trilha](design.md#escolha-da-trilha)
+- **Estimativa:** 1,5 h
+
+## API (`starti-api`): senha
+
+<a id="t9"></a>
+### T9. Pedido e troca de senha na API
+
+- [ ] **Pronto quando:** `POST /api/auth/password-reset` (sempre `202`, rate limiting próprio) e
+  `POST /api/auth/password-reset/confirm` existem, com a tabela `password_reset_tokens`, a revogação das sessões e a
+  auditoria; testes cobrem conta inexistente com a mesma resposta, token usado, vencido e substituído, senha fraca e as
+  sessões revogadas.
+- **Atende:** [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) ([#49](https://github.com/StartiProject/starti/issues/49))
+- **Desenho:** [Recuperação de senha](design.md#recuperação-de-senha) · [Eventos](design.md#eventos)
+- **Estimativa:** 3 h
+
+<a id="t10"></a>
+### T10. Consumidor do e-mail
+
+- [ ] **Pronto quando:** `SendPasswordResetEmail` roda no Worker com o `IEmailSender` (MailKit) e o link usa
+  `App:PublicUrl`; um teste de integração com o Mailpit (Testcontainers) recebe o e-mail com um link que funciona na
+  [T9](#t9), e o retry depois de uma falha do SMTP envia um link novo.
+- **Atende:** [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) ([#49](https://github.com/StartiProject/starti/issues/49)) · [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.7
+- **Desenho:** [Recuperação de senha](design.md#recuperação-de-senha) · [Inbox](design.md#inbox)
+- **Estimativa:** 2 h
 
 ## App (`starti-app`)
 
-- [ ] **T11. Trilhas na aba Níveis e escolha.** `useRecommendationQuery` com repetição por até 30 s, seção "Trilhas
-  para você", `TrailCard` no padrão visual novo com "Seguir esta trilha", trilha atual na aba Início. *Pronto quando:*
-  testes cobrem calculando, pronta, equilibrada, tempo esgotado, a anterior durante o recálculo, escolher, trocar e o
-  aviso de trilha fora da recomendação. (#42, #43 · 4 h)
-- [ ] **T12. Esqueci a senha.** Link no login, telas `EsqueciSenha` e `RedefinirSenha` (endereço `/redefinir-senha`
-  na web e `startti://` no celular). *Pronto quando:* testes cobrem a mesma mensagem com ou sem conta, senha fraca,
-  link inválido e a volta para o login. (#49 · 2 h)
+As telas novas são abertas no Expo Go (Android e iPhone) antes de a tarefa ser dada por pronta.
 
-As telas novas das T11 e T12 são abertas no Expo Go (Android e iPhone) antes de a tarefa ser dada por pronta.
+<a id="t11"></a>
+### T11. Trilhas na aba Níveis e escolha
+
+- [ ] **Pronto quando:** `useRecommendationQuery` repete por até 30 s, a aba Níveis tem a seção "Trilhas para você" com
+  o `TrailCard` no padrão visual novo e "Seguir esta trilha", e a aba Início mostra a trilha atual; testes cobrem
+  calculando, pronta, equilibrada, tempo esgotado, a anterior durante o recálculo, escolher, trocar e o aviso de trilha
+  fora da recomendação.
+- **Atende:** [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) ([#42](https://github.com/StartiProject/starti/issues/42)) · [US-24](requirements.md#us-24-escolher-a-minha-trilha) ([#43](https://github.com/StartiProject/starti/issues/43))
+- **Desenho:** [App](design.md#app) · [Tabela e endpoint](design.md#tabela-e-endpoint) · [Escolha da trilha](design.md#escolha-da-trilha)
+- **Estimativa:** 4 h
+
+<a id="t12"></a>
+### T12. Esqueci a senha
+
+- [ ] **Pronto quando:** o login tem o link "Esqueci a senha", as telas `EsqueciSenha` e `RedefinirSenha` existem
+  (endereço `/redefinir-senha` na web e `startti://` no celular), e testes cobrem a mesma mensagem com ou sem conta,
+  senha fraca, link inválido e a volta para o login.
+- **Atende:** [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) ([#49](https://github.com/StartiProject/starti/issues/49))
+- **Desenho:** [App](design.md#app) · [Recuperação de senha](design.md#recuperação-de-senha)
+- **Estimativa:** 2 h
 
 ## Fechamento
 
-- [ ] **T13. Review e retrospectiva.** Roteiro do critério de aceite (inclusive com o RabbitMQ parado e o e-mail no
-  Mailpit), mapa dos fluxos (10, 13, 14, 15 e 16), matriz de stacks, README, versões e releases. (2,5 h)
+<a id="t13"></a>
+### T13. Review e retrospectiva
 
-**Total:** ~34,5 h, contra ~32 h da timebox. **Folga, nesta ordem, se apertar:**
-
-1. As três filas de retry com intervalo crescente da T5 viram uma só fila de retry; o intervalo crescente volta para o
-   backlog.
-2. O aviso de trilha fora da recomendação (T8 e T11) volta para o backlog.
-
-A sprint não estica além de 11/01.
+- [ ] **Pronto quando:** o roteiro do critério de aceite passou (inclusive com o RabbitMQ parado e o e-mail no
+  Mailpit), e o mapa dos fluxos (10, 13, 14, 15 e 16), a matriz de stacks, o README, as versões e as releases estão
+  atualizados.
+- **Atende:** a sprint inteira · [Critério de aceite da sprint](requirements.md#critério-de-aceite-da-sprint-para-a-review)
+- **Desenho:** [Mapa dos fluxos](design.md#mapa-dos-fluxos)
+- **Estimativa:** 2,5 h

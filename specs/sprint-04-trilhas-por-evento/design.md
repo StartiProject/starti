@@ -1,6 +1,10 @@
 # Sprint 4: desenho
 
+**Navegação:** [Requisitos](requirements.md) · Desenho (este) · [Tarefas](tasks.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
+
 ## Visão geral
+
+> **Atende:** [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) · [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) · [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) · **Tarefas:** [T3](tasks.md#t3) a [T10](tasks.md#t10)
 
 ```mermaid
 flowchart TD
@@ -29,6 +33,8 @@ Assim a API não cai nem fica lenta se o broker cair (R-06.3), e o `docker compo
 
 ## Projetos no `starti-api`
 
+> **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) · **Tarefas:** [T4](tasks.md#t4)
+
 | Projeto | Papel nesta sprint |
 |---|---|
 | `StartTI.Domain` | `TrailCatalog`, `TrailRecommender` (regra pura), `Recommendation`, `TrailChoice` e `PasswordResetToken` |
@@ -40,7 +46,9 @@ Assim a API não cai nem fica lenta se o broker cair (R-06.3), e o `docker compo
 
 `StartTI.Messaging.RabbitMq` é a única referência ao `RabbitMQ.Client`. A troca por outra biblioteca fica isolada nele.
 
-## Outbox (R-06.1 a R-06.3)
+## Outbox
+
+> **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) (R-06.1 a R-06.3) · **Tarefas:** [T3](tasks.md#t3) · [T4](tasks.md#t4)
 
 `outbox_messages`: `id` (uuid, vira o `messageId`), `type`, `payload` (jsonb), `occurred_at`, `sent_at`, `attempts`,
 `last_error`.
@@ -53,7 +61,9 @@ Assim a API não cai nem fica lenta se o broker cair (R-06.3), e o `docker compo
 - A entrega é **pelo menos uma vez**: se o Worker cai entre publicar e gravar `sent_at`, a mensagem sai de novo. Quem
   garante o efeito único é a inbox.
 
-## Eventos (R-06.7, R-06.8)
+## Eventos
+
+> **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) (R-06.7, R-06.8) · **Tarefas:** [T3](tasks.md#t3) · [T9](tasks.md#t9)
 
 ```json
 { "messageId": "…", "type": "diagnostico.concluido.v1", "occurredAt": "…",
@@ -63,7 +73,9 @@ Assim a API não cai nem fica lenta se o broker cair (R-06.3), e o `docker compo
 `recuperacao-de-senha.solicitada.v1` leva só `requestId` e `userId`. Nos dois, o consumidor lê o resto do banco, então
 nenhum dado pessoal nem segredo fica na fila nem na DLQ.
 
-## Topologia no RabbitMQ (R-06.5)
+## Topologia no RabbitMQ
+
+> **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) (R-06.5) · **Tarefas:** [T4](tasks.md#t4) · [T5](tasks.md#t5)
 
 | Nome | Tipo | Para quê |
 |---|---|---|
@@ -77,7 +89,9 @@ O Worker declara a topologia ao subir (idempotente), com o mesmo código para as
 gravar. Em falha, publica na fila de retry da tentativa seguinte (cabeçalho `x-attempt`) e confirma a original; na
 quarta falha, publica na DLQ.
 
-## Inbox (R-06.4)
+## Inbox
+
+> **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) (R-06.4) · [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) · **Tarefas:** [T5](tasks.md#t5) · [T7](tasks.md#t7) · [T10](tasks.md#t10)
 
 `inbox_messages`: `message_id` + `consumer` (chave composta), `processed_at`. Se a chave já existe, o consumidor
 confirma a mensagem e não faz nada.
@@ -90,9 +104,11 @@ confirma a mensagem e não faz nada.
 
 ## Recomendação
 
-### Catálogo de trilhas (`content/trilhas/v1.yaml`)
+> **Atende:** [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) · **Tarefas:** [T1](tasks.md#t1) · [T6](tasks.md#t6) · [T7](tasks.md#t7)
 
-Conteúdo curado como código (ADR 0010), validado no CI como o questionário. Cada trilha tem pesos sobre as cinco
+### Catálogo de trilhas
+
+Arquivo `content/trilhas/v1.yaml`. Conteúdo curado como código (ADR 0010), validado no CI como o questionário. Cada trilha tem pesos sobre as cinco
 dimensões do perfil (somam 1). Proposta para o Product Owner revisar na T1:
 
 | Trilha | Lógica | Visual | Pessoas | Dados | Qualidade |
@@ -105,7 +121,9 @@ dimensões do perfil (somam 1). Proposta para o Product Owner revisar na T1:
 | Suporte e infraestrutura | 0,3 | — | 0,4 | — | 0,3 |
 | Produto e agilidade | — | 0,1 | 0,5 | 0,3 | 0,1 |
 
-### `TrailRecommender` (regra pura, no domínio)
+### Regra da recomendação
+
+`TrailRecommender`, regra pura no domínio:
 
 1. Afinidade de cada trilha = soma de `peso × nota da dimensão` (de 0 a 100).
 2. Entram as trilhas com afinidade de pelo menos 60, da maior para a menor, no máximo 3.
@@ -130,7 +148,9 @@ Empate é decidido pela ordem do catálogo, para o resultado ser sempre o mesmo.
 Cada item de `trails`: `id`, `name`, `description`, `affinity`, `reasons` (`[{ dimensionId, name, score }]`).
 `chosenTrailId` é a trilha atual (US-24), ou `null`. A trilha atual vem também em `pending`.
 
-## Escolha da trilha (US-24)
+## Escolha da trilha
+
+> **Atende:** [US-24](requirements.md#us-24-escolher-a-minha-trilha) · **Tarefas:** [T8](tasks.md#t8) · [T11](tasks.md#t11)
 
 `trail_choices`: `user_id` (chave), `trail_id`, `recommendation_id`, `chosen_at`. Uma linha por pessoa: trocar é
 atualizar.
@@ -144,7 +164,9 @@ atualizar.
 Refazer o diagnóstico não apaga a escolha. O `GET` diz se a trilha atual está fora da recomendação nova
 (`chosenTrailOutdated: true`), para o aviso da US-24.
 
-## Recuperação de senha (US-30)
+## Recuperação de senha
+
+> **Atende:** [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) · **Tarefas:** [T9](tasks.md#t9) · [T10](tasks.md#t10) · [T12](tasks.md#t12)
 
 ```mermaid
 flowchart TD
@@ -179,7 +201,9 @@ flowchart TD
 - **E-mail:** `IEmailSender` na Application, `SmtpEmailSender` com MailKit na Infrastructure. Texto simples e HTML, em
   português, sem dado além do primeiro nome. Nunca vai para o log o token nem o e-mail completo (regra do ADR 0008).
 
-## App (`starti-app`)
+## App
+
+> **Atende:** [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) · [US-24](requirements.md#us-24-escolher-a-minha-trilha) · [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) · **Tarefas:** [T11](tasks.md#t11) · [T12](tasks.md#t12)
 
 - `startiApi` ganha `useRecommendationQuery`. Com `status: "pending"`, a consulta repete a cada 2 s por até 30 s
   (`pollingInterval`), depois para e mostra o aviso da US-23.
@@ -194,7 +218,9 @@ flowchart TD
   (`/redefinir-senha`) lê o token do endereço e pede a senha nova duas vezes, com as regras do cadastro em zod. As
   duas telas ficam na pilha de quem não tem sessão, e também abrem com sessão (o link pode chegar com a pessoa logada).
 
-## Compose da plataforma (EN-07)
+## Compose da plataforma
+
+> **Atende:** [EN-07](requirements.md#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) · **Tarefas:** [T2](tasks.md#t2)
 
 - `rabbitmq`: imagem `rabbitmq:4-management`, painel em `:15672`, com healthcheck. Usuário e senha só locais, no
   compose, como os do banco.
@@ -205,10 +231,14 @@ flowchart TD
 
 ## ADR 0018
 
+> **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) · **Tarefas:** [T1](tasks.md#t1)
+
 Mensageria com RabbitMQ: `RabbitMQ.Client` com outbox e inbox próprios, relay no Worker. Compara com MassTransit
 (o que ele faria por nós, com o código lado a lado) e com Kafka (fila × log), para a conversa de entrevista.
 
 ## Mapa dos fluxos
+
+> **Tarefas:** [T13](tasks.md#t13)
 
 - Fluxo 10 (concluir o diagnóstico) passa a gravar o evento na outbox.
 - Fluxos novos: 13 (publicar eventos da outbox), 14 (calcular a recomendação, com retry e DLQ), 15 (ver e escolher a
