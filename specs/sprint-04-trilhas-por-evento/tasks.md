@@ -144,7 +144,7 @@ As telas novas são abertas no Expo Go (Android e iPhone) antes de a tarefa ser 
 <a id="t11"></a>
 ### T11. Trilhas na aba Níveis e escolha
 
-- [ ] **Pronto quando:** `useRecommendationQuery` repete por até 30 s, a aba Níveis tem a seção "Trilhas para você" com
+- [x] **Pronto quando:** `useRecommendationQuery` repete por até 30 s, a aba Níveis tem a seção "Trilhas para você" com
   o `TrailCard` no padrão visual novo e "Seguir esta trilha", e a aba Início mostra a trilha atual; testes cobrem
   calculando, pronta, equilibrada, tempo esgotado, a anterior durante o recálculo, escolher, trocar e o aviso de trilha
   fora da recomendação.
@@ -155,7 +155,7 @@ As telas novas são abertas no Expo Go (Android e iPhone) antes de a tarefa ser 
 <a id="t12"></a>
 ### T12. Esqueci a senha
 
-- [ ] **Pronto quando:** o login tem o link "Esqueci a senha", as telas `EsqueciSenha` e `RedefinirSenha` existem
+- [x] **Pronto quando:** o login tem o link "Esqueci a senha", as telas `EsqueciSenha` e `RedefinirSenha` existem
   (endereço `/redefinir-senha` na web e `startti://` no celular), e testes cobrem a mesma mensagem com ou sem conta,
   senha fraca, link inválido e a volta para o login.
 - **Atende:** [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) ([#49](https://github.com/StartiProject/starti/issues/49))

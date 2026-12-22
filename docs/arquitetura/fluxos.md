@@ -463,7 +463,8 @@ flowchart TD
 
 ## 15. Ver e escolher a trilha
 
-A tela do app chega na [T11](../../specs/sprint-04-trilhas-por-evento/tasks.md#t11).
+No app, a seção "Trilhas para você" da aba Níveis repete a consulta a cada 2 s enquanto a recomendação está `pending`,
+por até 30 s; depois para e avisa, sem erro. Concluir o diagnóstico invalida o cache da recomendação.
 
 ```mermaid
 flowchart TD
@@ -471,8 +472,10 @@ flowchart TD
   U -->|nenhum| N["404"]:::front
   U --> Q[("recommendations do diagnóstico")]:::db
   Q -->|ainda não calculada| W["pending, com a anterior em previous"]:::front
-  Q -->|pronta| R["ready: trilhas, afinidade, o porquê,<br/>chosenTrailId e chosenTrailOutdated"]:::front
-  R -->|escolher| C["PUT /api/recommendation/choice"]:::api --> H["ChooseTrail"]:::app
+  W -.->|app: de novo a cada 2 s, até 30 s| E
+  Q -->|pronta| R["ready: trilhas, afinidade, o porquê,<br/>chosenTrailId, chosenTrailName e chosenTrailOutdated"]:::front
+  R --> T["App: TrailCard na aba Níveis;<br/>aba Início: Sua trilha ou Escolha a sua trilha"]:::front
+  T -->|Seguir esta trilha| C["PUT /api/recommendation/choice"]:::api --> H["ChooseTrail"]:::app
   H --> V{"a trilha está na recomendação<br/>pronta mais recente?"}:::dom
   V -->|não| B["400 no campo trailId"]:::front
   V -->|sim| P[("trail_choices (uma por pessoa)<br/>+ audit_events: trail_chosen")]:::db
@@ -489,26 +492,28 @@ flowchart TD
 | API | [RecommendationController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/RecommendationController.cs) |
 | Caso de uso | [RecommendationUseCases.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Recommendations/RecommendationUseCases.cs) (`GetRecommendation`, `ChooseTrail`) |
 | Domínio | [Recommendation.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Recommendations/Recommendation.cs) (`Recommendation`, `TrailChoice`) |
+| App | [TrailsSection.tsx](https://github.com/StartiProject/starti-app/blob/main/src/pages/Home/TrailsSection.tsx) · [TrailCard.tsx](https://github.com/StartiProject/starti-app/blob/main/src/components/TrailCard/TrailCard.tsx) · [useRecommendation.ts](https://github.com/StartiProject/starti-app/blob/main/src/core/recommendation/useRecommendation.ts) (espera do cálculo) · [Home.tsx](https://github.com/StartiProject/starti-app/blob/main/src/pages/Home/Home.tsx) |
 
 ---
 
 ## 16. Recuperar a senha
 
-As telas do app chegam na [T12](../../specs/sprint-04-trilhas-por-evento/tasks.md#t12). O e-mail sai pelo Worker; no
+No app, o login leva a "Esqueci a senha" (`/esqueci-senha`), e o link do e-mail abre `/redefinir-senha` (na web) ou
+`startti://redefinir-senha` (no celular), com ou sem sessão. O e-mail sai pelo Worker; no
 compose, ele cai no Mailpit (http://localhost:8025).
 
 ```mermaid
 flowchart TD
-  P["POST /api/auth/password-reset<br/>(limite por IP)"]:::api --> U["RequestPasswordReset"]:::app
+  A["App: Esqueci a senha"]:::front --> P["POST /api/auth/password-reset<br/>(limite por IP)"]:::api --> U["RequestPasswordReset"]:::app
   U --> R["202, exista a conta ou não"]:::front
   U -->|conta existe, até 3 pedidos em 15 min| O[("outbox: recuperacao-de-senha.solicitada.v1<br/>+ audit_events: password_reset_requested")]:::db
   O -.->|fluxo 13| C["PasswordResetConsumer → SendPasswordResetEmail"]:::app
   C --> T[("password_reset_tokens: só o hash, 30 min<br/>(nova tentativa troca o token)")]:::db
   T --> M["SmtpEmailSender: e-mail com<br/>App:PublicUrl/redefinir-senha?token=…"]:::infra
   M --> I[("inbox_messages, só depois do envio")]:::db
-  M --> L["POST /api/auth/password-reset/confirm"]:::api --> H["ResetPassword"]:::app
+  M --> F["App: /redefinir-senha?token=…<br/>senha nova duas vezes"]:::front --> L["POST /api/auth/password-reset/confirm"]:::api --> H["ResetPassword"]:::app
   H --> V{"token existe, não usado, não vencido<br/>e o mais novo da conta?"}:::dom
-  V -->|não| B["400, a mesma mensagem"]:::front
+  V -->|não| B["400, a mesma mensagem;<br/>app oferece pedir outro link"]:::front
   V -->|sim| S[("users: senha nova; token usado;<br/>refresh_tokens revogados; audit_events: password_reset")]:::db
   classDef front fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
   classDef api fill:#ede7f6,stroke:#5e35b1,color:#311b92
@@ -525,3 +530,4 @@ flowchart TD
 | Consumidor | [PasswordResetConsumer.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Worker/Consumers/PasswordResetConsumer.cs) |
 | Domínio | [PasswordResetToken.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/PasswordResetToken.cs) · [User.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/User.cs) (`ChangePassword`) |
 | E-mail | [SmtpEmailSender.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Infrastructure/Email/SmtpEmailSender.cs) (MailKit) |
+| App | [ForgotPassword.tsx](https://github.com/StartiProject/starti-app/blob/main/src/pages/ForgotPassword/ForgotPassword.tsx) · [ResetPassword.tsx](https://github.com/StartiProject/starti-app/blob/main/src/pages/ResetPassword/ResetPassword.tsx) · [password-rules.ts](https://github.com/StartiProject/starti-app/blob/main/src/core/auth/password-rules.ts) |
