@@ -1,8 +1,8 @@
 # Sprint 4: trilhas por evento
 
-**Navegação:** Visão da sprint (este) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
+**Navegação:** Visão da sprint (este) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md) · Review e retrospectiva (na [T13](tasks.md#t13)) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
 
-**Período:** 2026-12-22 a 2027-01-11 (3 semanas) · **Situação:** em desenvolvimento, 11 de 13 tarefas prontas.
+**Período:** 2026-12-22 a 2027-01-11 (3 semanas) · **Situação:** 🚧 em andamento · **Incremento:** v0.5.0 (previsto)
 
 ## Apresentação
 
@@ -32,22 +32,23 @@ Ao terminar a sprint, na aplicação (`docker compose up`, no navegador e no cel
 - [ ] Concluir o diagnóstico com o RabbitMQ parado, sem erro, e ver as trilhas quando ele volta.
 - [ ] Ver uma mensagem com falha na fila de falhas (DLQ), no painel do RabbitMQ.
 
-Cada item é um passo do [roteiro da review](requirements.md#critério-de-aceite-da-sprint-para-a-review). Além dele, valem
+Cada item é um passo do [critério de aceite](requirements.md#critério-de-aceite-da-sprint-para-a-review), demonstrado na
+review ([T13](tasks.md#t13)). Além dele, valem
 os itens da [Definition of Done geral](../../docs/scrum/definition-of-done.md) (testes, CI, versões, review e retro).
 
 ## Painel
 
-| História | Issue | Tarefas | Situação |
+| Item | Issue | Repositório | Situação |
 |---|---|---|---|
-| [US-23. Receber as trilhas recomendadas](#us-23-receber-as-trilhas-recomendadas) | [#42](https://github.com/StartiProject/starti/issues/42) | 4 de 4 | ✅ pronta |
-| [US-24. Escolher a minha trilha](#us-24-escolher-a-minha-trilha) | [#43](https://github.com/StartiProject/starti/issues/43) | 2 de 2 | ✅ pronta |
-| [US-30. Recuperar a senha por e-mail](#us-30-recuperar-a-senha-por-e-mail) | [#49](https://github.com/StartiProject/starti/issues/49) | 3 de 3 | ✅ pronta |
-| [EN-06. Mensageria com outbox e inbox](#en-06-mensageria-com-outbox-e-inbox) | [#57](https://github.com/StartiProject/starti/issues/57) | 5 de 5 | ✅ pronta |
-| [EN-07. RabbitMQ, Worker e e-mail de teste no compose](#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) | [#58](https://github.com/StartiProject/starti/issues/58) | 0 de 1 | ⏳ falta a T2 |
-| [Fechamento](#fechamento) | — | 0 de 1 | ⏳ falta a T13 |
+| [US-23. Receber as trilhas recomendadas](#us-23-receber-as-trilhas-recomendadas) | [#42](https://github.com/StartiProject/starti/issues/42) | `starti-api`, `starti-app` | ✅ código pronto |
+| [US-24. Escolher a minha trilha](#us-24-escolher-a-minha-trilha) | [#43](https://github.com/StartiProject/starti/issues/43) | `starti-api`, `starti-app` | ✅ código pronto |
+| [US-30. Recuperar a senha por e-mail](#us-30-recuperar-a-senha-por-e-mail) | [#49](https://github.com/StartiProject/starti/issues/49) | `starti-api`, `starti-app` | ✅ código pronto |
+| [EN-06. Mensageria com outbox e inbox](#en-06-mensageria-com-outbox-e-inbox) | [#57](https://github.com/StartiProject/starti/issues/57) | `starti`, `starti-api` | ✅ código pronto |
+| [EN-07. RabbitMQ, Worker e e-mail de teste no compose](#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) | [#58](https://github.com/StartiProject/starti/issues/58) | `starti` | ⏳ falta a [T2](tasks.md#t2) |
 
-"Pronta" quer dizer código e testes prontos. A história só fecha na review ([T13](tasks.md#t13)), com o sistema
-inteiro rodando.
+Das 13 tarefas (T1 a T13), 11 estão prontas; faltam a [T2](tasks.md#t2) e a review ([T13](tasks.md#t13)). As
+tarefas ficam agrupadas por repositório no [tasks.md](tasks.md). "Código pronto" quer dizer código e testes prontos:
+a história só fecha na review, com o sistema inteiro rodando.
 
 ---
 
@@ -120,12 +121,6 @@ teste.
 | Funcionalidade | Repositório | Desenho | Tarefa | Situação |
 |---|---|---|---|---|
 | RabbitMQ, Worker e Mailpit no compose, com healthchecks | `starti` | [Compose da plataforma](design.md#compose-da-plataforma) | [T2](tasks.md#t2) | ⏳ |
-
-## Fechamento
-
-| Item | Onde | Tarefa | Situação |
-|---|---|---|---|
-| Roteiro do critério de aceite, review e retrospectiva | [Critério de aceite da sprint](requirements.md#critério-de-aceite-da-sprint-para-a-review) | [T13](tasks.md#t13) | ⏳ |
 
 ## O que foi entregue
 
