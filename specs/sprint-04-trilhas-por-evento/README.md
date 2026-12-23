@@ -1,8 +1,8 @@
 # Sprint 4: trilhas por evento
 
-**Navegação:** Visão da sprint (este) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md) · Review e retrospectiva (na [T13](tasks.md#t13)) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
+**Navegação:** Visão da sprint (este) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md) · [Review e retrospectiva](../../docs/scrum/sprints/sprint-04.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
 
-**Período:** 2026-12-22 a 2027-01-11 (3 semanas) · **Situação:** 🚧 em andamento · **Incremento:** v0.5.0 (previsto)
+**Período:** 2026-12-22 a 2027-01-11 (3 semanas) · **Situação:** 🔍 em review (falta o teste no celular) · **Incremento:** v0.5.0
 
 ## Apresentação
 
@@ -25,15 +25,15 @@ fila envia o e-mail de recuperação de senha.
 
 Ao terminar a sprint, na aplicação (`docker compose up`, no navegador e no celular), dá para:
 
-- [ ] Concluir o diagnóstico e ver "Calculando as suas trilhas…" e, em seguida, de 1 a 3 trilhas com o porquê.
-- [ ] Seguir uma trilha, ver "Sua trilha: …" na aba Início e trocar por outra.
-- [ ] Refazer o diagnóstico e receber trilhas novas, com aviso se a trilha atual ficou de fora.
-- [ ] Pedir "Esqueci a senha", receber o e-mail na caixa de teste e trocar a senha pelo link (que só vale uma vez).
-- [ ] Concluir o diagnóstico com o RabbitMQ parado, sem erro, e ver as trilhas quando ele volta.
-- [ ] Ver uma mensagem com falha na fila de falhas (DLQ), no painel do RabbitMQ.
+- [x] Concluir o diagnóstico e ver "Calculando as suas trilhas…" e, em seguida, de 1 a 3 trilhas com o porquê.
+- [x] Seguir uma trilha, ver "Sua trilha: …" na aba Início e trocar por outra.
+- [x] Refazer o diagnóstico e receber trilhas novas, com aviso se a trilha atual ficou de fora.
+- [x] Pedir "Esqueci a senha", receber o e-mail na caixa de teste e trocar a senha pelo link (que só vale uma vez).
+- [x] Concluir o diagnóstico com o RabbitMQ parado, sem erro, e ver as trilhas quando ele volta.
+- [x] Ver uma mensagem com falha na fila de falhas (DLQ), no painel do RabbitMQ.
 
 Cada item é um passo do [critério de aceite](requirements.md#critério-de-aceite-da-sprint-para-a-review), demonstrado na
-review ([T13](tasks.md#t13)). Além dele, valem os itens da [Definition of Done geral](../../docs/scrum/definition-of-done.md)
+review ([T13](tasks.md#t13)): os seis passaram no navegador, num viewport de celular; falta o teste no Expo Go. Além dele, valem os itens da [Definition of Done geral](../../docs/scrum/definition-of-done.md)
 (testes, CI, versões, review e retro).
 
 ## Painel
@@ -46,7 +46,7 @@ review ([T13](tasks.md#t13)). Além dele, valem os itens da [Definition of Done 
 | [EN-06. Mensageria com outbox e inbox](#en-06-mensageria-com-outbox-e-inbox) | [#57](https://github.com/StartiProject/starti/issues/57) | `starti`, `starti-api` | ✅ código pronto |
 | [EN-07. RabbitMQ, Worker e e-mail de teste no compose](#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) | [#58](https://github.com/StartiProject/starti/issues/58) | `starti` | ✅ código pronto |
 
-Das 13 tarefas (T1 a T13), 12 estão prontas; falta a review ([T13](tasks.md#t13)). As
+Das 13 tarefas (T1 a T13), 12 estão prontas; a review ([T13](tasks.md#t13)) passou no navegador e falta o teste no celular. As
 tarefas ficam agrupadas por repositório no [tasks.md](tasks.md). "Código pronto" quer dizer código e testes prontos:
 a história só fecha na review, com o sistema inteiro rodando.
 
@@ -125,12 +125,27 @@ teste.
 
 ## O que foi entregue
 
-Preenchido na review ([T13](tasks.md#t13)): o que ficou pronto, as versões de cada repositório, as capturas e o link
-para a review e a retrospectiva. Até lá, as mudanças fora do plano ficam anotadas aqui:
+| Repositório | Versão | O que entrou |
+|---|---|---|
+| `starti` | 0.4.1 → 0.5.0 | ADR 0018, compose com oito serviços, mapa dos fluxos 10 e 13 a 16 |
+| `starti-api` | 0.4.0 → 0.5.0 | Outbox e inbox, Worker, recomendação e escolha da trilha, recuperação de senha |
+| `starti-app` | 0.2.0 → 0.3.0 | Trilhas na aba Níveis, trilha atual no Início, "Esqueci a senha" e "Nova senha" |
 
-- A resposta das trilhas ganhou o nome da trilha atual (`chosenTrailName`), para a aba Início mostrá-la mesmo fora da
-  recomendação nova.
-- YamlDotNet atualizado no `starti-api`: a versão antiga tem uma falha de segurança que quebrava o build.
-- O cliente HTTP do app passou a aceitar resposta de sucesso sem corpo (o `202` do pedido de recuperação).
-- A API ganhou healthcheck no compose, e o Worker espera por ele: sem isso, na primeira subida o Worker procurava a
-  tabela da outbox antes de a API criá-la.
+- **Testes:**
+  - API: 63 de unidade, 64 de integração e 11 do Worker (Postgres, RabbitMQ e Mailpit reais);
+  - app: 44.
+- **Mudanças em relação ao plano:**
+  - a resposta das trilhas ganhou o nome da trilha atual (`chosenTrailName`), para o Início mostrá-la mesmo fora da
+    recomendação nova;
+  - YamlDotNet atualizado no `starti-api`: a versão antiga tem uma falha de segurança que quebrava o build;
+  - o cliente HTTP do app passou a aceitar resposta de sucesso sem corpo (o `202` do pedido de recuperação), bug achado
+    pela captura;
+  - a API ganhou healthcheck no compose, e o Worker espera por ele: na primeira subida ele procurava a tabela da outbox
+    antes de a API criá-la.
+- **Falta para fechar:** o teste no Expo Go, a entrega no `starti-api` e no `starti-app` com o CI verde, e os merges
+  na `main`, que criam as releases.
+- Review e retrospectiva: [`docs/scrum/sprints/sprint-04.md`](../../docs/scrum/sprints/sprint-04.md).
+
+| Trilhas com o porquê | Trilha atual no Início | E-mail no Mailpit | Mensagem na DLQ |
+|---|---|---|---|
+| ![Trilhas para você](../../docs/img/sprint-04-trilhas.png) | ![Sua trilha](../../docs/img/sprint-04-inicio-trilha.png) | ![Caixa do Mailpit](../../docs/img/sprint-04-mailpit.png) | ![Fila de falhas](../../docs/img/sprint-04-dlq.png) |
