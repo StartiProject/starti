@@ -2,8 +2,7 @@
 
 - **Período:** 2026-12-22 a 2026-12-23 (timebox de 3 semanas, até 2027-01-11)
 - **Sprint Goal:** quem conclui o diagnóstico recebe de 1 a 3 trilhas com o porquê, calculadas por um evento numa fila
-  que não perde mensagens, escolhe a sua e recupera a senha por e-mail. 🔍 em review: falta o teste no celular
-  (Expo Go)
+  que não perde mensagens, escolhe a sua e recupera a senha por e-mail. ✅ atingido
 - **Incremento:** v0.5.0 · spec em [`specs/sprint-04-trilhas-por-evento`](../../../specs/sprint-04-trilhas-por-evento)
   · [visão da sprint](../../../specs/sprint-04-trilhas-por-evento/README.md)
 
@@ -46,8 +45,12 @@ branches da sprint, por um roteiro Playwright num viewport de iPhone 13:
   reais via Testcontainers); app com 44 (jest-expo, pelas rotas reais).
 - **ADR 0018:** RabbitMQ com `RabbitMQ.Client`, outbox e inbox próprios, sem MassTransit. A matriz de stacks e o
   roadmap foram atualizados.
-- **Falta para fechar:** o teste no celular pelo Expo Go (Definition of Done), a entrega do código no `starti-api` e no
-  `starti-app` com o CI verde, e o merge na `main` de cada repositório, que cria as releases.
+- **No iPhone, pelo Expo Go:** o Product Owner rodou o roteiro no celular de verdade, com o compose e o Expo no
+  computador dele, na mesma rede: diagnóstico, trilha recomendada, escolha e troca de senha pelo link do e-mail. Tudo
+  funcionou. O Android não foi testado nesta sprint.
+- **Card da trilha (piloto do padrão visual novo):** aprovado pelo Product Owner.
+- **Depois da review:** a entrega do código no `starti-api` e no `starti-app` com o CI verde, e o merge na `main` de
+  cada repositório, que cria as releases.
 
 ### Mudanças em relação ao planejado
 
@@ -59,6 +62,9 @@ branches da sprint, por um roteiro Playwright num viewport de iPhone 13:
 - **Um defeito achado ao subir o sistema inteiro:** na primeira subida, o Worker procurava a tabela da outbox antes de
   a API aplicar as migrations. A API ganhou healthcheck no compose (pelo bash, porque a imagem não tem curl), e o
   Worker espera por ele.
+- **Dois itens novos no Product Backlog, vindos do teste no iPhone:** com 11 perguntas que pontuam, o perfil do
+  Product Owner saiu equilibrado e veio uma trilha só (diagnóstico v2 com mais perguntas e calibração); e a jornada
+  para depois de escolher a trilha (indicar o próximo passo até o plano existir).
 - **Terminou antes do timebox:** a sprint foi planejada para 3 semanas e o código ficou pronto em dois dias.
 
 ## Retrospectiva
@@ -67,4 +73,5 @@ branches da sprint, por um roteiro Playwright num viewport de iPhone 13:
 |---|---|---|
 | Testes do Worker com RabbitMQ e Mailpit reais: cobriram retry, DLQ, inbox e o e-mail de ponta a ponta | Os limites de cadastro e de recuperação de senha barraram o roteiro da review de novo, como na Sprint 3 | O e2e do backlog sobe o compose com limites maiores (`RateLimiting:*:PermitLimit` já vem da configuração) |
 | Subir o sistema inteiro antes da review: achou a ordem de subida do Worker, que os testes isolados não mostram | Muitas especificações (requisitos, desenho, tarefas, ADR, fluxos, issues) dificultaram acompanhar a sprint | Visão da sprint por história (o `README.md` da pasta da spec), já adotada como padrão em todas as sprints |
+| Teste no celular de verdade pelo Product Owner: achou as lacunas de produto (poucas perguntas, nada depois da escolha) que o roteiro automatizado não mostra | O Product Owner esperava o e-mail de recuperação no Gmail: não estava claro que, no ambiente local, todo e-mail cai no Mailpit | O roteiro de teste no celular diz onde abrir a caixa de teste (`http://<ip-do-computador>:8025`) e por que o e-mail não sai |
 | Contrato primeiro: a API entregou recomendação e recuperação antes do app | O código da API e do app ainda passa por uma ponte e pelo computador do Product Owner para chegar à organização | Mantida a ação da Sprint 3: arquivar os repositórios pessoais antigos, para a ponte sumir |

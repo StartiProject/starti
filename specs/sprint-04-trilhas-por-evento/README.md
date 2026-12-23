@@ -2,7 +2,7 @@
 
 **Navegação:** Visão da sprint (este) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md) · [Review e retrospectiva](../../docs/scrum/sprints/sprint-04.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
 
-**Período:** 2026-12-22 a 2027-01-11 (3 semanas) · **Situação:** 🔍 em review (falta o teste no celular) · **Incremento:** v0.5.0
+**Período:** 2026-12-22 a 2027-01-11 (3 semanas) · **Situação:** ✅ review concluída (falta a entrega e as releases) · **Incremento:** v0.5.0
 
 ## Apresentação
 
@@ -33,20 +33,21 @@ Ao terminar a sprint, na aplicação (`docker compose up`, no navegador e no cel
 - [x] Ver uma mensagem com falha na fila de falhas (DLQ), no painel do RabbitMQ.
 
 Cada item é um passo do [critério de aceite](requirements.md#critério-de-aceite-da-sprint-para-a-review), demonstrado na
-review ([T13](tasks.md#t13)): os seis passaram no navegador, num viewport de celular; falta o teste no Expo Go. Além dele, valem os itens da [Definition of Done geral](../../docs/scrum/definition-of-done.md)
+review ([T13](tasks.md#t13)): os seis passaram no navegador, num viewport de celular, e o fluxo foi testado no iPhone
+pelo Expo Go. Além dele, valem os itens da [Definition of Done geral](../../docs/scrum/definition-of-done.md)
 (testes, CI, versões, review e retro).
 
 ## Painel
 
 | Item | Issue | Repositório | Situação |
 |---|---|---|---|
-| [US-23. Receber as trilhas recomendadas](#us-23-receber-as-trilhas-recomendadas) | [#42](https://github.com/StartiProject/starti/issues/42) | `starti-api`, `starti-app` | ✅ código pronto |
-| [US-24. Escolher a minha trilha](#us-24-escolher-a-minha-trilha) | [#43](https://github.com/StartiProject/starti/issues/43) | `starti-api`, `starti-app` | ✅ código pronto |
-| [US-30. Recuperar a senha por e-mail](#us-30-recuperar-a-senha-por-e-mail) | [#49](https://github.com/StartiProject/starti/issues/49) | `starti-api`, `starti-app` | ✅ código pronto |
-| [EN-06. Mensageria com outbox e inbox](#en-06-mensageria-com-outbox-e-inbox) | [#57](https://github.com/StartiProject/starti/issues/57) | `starti`, `starti-api` | ✅ código pronto |
-| [EN-07. RabbitMQ, Worker e e-mail de teste no compose](#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) | [#58](https://github.com/StartiProject/starti/issues/58) | `starti` | ✅ código pronto |
+| [US-23. Receber as trilhas recomendadas](#us-23-receber-as-trilhas-recomendadas) | [#42](https://github.com/StartiProject/starti/issues/42) | `starti-api`, `starti-app` | ✅ aceita |
+| [US-24. Escolher a minha trilha](#us-24-escolher-a-minha-trilha) | [#43](https://github.com/StartiProject/starti/issues/43) | `starti-api`, `starti-app` | ✅ aceita |
+| [US-30. Recuperar a senha por e-mail](#us-30-recuperar-a-senha-por-e-mail) | [#49](https://github.com/StartiProject/starti/issues/49) | `starti-api`, `starti-app` | ✅ aceita |
+| [EN-06. Mensageria com outbox e inbox](#en-06-mensageria-com-outbox-e-inbox) | [#57](https://github.com/StartiProject/starti/issues/57) | `starti`, `starti-api` | ✅ aceita |
+| [EN-07. RabbitMQ, Worker e e-mail de teste no compose](#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) | [#58](https://github.com/StartiProject/starti/issues/58) | `starti` | ✅ aceita |
 
-Das 13 tarefas (T1 a T13), 12 estão prontas; a review ([T13](tasks.md#t13)) passou no navegador e falta o teste no celular. As
+As 13 tarefas (T1 a T13) estão prontas, e a review ([T13](tasks.md#t13)) foi concluída. As
 tarefas ficam agrupadas por repositório no [tasks.md](tasks.md). "Código pronto" quer dizer código e testes prontos:
 a história só fecha na review, com o sistema inteiro rodando.
 
@@ -66,7 +67,7 @@ com o porquê.
 | Cálculo em segundo plano, disparado pelo evento do diagnóstico | `starti-api` (Worker) | [Recomendação](design.md#recomendação) · [Eventos](design.md#eventos) | [T7](tasks.md#t7) | ✅ |
 | Consulta das trilhas: calculando ou pronta, com a anterior | `starti-api` | [Tabela e endpoint](design.md#tabela-e-endpoint) | [T7](tasks.md#t7) | ✅ |
 | "Trilhas para você" na aba Níveis, esperando o cálculo por até 30 s | `starti-app` | [App](design.md#app) | [T11](tasks.md#t11) | ✅ |
-| Card da trilha no padrão visual novo (piloto) | `starti-app` | [App](design.md#app) | [T11](tasks.md#t11) | ✅ visual aprovado ou não na review |
+| Card da trilha no padrão visual novo (piloto) | `starti-app` | [App](design.md#app) | [T11](tasks.md#t11) | ✅ visual aprovado na review |
 
 ## US-24. Escolher a minha trilha
 
@@ -142,8 +143,10 @@ teste.
     pela captura;
   - a API ganhou healthcheck no compose, e o Worker espera por ele: na primeira subida ele procurava a tabela da outbox
     antes de a API criá-la.
-- **Falta para fechar:** o teste no Expo Go, a entrega no `starti-api` e no `starti-app` com o CI verde, e os merges
-  na `main`, que criam as releases.
+- **Teste no iPhone (Expo Go):** feito pelo Product Owner; o card de trilha foi aprovado. Dele saíram dois itens no
+  Product Backlog: diagnóstico v2 com mais perguntas e o próximo passo depois de escolher a trilha.
+- **Falta para fechar:** a entrega no `starti-api` e no `starti-app` com o CI verde, e os merges na `main`, que criam
+  as releases.
 - Review e retrospectiva: [`docs/scrum/sprints/sprint-04.md`](../../docs/scrum/sprints/sprint-04.md).
 
 | Trilhas com o porquê | Trilha atual no Início | E-mail no Mailpit | Mensagem na DLQ |

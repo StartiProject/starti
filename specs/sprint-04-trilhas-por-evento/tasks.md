@@ -167,7 +167,7 @@ As telas novas são abertas no Expo Go (Android e iPhone) antes de a tarefa ser 
 <a id="t13"></a>
 ### T13. Review e retrospectiva
 
-- [ ] **Pronto quando:** o roteiro do critério de aceite passou (inclusive com o RabbitMQ parado e o e-mail no
+- [x] **Pronto quando:** o roteiro do critério de aceite passou (inclusive com o RabbitMQ parado e o e-mail no
   Mailpit), e o mapa dos fluxos (10, 13, 14, 15 e 16), a matriz de stacks, o README, as versões e as releases estão
   atualizados.
 - **Atende:** a sprint inteira · [Critério de aceite da sprint](requirements.md#critério-de-aceite-da-sprint-para-a-review)

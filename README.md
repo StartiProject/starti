@@ -17,7 +17,7 @@ Este é o da **plataforma**: specs, decisões, processo e o compose que sobe tud
 | [`starti-web`](https://github.com/StartiProject/starti-web) | Angular 22 | CMS da curadoria (a renomear para `starti-cms`) |
 | [`starti-cms-api`](https://github.com/StartiProject/starti-cms-api) | Python + FastAPI | Conteúdo e camada de IA, com revisão humana |
 
-## Estado atual: Sprint 4 em review (v0.5.0)
+## Estado atual: Sprint 4 concluída (v0.5.0)
 
 Ao concluir o diagnóstico, a pessoa recebe de 1 a 3 trilhas, cada uma com o porquê, escolhe a que vai seguir e a vê na
 aba Início. O cálculo roda num Worker à parte, disparado por um evento no RabbitMQ: a API grava o evento na mesma
@@ -73,7 +73,7 @@ review e retrospectiva. Tudo em [`docs/scrum/`](docs/scrum) e [`specs/`](specs).
 | 1 | Cadastro e login reais, consentimento LGPD | v0.2.0 | ✅ |
 | 2 | Diagnóstico (sem IA) e perfil | v0.3.0 | ✅ |
 | 3 | App do usuário em Expo e base do CMS | v0.4.0 | ✅ |
-| 4 | Trilhas recomendadas por evento (RabbitMQ) e recuperação de senha | v0.5.0 | 🔍 em review |
+| 4 | Trilhas recomendadas por evento (RabbitMQ) e recuperação de senha | v0.5.0 | ✅ |
 
 As sprints seguintes estão sendo replanejadas a partir do [backlog](docs/scrum/product-backlog.md) e dos épicos de
 produto (P01 a P07) nas issues.
