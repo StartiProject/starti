@@ -13,3 +13,5 @@ O planejamento das sprints está no [roadmap](../docs/scrum/roadmap.md) e o proc
 | 0. Fundação | [`sprint-00-fundacao`](sprint-00-fundacao) | 0.1.0 |
 | 1. Contas | [`sprint-01-contas`](sprint-01-contas) | 0.2.0 |
 | 2. Diagnóstico | [`sprint-02-diagnostico`](sprint-02-diagnostico) | 0.3.0 |
+| 3. App e CMS | [`sprint-03-app-e-cms`](sprint-03-app-e-cms) | 0.4.0 |
+| 4. Trilhas por evento | [`sprint-04-trilhas-por-evento`](sprint-04-trilhas-por-evento) (comece pela [visão da sprint](sprint-04-trilhas-por-evento/README.md)) | em andamento |

@@ -1,0 +1,104 @@
+# Sprint 4: visão por história
+
+**Navegação:** Visão da sprint (este) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
+
+**Sprint Goal:** quem conclui o diagnóstico recebe de 1 a 3 trilhas, cada uma com o porquê, e escolhe a que vai seguir.
+O cálculo roda em segundo plano, disparado por um evento numa fila (RabbitMQ). A mesma fila envia o e-mail de
+recuperação de senha.
+
+**Período:** 2026-12-22 a 2027-01-11 (3 semanas) · **Situação:** 11 de 13 tarefas prontas.
+
+Esta página é a porta de entrada: para cada história, o que ela entrega (as funcionalidades) e onde está cada uma na
+spec. O detalhe fica nos três arquivos da navegação.
+
+## Painel
+
+| História | Issue | Tarefas | Situação |
+|---|---|---|---|
+| [US-23. Receber as trilhas recomendadas](#us-23-receber-as-trilhas-recomendadas) | [#42](https://github.com/StartiProject/starti/issues/42) | 4 de 4 | ✅ pronta |
+| [US-24. Escolher a minha trilha](#us-24-escolher-a-minha-trilha) | [#43](https://github.com/StartiProject/starti/issues/43) | 2 de 2 | ✅ pronta |
+| [US-30. Recuperar a senha por e-mail](#us-30-recuperar-a-senha-por-e-mail) | [#49](https://github.com/StartiProject/starti/issues/49) | 3 de 3 | ✅ pronta |
+| [EN-06. Mensageria com outbox e inbox](#en-06-mensageria-com-outbox-e-inbox) | [#57](https://github.com/StartiProject/starti/issues/57) | 5 de 5 | ✅ pronta |
+| [EN-07. RabbitMQ, Worker e e-mail de teste no compose](#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) | [#58](https://github.com/StartiProject/starti/issues/58) | 0 de 1 | ⏳ falta a T2 |
+| [Fechamento](#fechamento) | — | 0 de 1 | ⏳ falta a T13 |
+
+"Pronta" quer dizer código e testes prontos. A história só fecha na review ([T13](tasks.md#t13)), com o sistema
+inteiro rodando.
+
+---
+
+## US-23. Receber as trilhas recomendadas
+
+**Para a pessoa:** ao concluir o diagnóstico, recebe de 1 a 3 trilhas, da que mais combina para a que menos, cada uma
+com o porquê.
+
+[Critérios de aceite](requirements.md#us-23-receber-as-trilhas-recomendadas) · Issue [#42](https://github.com/StartiProject/starti/issues/42) · Fluxos [10](../../docs/arquitetura/fluxos.md#10-concluir-o-diagnóstico), [14](../../docs/arquitetura/fluxos.md#14-calcular-a-recomendação-worker) e [15](../../docs/arquitetura/fluxos.md#15-ver-e-escolher-a-trilha)
+
+| Funcionalidade | Repositório | Desenho | Tarefa | Situação |
+|---|---|---|---|---|
+| Catálogo com as 7 trilhas | `starti-api` | [Catálogo de trilhas](design.md#catálogo-de-trilhas) | [T1](tasks.md#t1) · [T6](tasks.md#t6) | ✅ |
+| Regra: afinidade mínima de 60, até 3 trilhas, aviso de perfil equilibrado | `starti-api` | [Regra da recomendação](design.md#regra-da-recomendação) | [T6](tasks.md#t6) | ✅ |
+| Cálculo em segundo plano, disparado pelo evento do diagnóstico | `starti-api` (Worker) | [Recomendação](design.md#recomendação) · [Eventos](design.md#eventos) | [T7](tasks.md#t7) | ✅ |
+| Consulta das trilhas: calculando ou pronta, com a anterior | `starti-api` | [Tabela e endpoint](design.md#tabela-e-endpoint) | [T7](tasks.md#t7) | ✅ |
+| "Trilhas para você" na aba Níveis, esperando o cálculo por até 30 s | `starti-app` | [App](design.md#app) | [T11](tasks.md#t11) | ✅ |
+| Card da trilha no padrão visual novo (piloto) | `starti-app` | [App](design.md#app) | [T11](tasks.md#t11) | ✅ visual aprovado ou não na review |
+
+## US-24. Escolher a minha trilha
+
+**Para a pessoa:** escolhe uma das trilhas recomendadas, troca quando quiser e vê a trilha atual na aba Início.
+
+[Critérios de aceite](requirements.md#us-24-escolher-a-minha-trilha) · Issue [#43](https://github.com/StartiProject/starti/issues/43) · Fluxo [15](../../docs/arquitetura/fluxos.md#15-ver-e-escolher-a-trilha)
+
+| Funcionalidade | Repositório | Desenho | Tarefa | Situação |
+|---|---|---|---|---|
+| Escolher ou trocar a trilha, só entre as recomendadas, com auditoria | `starti-api` | [Escolha da trilha](design.md#escolha-da-trilha) | [T8](tasks.md#t8) | ✅ |
+| Aviso quando a trilha atual sai da recomendação nova | `starti-api` e `starti-app` | [Escolha da trilha](design.md#escolha-da-trilha) | [T8](tasks.md#t8) · [T11](tasks.md#t11) | ✅ |
+| "Seguir esta trilha" e o selo "Sua trilha atual" | `starti-app` | [App](design.md#app) | [T11](tasks.md#t11) | ✅ |
+| Aba Início: "Sua trilha: …" ou "Escolha a sua trilha" | `starti-app` | [App](design.md#app) | [T11](tasks.md#t11) | ✅ |
+
+## US-30. Recuperar a senha por e-mail
+
+**Para a pessoa:** pede um link por e-mail, define uma senha nova e volta para o login. As outras sessões da conta são
+encerradas.
+
+[Critérios de aceite](requirements.md#us-30-recuperar-a-senha-por-e-mail) · Issue [#49](https://github.com/StartiProject/starti/issues/49) · Fluxo [16](../../docs/arquitetura/fluxos.md#16-recuperar-a-senha)
+
+| Funcionalidade | Repositório | Desenho | Tarefa | Situação |
+|---|---|---|---|---|
+| Pedido com a mesma resposta exista a conta ou não, com limite por IP e por conta | `starti-api` | [Recuperação de senha](design.md#recuperação-de-senha) | [T9](tasks.md#t9) | ✅ |
+| Troca pelo link: uso único, vale 30 minutos, encerra as sessões | `starti-api` | [Recuperação de senha](design.md#recuperação-de-senha) | [T9](tasks.md#t9) | ✅ |
+| E-mail com o link, enviado pelo Worker | `starti-api` (Worker) | [Recuperação de senha](design.md#recuperação-de-senha) | [T10](tasks.md#t10) | ✅ |
+| Telas "Esqueci a senha" e "Nova senha" (web e celular) | `starti-app` | [App](design.md#app) | [T12](tasks.md#t12) | ✅ |
+
+## EN-06. Mensageria com outbox e inbox
+
+**Para o sistema:** a requisição responde na hora e nenhum evento se perde, mesmo com a fila ou um serviço externo fora
+do ar. É a base técnica da US-23 e da US-30.
+
+[Critérios R-06.1 a R-06.8](requirements.md#en-06-mensageria-com-outbox-e-inbox) · Issue [#57](https://github.com/StartiProject/starti/issues/57) · Fluxos [13](../../docs/arquitetura/fluxos.md#13-publicar-os-eventos-da-outbox-worker) e [14](../../docs/arquitetura/fluxos.md#14-calcular-a-recomendação-worker)
+
+| Funcionalidade | Repositório | Desenho | Tarefa | Situação |
+|---|---|---|---|---|
+| Decisão registrada (RabbitMQ, outbox e inbox próprios) | `starti` | [ADR 0018](design.md#adr-0018) | [T1](tasks.md#t1) | ✅ |
+| Outbox: o evento é gravado na mesma transação da mudança | `starti-api` | [Outbox](design.md#outbox) | [T3](tasks.md#t3) | ✅ |
+| Eventos com versão e só com ids, sem dado pessoal | `starti-api` | [Eventos](design.md#eventos) | [T3](tasks.md#t3) · [T10](tasks.md#t10) | ✅ |
+| Worker publica no RabbitMQ, com confirmação e nova tentativa | `starti-api` (Worker) | [Topologia no RabbitMQ](design.md#topologia-no-rabbitmq) | [T4](tasks.md#t4) | ✅ |
+| Inbox: mensagem repetida não repete o efeito | `starti-api` (Worker) | [Inbox](design.md#inbox) | [T5](tasks.md#t5) | ✅ |
+| 3 novas tentativas (5 s, 30 s, 2 min) e depois a fila de falhas (DLQ) | `starti-api` (Worker) | [Topologia no RabbitMQ](design.md#topologia-no-rabbitmq) | [T5](tasks.md#t5) | ✅ |
+
+## EN-07. RabbitMQ, Worker e e-mail de teste no compose
+
+**Para quem desenvolve:** um `docker compose up` sobe o sistema inteiro, com a fila, o Worker e uma caixa de e-mail de
+teste.
+
+[Critérios de aceite](requirements.md#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) · Issue [#58](https://github.com/StartiProject/starti/issues/58)
+
+| Funcionalidade | Repositório | Desenho | Tarefa | Situação |
+|---|---|---|---|---|
+| RabbitMQ, Worker e Mailpit no compose, com healthchecks | `starti` | [Compose da plataforma](design.md#compose-da-plataforma) | [T2](tasks.md#t2) | ⏳ |
+
+## Fechamento
+
+| Item | Onde | Tarefa | Situação |
+|---|---|---|---|
+| Roteiro do critério de aceite, review e retrospectiva | [Critério de aceite da sprint](requirements.md#critério-de-aceite-da-sprint-para-a-review) | [T13](tasks.md#t13) | ⏳ |

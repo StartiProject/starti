@@ -1,6 +1,6 @@
 # Sprint 4: Sprint Backlog
 
-**Navegação:** [Requisitos](requirements.md) · [Desenho](design.md) · Tarefas (este) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · [Desenho](design.md) · Tarefas (este) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
 
 De 2026-12-22 a 2027-01-11 (3 semanas, ~32 h). Cada tarefa termina com o CI verde no repositório dela, e a
 [Definition of Done](../../docs/scrum/definition-of-done.md) vale para todas. Ordem: o contrato primeiro (API), depois

@@ -1,6 +1,6 @@
 # Sprint 4: trilhas calculadas por um evento
 
-**Navegação:** Requisitos (este) · [Desenho](design.md) · [Tarefas](tasks.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
+**Navegação:** [Visão da sprint](README.md) · Requisitos (este) · [Desenho](design.md) · [Tarefas](tasks.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
 
 - **Marco:** [Sprint 4 · Trilhas por evento](https://github.com/StartiProject/starti/milestone/5)
 - **Épicos:** P04 Recomendação de trilhas ([#30](https://github.com/StartiProject/starti/issues/30)) e Contas e privacidade ([#27](https://github.com/StartiProject/starti/issues/27))

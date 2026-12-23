@@ -1,6 +1,6 @@
 # Sprint 4: desenho
 
-**Navegação:** [Requisitos](requirements.md) · Desenho (este) · [Tarefas](tasks.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · Desenho (este) · [Tarefas](tasks.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
 
 ## Visão geral
 
