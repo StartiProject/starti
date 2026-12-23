@@ -40,6 +40,16 @@ services:
       Curatorship__Emails__0: ${CURATOR_EMAIL:-curadoria@startti.local}
     ports:
       - "5080:8080"
+    # A imagem não tem curl: o bash pede /health/ready. A API só abre a porta depois das migrations.
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf "GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n" >&3 && grep -q "200 OK" <&3'
+      interval: 5s
+      timeout: 3s
+      retries: 20
     depends_on:
       db:
         condition: service_healthy
@@ -65,9 +75,10 @@ services:
       rabbitmq:
         condition: service_healthy
       mailpit:
-        condition: service_started
+        condition: service_healthy
+      # As tabelas da outbox e da inbox vêm das migrations que a API aplica ao subir.
       api:
-        condition: service_started
+        condition: service_healthy
 
   rabbitmq:
     image: rabbitmq:4-management
@@ -91,6 +102,11 @@ services:
     image: axllent/mailpit:v1.35
     ports:
       - "8025:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   cms-api:
     build: ../starti-cms-api

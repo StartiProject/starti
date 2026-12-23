@@ -44,9 +44,9 @@ review ([T13](tasks.md#t13)). Além dele, valem os itens da [Definition of Done 
 | [US-24. Escolher a minha trilha](#us-24-escolher-a-minha-trilha) | [#43](https://github.com/StartiProject/starti/issues/43) | `starti-api`, `starti-app` | ✅ código pronto |
 | [US-30. Recuperar a senha por e-mail](#us-30-recuperar-a-senha-por-e-mail) | [#49](https://github.com/StartiProject/starti/issues/49) | `starti-api`, `starti-app` | ✅ código pronto |
 | [EN-06. Mensageria com outbox e inbox](#en-06-mensageria-com-outbox-e-inbox) | [#57](https://github.com/StartiProject/starti/issues/57) | `starti`, `starti-api` | ✅ código pronto |
-| [EN-07. RabbitMQ, Worker e e-mail de teste no compose](#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) | [#58](https://github.com/StartiProject/starti/issues/58) | `starti` | ⏳ falta a [T2](tasks.md#t2) |
+| [EN-07. RabbitMQ, Worker e e-mail de teste no compose](#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) | [#58](https://github.com/StartiProject/starti/issues/58) | `starti` | ✅ código pronto |
 
-Das 13 tarefas (T1 a T13), 11 estão prontas; faltam a [T2](tasks.md#t2) e a review ([T13](tasks.md#t13)). As
+Das 13 tarefas (T1 a T13), 12 estão prontas; falta a review ([T13](tasks.md#t13)). As
 tarefas ficam agrupadas por repositório no [tasks.md](tasks.md). "Código pronto" quer dizer código e testes prontos:
 a história só fecha na review, com o sistema inteiro rodando.
 
@@ -120,7 +120,8 @@ teste.
 
 | Funcionalidade | Repositório | Desenho | Tarefa | Situação |
 |---|---|---|---|---|
-| RabbitMQ, Worker e Mailpit no compose, com healthchecks | `starti` | [Compose da plataforma](design.md#compose-da-plataforma) | [T2](tasks.md#t2) | ⏳ |
+| RabbitMQ, Worker e Mailpit no compose, com healthchecks | `starti` | [Compose da plataforma](design.md#compose-da-plataforma) | [T2](tasks.md#t2) | ✅ |
+| O Worker só sobe com a API saudável (as tabelas vêm das migrations dela) | `starti` | [Compose da plataforma](design.md#compose-da-plataforma) | [T2](tasks.md#t2) | ✅ |
 
 ## O que foi entregue
 
@@ -131,3 +132,5 @@ para a review e a retrospectiva. Até lá, as mudanças fora do plano ficam anot
   recomendação nova.
 - YamlDotNet atualizado no `starti-api`: a versão antiga tem uma falha de segurança que quebrava o build.
 - O cliente HTTP do app passou a aceitar resposta de sucesso sem corpo (o `202` do pedido de recuperação).
+- A API ganhou healthcheck no compose, e o Worker espera por ele: sem isso, na primeira subida o Worker procurava a
+  tabela da outbox antes de a API criá-la.

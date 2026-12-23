@@ -46,7 +46,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t2"></a>
 ### T2. RabbitMQ, Worker e Mailpit no compose
 
-- [ ] **Pronto quando:** o compose sobe os oito serviços, com healthchecks e `depends_on`; o painel do RabbitMQ abre em
+- [x] **Pronto quando:** o compose sobe os oito serviços, com healthchecks e `depends_on`; o painel do RabbitMQ abre em
   `:15672` e a caixa do Mailpit em `:8025`.
 - **Atende:** [EN-07](requirements.md#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) ([#58](https://github.com/StartiProject/starti/issues/58))
 - **Desenho:** [Compose da plataforma](design.md#compose-da-plataforma)

@@ -86,5 +86,6 @@ As decisões estão em [`docs/adr/`](docs/adr) e o mapa de stacks em [`docs/port
 docker compose up --build
 ```
 
-App em http://localhost:8080 e CMS em http://localhost:8081. Detalhes estão no [`CLAUDE.md`](CLAUDE.md) e no de cada
-repositório.
+App em http://localhost:8080 e CMS em http://localhost:8081. O painel do RabbitMQ fica em http://localhost:15672
+(`startti` / `startti`) e a caixa de e-mail de teste em http://localhost:8025. Detalhes estão no [`CLAUDE.md`](CLAUDE.md)
+e no de cada repositório.

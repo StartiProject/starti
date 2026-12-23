@@ -225,7 +225,8 @@ flowchart TD
 - `rabbitmq`: imagem `rabbitmq:4-management`, painel em `:15672`, com healthcheck. Usuário e senha só locais, no
   compose, como os do banco.
 - `worker`: imagem do `starti-api` com o alvo `worker` no Dockerfile, `depends_on` com `condition: service_healthy`
-  no banco e no RabbitMQ.
+  no banco, no RabbitMQ, no Mailpit e na API. A API ganha um healthcheck (`/health/ready`): ela só abre a porta depois
+  de aplicar as migrations, que criam as tabelas da outbox e da inbox.
 - `mailpit`: servidor de e-mail de teste. Recebe o SMTP do Worker em `:1025` e mostra a caixa de entrada em `:8025`.
   Não entrega nada para fora.
 
