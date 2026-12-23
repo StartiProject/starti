@@ -33,8 +33,8 @@ Ao terminar a sprint, na aplicação (`docker compose up`, no navegador e no cel
 - [ ] Ver uma mensagem com falha na fila de falhas (DLQ), no painel do RabbitMQ.
 
 Cada item é um passo do [critério de aceite](requirements.md#critério-de-aceite-da-sprint-para-a-review), demonstrado na
-review ([T13](tasks.md#t13)). Além dele, valem
-os itens da [Definition of Done geral](../../docs/scrum/definition-of-done.md) (testes, CI, versões, review e retro).
+review ([T13](tasks.md#t13)). Além dele, valem os itens da [Definition of Done geral](../../docs/scrum/definition-of-done.md)
+(testes, CI, versões, review e retro).
 
 ## Painel
 
