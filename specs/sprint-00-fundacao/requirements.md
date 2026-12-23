@@ -1,5 +1,7 @@
 # Sprint 0: fundação (v0.1.0)
 
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md)
+
 - **Épico:** Fundação técnica (enablers, sem user story de usuário final)
 - **Timebox:** 2 semanas
 

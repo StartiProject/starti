@@ -1,5 +1,7 @@
 # Sprint 0: design
 
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md)
+
 - **API:** quatro camadas mais o host (ver `CLAUDE.md`). Só há um endpoint de negócio, `GET /api/system/info`,
   que existe para provar a integração front ↔ API. `Entity` (Domain) define Id v7 e datas de auditoria, preenchidas
   pelo `AppDbContext` com `TimeProvider`.

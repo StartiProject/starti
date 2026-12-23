@@ -1,5 +1,7 @@
 # Sprint 2: Sprint Backlog
 
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md)
+
 Cada tarefa cabe numa sessão e termina com o CI verde. Entre parênteses, as user stories atendidas.
 *Pronto quando* é o critério da tarefa; a [Definition of Done](../../docs/scrum/definition-of-done.md) vale para todas.
 

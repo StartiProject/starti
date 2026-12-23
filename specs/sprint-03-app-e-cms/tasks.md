@@ -1,5 +1,7 @@
 # Sprint 3: Sprint Backlog
 
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md)
+
 Cada tarefa termina com o CI verde no repositório dela. Entre parênteses, os itens atendidos.
 A [Definition of Done](../../docs/scrum/definition-of-done.md) vale para todas.
 
@@ -41,5 +43,5 @@ A [Definition of Done](../../docs/scrum/definition-of-done.md) vale para todas.
 
 ## Fechamento
 
-- [ ] **T11. Fechar a sprint.** Versões, README de cada repositório, review com capturas, retrospectiva, issues e
+- [x] **T11. Fechar a sprint.** Versões, README de cada repositório, review com capturas, retrospectiva, issues e
   marco. *Pronto quando:* o critério de aceite da sprint foi verificado no compose da plataforma.

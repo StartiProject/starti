@@ -16,10 +16,10 @@ Uma pasta por sprint (`sprint-NN-tema`), escrita antes do código e aprovada na 
 
 O planejamento das sprints está no [roadmap](../docs/scrum/roadmap.md) e o processo em [`docs/scrum/`](../docs/scrum).
 
-| Sprint | Pasta | Incremento |
+| Sprint | Comece por | Incremento |
 |---|---|---|
-| 0. Fundação | [`sprint-00-fundacao`](sprint-00-fundacao) | 0.1.0 |
-| 1. Contas | [`sprint-01-contas`](sprint-01-contas) | 0.2.0 |
-| 2. Diagnóstico | [`sprint-02-diagnostico`](sprint-02-diagnostico) | 0.3.0 |
-| 3. App e CMS | [`sprint-03-app-e-cms`](sprint-03-app-e-cms) | 0.4.0 |
-| 4. Trilhas por evento | [`sprint-04-trilhas-por-evento`](sprint-04-trilhas-por-evento) (comece pela [visão da sprint](sprint-04-trilhas-por-evento/README.md)) | em andamento |
+| 0. Fundação | [visão da sprint](sprint-00-fundacao/README.md) | 0.1.0 |
+| 1. Contas | [visão da sprint](sprint-01-contas/README.md) | 0.2.0 |
+| 2. Diagnóstico | [visão da sprint](sprint-02-diagnostico/README.md) | 0.3.0 |
+| 3. App e CMS | [visão da sprint](sprint-03-app-e-cms/README.md) | 0.4.0 |
+| 4. Trilhas por evento | [visão da sprint](sprint-04-trilhas-por-evento/README.md) | em andamento |
