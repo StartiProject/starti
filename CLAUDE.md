@@ -18,7 +18,7 @@ organização StartiProject, com CI, versão e `CLAUDE.md` próprios:
 | `starti` (este) | Markdown, Docker Compose | Specs, ADRs, Scrum, mapa dos fluxos e o compose do sistema |
 
 ```
-specs/               uma pasta por sprint (sprint-NN-tema): requirements.md, design.md, tasks.md
+specs/               uma pasta por sprint (sprint-NN-tema): README.md (visão da sprint), requirements.md, design.md, tasks.md
 docs/adr/            decisões de arquitetura, uma por arquivo
 docs/arquitetura/    mapa dos fluxos (fluxos.md): para onde cada ação leva, com links para os arquivos
 docs/scrum/          processo: roadmap, Product Backlog, Definition of Done, review e retro de cada sprint
@@ -43,7 +43,7 @@ compose/             script de clone e inicialização do banco usados pelo dock
 
 ```bash
 ./compose/clonar.sh                # clona os outros repositórios ao lado deste
-docker compose up --build          # app em :8080, CMS em :8081, API em :5080, serviço Python em :5090
+docker compose up --build          # app :8080, CMS :8081, API :5080, Python :5090, RabbitMQ :15672, e-mail :8025
 ```
 
 A conta de curadoria local é a do e-mail `curadoria@startti.local` (ou o de `CURATOR_EMAIL`): cadastre-a pelo app e
@@ -57,12 +57,19 @@ python3 .github/scripts/checar_links.py
 
 ## Fluxo de trabalho (Scrum, ver `docs/scrum/README.md`)
 
-1. **Planning:** escreva `specs/sprint-NN-tema/` (Sprint Goal, user stories `US-NN`, design, Sprint Backlog) na branch
-   `sprint-NN/spec`. Só comece o código depois da aprovação do Product Owner.
-2. **Desenvolvimento:** branch `sprint-NN/feat` em cada repositório tocado, uma tarefa por vez, com testes. Commits citam a tarefa ou a story
-   (`T10: ...`). Marque a caixa no `tasks.md`.
-3. **Definition of Done:** confira `docs/scrum/definition-of-done.md` antes de dar uma story ou a sprint por pronta.
-4. **Fechamento:** cada repositório tocado na sprint sobe a própria versão. O `VERSION` deste repositório é a versão
+1. **Planning:** o Product Owner escolhe quais itens saem do Product Backlog e entram na sprint. Com a escolha, crie o
+   marco (milestone) da sprint e ligue as issues a ele. Nunca escreva a spec antes dessa escolha.
+2. **Spec:** escreva `specs/sprint-NN-tema/` (requisitos, desenho e tarefas) das histórias escolhidas, na branch
+   `sprint-NN/spec`. Histórias, seções do desenho e tarefas apontam umas para as outras e para as issues, e as issues
+   ganham a seção "Na spec". O `README.md` da pasta é a visão da sprint, lida no nível de história:
+   apresentação (objetivo e o que será feito), Definition of Done da sprint (o que dá para fazer na aplicação ao
+   terminar), painel e, por história, as funcionalidades com desenho, tarefa e situação (modelo: `specs/README.md`).
+   Só comece o código depois da aprovação do Product Owner.
+3. **Desenvolvimento:** branch `sprint-NN/feat` em cada repositório tocado, uma tarefa por vez, com testes. Commits citam a tarefa ou a story
+   (`T10: ...`). Marque a caixa no `tasks.md` e atualize a situação na visão da sprint.
+4. **Definition of Done:** confira `docs/scrum/definition-of-done.md` antes de dar uma story ou a sprint por pronta.
+5. **Fechamento:** cada repositório tocado na sprint sobe a própria versão. O `VERSION` deste repositório é a versão
    do sistema (o incremento da sprint); o merge na `main` cria a tag e a release, o ponto de restauração.
-5. **Review e retrospectiva** em `docs/scrum/sprints/sprint-NN.md`. Decisão de arquitetura vira ADR.
-6. Se um erro da IA se repetir, corrija a regra neste arquivo (ação de retrospectiva), não só o código.
+6. **Review e retrospectiva** em `docs/scrum/sprints/sprint-NN.md`, e a seção "O que foi entregue" da visão da sprint
+   preenchida. Decisão de arquitetura vira ADR.
+7. Se um erro da IA se repetir, corrija a regra neste arquivo (ação de retrospectiva), não só o código.

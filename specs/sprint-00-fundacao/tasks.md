@@ -1,5 +1,7 @@
 # Sprint 0: Sprint Backlog
 
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md)
+
 - [x] Solução .NET 10 com Domain, Application, Infrastructure, Persistence, Api e testes
 - [x] `AppDbContext` com snake_case, pgvector e datas de auditoria
 - [x] Migration inicial

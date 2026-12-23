@@ -7,7 +7,7 @@ um assistente de IA. A decisão e o que foi adaptado estão no [ADR 0009](../adr
 
 | Papel | Quem | Na prática |
 |---|---|---|
-| Product Owner | Autor do projeto | Ordena o Product Backlog, aprova a spec na Planning e aceita o incremento na Review. |
+| Product Owner | Autor do projeto | Ordena o Product Backlog, escolhe o que entra na sprint, aprova a spec e aceita o incremento na Review. |
 | Time de desenvolvimento | Autor + assistente de IA (par) | Escreve a spec, implementa, testa e documenta. |
 | Scrum Master | O próprio processo | O [`CLAUDE.md`](../../CLAUDE.md) é o acordo de trabalho; a retrospectiva corrige o processo. |
 
@@ -15,8 +15,8 @@ um assistente de IA. A decisão e o que foi adaptado estão no [ADR 0009](../adr
 
 | Evento | Como acontece | Saída |
 |---|---|---|
-| Sprint Planning | Spec da sprint escrita e revisada pelo PO | `specs/sprint-NN-tema/` aprovada: Sprint Goal, user stories, design e Sprint Backlog |
-| Daily | Não se aplica a uma pessoa. O progresso fica visível nas caixas marcadas do `tasks.md` e nos commits | — |
+| Sprint Planning | Em duas partes: (1) o PO escolhe os itens do Product Backlog, e o marco da sprint é criado com as issues; (2) a spec desses itens é escrita e aprovada pelo PO | Marco da sprint no GitHub e `specs/sprint-NN-tema/` aprovada: a visão da sprint (`README.md`) e os links entre histórias, desenho, tarefas e issues |
+| Daily | Não se aplica a uma pessoa. O progresso fica visível no painel da visão da sprint, nas caixas do `tasks.md` e nos commits | — |
 | Sprint Review | Demonstração no `docker compose up`, com capturas de tela | Incremento aceito, release `vX.Y.Z`, matriz de stacks atualizada |
 | Retrospectiva | Logo após a review | Ações viram regra no `CLAUDE.md` ou item na Definition of Done |
 | Refinamento | No fim de cada sprint, para o épico da próxima | Product Backlog ordenado e com critérios claros |
@@ -25,6 +25,8 @@ um assistente de IA. A decisão e o que foi adaptado estão no [ADR 0009](../adr
 
 - **[Roadmap](roadmap.md):** Sprint Goals das próximas sprints.
 - **[Product Backlog](product-backlog.md):** épicos e itens ordenados, inclusive o que ficou fora do MVP.
+- **Visão da sprint:** `specs/sprint-NN-tema/README.md`: objetivo, Definition of Done da sprint e as histórias com as suas
+  funcionalidades. É a porta de entrada da sprint.
 - **Sprint Backlog:** `specs/sprint-NN-tema/tasks.md`.
 - **Incremento:** a release `vX.Y.Z` criada quando a sprint entra na `main` (ADR 0004).
 - **[Definition of Done](definition-of-done.md):** vale para toda user story e todo incremento.

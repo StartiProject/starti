@@ -1,5 +1,7 @@
 # Sprint 1: Sprint Backlog
 
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md)
+
 Cada tarefa cabe numa sessão, vira um PR e termina com o CI verde. A ordem importa: cada uma usa a anterior.
 Entre parênteses, a user story (US-01 a US-06) que a tarefa atende. *Pronto quando* é o critério da tarefa;
 a [Definition of Done](../../docs/scrum/definition-of-done.md) vale para todas.

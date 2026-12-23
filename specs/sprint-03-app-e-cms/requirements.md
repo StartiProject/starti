@@ -1,5 +1,7 @@
 # Sprint 3: app do usuário e base do CMS
 
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md)
+
 - **Épicos:** P03 App do usuário (#29), P05 Conteúdo com IA e revisão no CMS (#31)
 - **Timebox:** ~32 h (a sprint passa de 2 para 3 semanas, ver o fim deste arquivo)
 

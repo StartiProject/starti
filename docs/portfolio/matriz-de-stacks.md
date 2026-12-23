@@ -34,6 +34,10 @@ Onde cada stack aparece no código e qual decisão a justifica. Atualizada na Sp
 | SQLAlchemy 2 + Alembic + pytest com Testcontainers | `starti-cms-api`: `infrastructure/`, `migrations/`, `tests/` | 0014 | ✅ Sprint 3 |
 | RAG | `starti-cms-api` (planejado) | 0014 | ⏳ a replanejar |
 | LLM com provedor trocável + evals | `starti-cms-api` (planejado) | 0014 | ⏳ a replanejar |
-| BackgroundService → RabbitMQ + MassTransit | — | — | ⏳ Sprint 5 / v2 |
+| RabbitMQ (`RabbitMQ.Client`) com exchange de eventos, filas quorum, retry por TTL e DLQ | `starti-api`: `src/StartTI.Messaging.RabbitMq` | 0018 | ✅ Sprint 4 |
+| Outbox e inbox transacionais (EF Core) | `starti-api`: `src/StartTI.Persistence/Outbox`, `src/StartTI.Application/Events` | 0018 | ✅ Sprint 4 |
+| Worker .NET (`BackgroundService`): relay da outbox e consumidores | `starti-api`: `src/StartTI.Worker` · `starti`: `docker-compose.yml` | 0018 | ✅ Sprint 4 |
+| E-mail transacional (MailKit) com servidor de teste (Mailpit) | `starti-api`: `src/StartTI.Infrastructure/Email` · `starti`: `docker-compose.yml` | 0018 | ✅ Sprint 4 |
+| Testcontainers com RabbitMQ e Mailpit | `starti-api`: `tests/StartTI.Worker.Tests` | 0018 | ✅ Sprint 4 |
 | Agentes, MCP, evals | — | — | ⏳ pós-MVP |
 | Microfrontend (painel institucional) | — | — | ⏳ pós-beta |

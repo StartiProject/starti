@@ -17,7 +17,19 @@ Este é o da **plataforma**: specs, decisões, processo e o compose que sobe tud
 | [`starti-web`](https://github.com/StartiProject/starti-web) | Angular 22 | CMS da curadoria (a renomear para `starti-cms`) |
 | [`starti-cms-api`](https://github.com/StartiProject/starti-cms-api) | Python + FastAPI | Conteúdo e camada de IA, com revisão humana |
 
-## Estado atual: Sprint 3 concluída (v0.4.1)
+## Estado atual: Sprint 4 concluída (v0.5.0)
+
+Ao concluir o diagnóstico, a pessoa recebe de 1 a 3 trilhas, cada uma com o porquê, escolhe a que vai seguir e a vê na
+aba Início. O cálculo roda num Worker à parte, disparado por um evento no RabbitMQ: a API grava o evento na mesma
+transação (outbox), responde na hora e nada se perde se a fila cair. O consumidor não repete o efeito de uma mensagem
+repetida (inbox), tenta de novo três vezes e manda o que falhou para a fila de falhas. Pela mesma fila sai o e-mail de
+recuperação de senha, com link de uso único que encerra as outras sessões.
+
+| Trilhas com o porquê | Trilha atual no Início | Mensagem na fila de falhas |
+|---|---|---|
+| ![Trilhas para você](docs/img/sprint-04-trilhas.png) | ![Sua trilha](docs/img/sprint-04-inicio-trilha.png) | ![Fila de falhas no RabbitMQ](docs/img/sprint-04-dlq.png) |
+
+### Sprint 3 (v0.4.1)
 
 A pessoa usa o StartTI por um app em Expo, o mesmo código no navegador e no celular: cria a conta, faz o diagnóstico
 em etapas (pode parar e continuar em outro aparelho) e vê os seus níveis. No celular, o token de renovação fica no
@@ -61,6 +73,7 @@ review e retrospectiva. Tudo em [`docs/scrum/`](docs/scrum) e [`specs/`](specs).
 | 1 | Cadastro e login reais, consentimento LGPD | v0.2.0 | ✅ |
 | 2 | Diagnóstico (sem IA) e perfil | v0.3.0 | ✅ |
 | 3 | App do usuário em Expo e base do CMS | v0.4.0 | ✅ |
+| 4 | Trilhas recomendadas por evento (RabbitMQ) e recuperação de senha | v0.5.0 | ✅ |
 
 As sprints seguintes estão sendo replanejadas a partir do [backlog](docs/scrum/product-backlog.md) e dos épicos de
 produto (P01 a P07) nas issues.
@@ -69,11 +82,12 @@ produto (P01 a P07) nas issues.
 
 - **API:** .NET 10 (LTS), Clean Architecture, CQRS (mediador próprio + FluentValidation), EF Core, PostgreSQL + pgvector,
   JWT + refresh token em cookie, Serilog, rate limiting
-- **Testes:** xUnit, Testcontainers (Postgres real, no .NET e no Python), jest-expo + Testing Library, Vitest, pytest
+- **Testes:** xUnit, Testcontainers (Postgres, RabbitMQ e Mailpit reais no .NET; Postgres no Python), jest-expo + Testing Library, Vitest, pytest
 - **App:** Expo (React Native + React Native Web), React Navigation, Redux Toolkit + RTK Query, styled-components, react-hook-form + zod, expo-secure-store
 - **CMS:** Angular 22 com signals, `httpResource`, Angular Material, interceptors e guards funcionais
 - **Conteúdo e IA:** Python 3.13, FastAPI, Pydantic, SQLAlchemy 2, Alembic, PyJWT, uv, Ruff e mypy
 - **Conteúdo:** questionário curado em YAML (YamlDotNet), versionado no Git e validado no CI
+- **Mensageria:** RabbitMQ (`RabbitMQ.Client`), outbox e inbox, Worker .NET, retry e dead-letter queue, MailKit + Mailpit
 - **Infra:** Docker Compose, nginx, GitHub Actions (CI e uma release por sprint)
 
 Para onde cada ação leva (tela → API → caso de uso → banco) está no [mapa dos fluxos](docs/arquitetura/fluxos.md).
@@ -86,5 +100,6 @@ As decisões estão em [`docs/adr/`](docs/adr) e o mapa de stacks em [`docs/port
 docker compose up --build
 ```
 
-App em http://localhost:8080 e CMS em http://localhost:8081. Detalhes estão no [`CLAUDE.md`](CLAUDE.md) e no de cada
-repositório.
+App em http://localhost:8080 e CMS em http://localhost:8081. O painel do RabbitMQ fica em http://localhost:15672
+(`startti` / `startti`) e a caixa de e-mail de teste em http://localhost:8025. Detalhes estão no [`CLAUDE.md`](CLAUDE.md)
+e no de cada repositório.

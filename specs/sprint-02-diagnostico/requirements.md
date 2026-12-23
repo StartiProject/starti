@@ -1,5 +1,7 @@
 # Sprint 2: diagnóstico (v0.3.0)
 
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md)
+
 - **Épico:** Diagnóstico
 - **Timebox:** 2 semanas (~20 h)
 

@@ -1,6 +1,6 @@
 # Sprint 4: Sprint Backlog
 
-**Navegação:** [Requisitos](requirements.md) · [Desenho](design.md) · Tarefas (este) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · [Desenho](design.md) · Tarefas (este) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
 
 De 2026-12-22 a 2027-01-11 (3 semanas, ~32 h). Cada tarefa termina com o CI verde no repositório dela, e a
 [Definition of Done](../../docs/scrum/definition-of-done.md) vale para todas. Ordem: o contrato primeiro (API), depois
@@ -38,7 +38,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t1"></a>
 ### T1. ADR 0018 e catálogo de trilhas
 
-- [ ] **Pronto quando:** o ADR da mensageria está em `docs/adr/`, e o Product Owner aprovou as trilhas e os pesos.
+- [x] **Pronto quando:** o ADR da mensageria está em `docs/adr/`, e o Product Owner aprovou as trilhas e os pesos.
 - **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)) · [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) ([#42](https://github.com/StartiProject/starti/issues/42))
 - **Desenho:** [ADR 0018](design.md#adr-0018) · [Catálogo de trilhas](design.md#catálogo-de-trilhas)
 - **Estimativa:** 1,5 h
@@ -46,7 +46,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t2"></a>
 ### T2. RabbitMQ, Worker e Mailpit no compose
 
-- [ ] **Pronto quando:** o compose sobe os oito serviços, com healthchecks e `depends_on`; o painel do RabbitMQ abre em
+- [x] **Pronto quando:** o compose sobe os oito serviços, com healthchecks e `depends_on`; o painel do RabbitMQ abre em
   `:15672` e a caixa do Mailpit em `:8025`.
 - **Atende:** [EN-07](requirements.md#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose) ([#58](https://github.com/StartiProject/starti/issues/58))
 - **Desenho:** [Compose da plataforma](design.md#compose-da-plataforma)
@@ -57,7 +57,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t3"></a>
 ### T3. Outbox
 
-- [ ] **Pronto quando:** a tabela `outbox_messages`, a migration e o `IOutbox` existem, `CompleteDiagnostic` grava
+- [x] **Pronto quando:** a tabela `outbox_messages`, a migration e o `IOutbox` existem, `CompleteDiagnostic` grava
   `DiagnosticoConcluido`, e um teste de integração mostra o evento e a conclusão na mesma transação, e nenhum dos dois
   quando o `Commit` falha.
 - **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.1
@@ -67,7 +67,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t4"></a>
 ### T4. Projeto de mensageria e Worker
 
-- [ ] **Pronto quando:** `StartTI.Messaging.RabbitMq` (conexão, topologia, publicador com confirmação) e
+- [x] **Pronto quando:** `StartTI.Messaging.RabbitMq` (conexão, topologia, publicador com confirmação) e
   `StartTI.Worker` com o relay existem, o Dockerfile tem o alvo `worker`, e testes com RabbitMQ real cobrem a
   publicação em até 5 s e o broker fora do ar sem perder o evento.
 - **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.2 e R-06.3
@@ -77,7 +77,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t5"></a>
 ### T5. Consumidor com inbox, retry e DLQ
 
-- [ ] **Pronto quando:** a base de consumidor tem `ack` manual, filas de retry e DLQ, e testes com RabbitMQ real
+- [x] **Pronto quando:** a base de consumidor tem `ack` manual, filas de retry e DLQ, e testes com RabbitMQ real
   cobrem mensagem repetida sem efeito duplo e 3 falhas indo para a DLQ.
 - **Atende:** [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.4 a R-06.6
 - **Desenho:** [Topologia no RabbitMQ](design.md#topologia-no-rabbitmq) · [Inbox](design.md#inbox)
@@ -88,7 +88,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t6"></a>
 ### T6. Recomendação no domínio
 
-- [ ] **Pronto quando:** `content/trilhas/v1.yaml` é validado no CI, `TrailCatalog` e `TrailRecommender` existem, e
+- [x] **Pronto quando:** `content/trilhas/v1.yaml` é validado no CI, `TrailCatalog` e `TrailRecommender` existem, e
   testes de unidade cobrem o mínimo de 60, o máximo de 3, o perfil equilibrado, o empate e o porquê.
 - **Atende:** [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) ([#42](https://github.com/StartiProject/starti/issues/42))
 - **Desenho:** [Catálogo de trilhas](design.md#catálogo-de-trilhas) · [Regra da recomendação](design.md#regra-da-recomendação)
@@ -97,7 +97,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t7"></a>
 ### T7. Consumidor da recomendação e endpoint
 
-- [ ] **Pronto quando:** `RecommendTrails` roda no Worker e grava em `recommendations`, `GET /api/recommendation`
+- [x] **Pronto quando:** `RecommendTrails` roda no Worker e grava em `recommendations`, `GET /api/recommendation`
   responde `pending`, `ready` e `404`, e testes de integração cobrem as três situações, a anterior durante o recálculo
   e o refazer.
 - **Atende:** [US-23](requirements.md#us-23-receber-as-trilhas-recomendadas) ([#42](https://github.com/StartiProject/starti/issues/42))
@@ -107,7 +107,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t8"></a>
 ### T8. Escolha da trilha
 
-- [ ] **Pronto quando:** a tabela `trail_choices`, o `PUT /api/recommendation/choice`, o `chosenTrailId` e o
+- [x] **Pronto quando:** a tabela `trail_choices`, o `PUT /api/recommendation/choice`, o `chosenTrailId` e o
   `chosenTrailOutdated` no `GET` e a auditoria `TrailChosen` existem, e testes cobrem escolher, trocar, trilha fora da
   recomendação (`400`) e a escolha que fica depois de refazer.
 - **Atende:** [US-24](requirements.md#us-24-escolher-a-minha-trilha) ([#43](https://github.com/StartiProject/starti/issues/43))
@@ -119,7 +119,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t9"></a>
 ### T9. Pedido e troca de senha na API
 
-- [ ] **Pronto quando:** `POST /api/auth/password-reset` (sempre `202`, rate limiting próprio) e
+- [x] **Pronto quando:** `POST /api/auth/password-reset` (sempre `202`, rate limiting próprio) e
   `POST /api/auth/password-reset/confirm` existem, com a tabela `password_reset_tokens`, a revogação das sessões e a
   auditoria; testes cobrem conta inexistente com a mesma resposta, token usado, vencido e substituído, senha fraca e as
   sessões revogadas.
@@ -130,7 +130,7 @@ quem consome (app); a mensageria vem antes das histórias que a usam.
 <a id="t10"></a>
 ### T10. Consumidor do e-mail
 
-- [ ] **Pronto quando:** `SendPasswordResetEmail` roda no Worker com o `IEmailSender` (MailKit) e o link usa
+- [x] **Pronto quando:** `SendPasswordResetEmail` roda no Worker com o `IEmailSender` (MailKit) e o link usa
   `App:PublicUrl`; um teste de integração com o Mailpit (Testcontainers) recebe o e-mail com um link que funciona na
   [T9](#t9), e o retry depois de uma falha do SMTP envia um link novo.
 - **Atende:** [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) ([#49](https://github.com/StartiProject/starti/issues/49)) · [EN-06](requirements.md#en-06-mensageria-com-outbox-e-inbox) ([#57](https://github.com/StartiProject/starti/issues/57)), R-06.7
@@ -144,7 +144,7 @@ As telas novas são abertas no Expo Go (Android e iPhone) antes de a tarefa ser 
 <a id="t11"></a>
 ### T11. Trilhas na aba Níveis e escolha
 
-- [ ] **Pronto quando:** `useRecommendationQuery` repete por até 30 s, a aba Níveis tem a seção "Trilhas para você" com
+- [x] **Pronto quando:** `useRecommendationQuery` repete por até 30 s, a aba Níveis tem a seção "Trilhas para você" com
   o `TrailCard` no padrão visual novo e "Seguir esta trilha", e a aba Início mostra a trilha atual; testes cobrem
   calculando, pronta, equilibrada, tempo esgotado, a anterior durante o recálculo, escolher, trocar e o aviso de trilha
   fora da recomendação.
@@ -155,7 +155,7 @@ As telas novas são abertas no Expo Go (Android e iPhone) antes de a tarefa ser 
 <a id="t12"></a>
 ### T12. Esqueci a senha
 
-- [ ] **Pronto quando:** o login tem o link "Esqueci a senha", as telas `EsqueciSenha` e `RedefinirSenha` existem
+- [x] **Pronto quando:** o login tem o link "Esqueci a senha", as telas `EsqueciSenha` e `RedefinirSenha` existem
   (endereço `/redefinir-senha` na web e `startti://` no celular), e testes cobrem a mesma mensagem com ou sem conta,
   senha fraca, link inválido e a volta para o login.
 - **Atende:** [US-30](requirements.md#us-30-recuperar-a-senha-por-e-mail) ([#49](https://github.com/StartiProject/starti/issues/49))
@@ -167,7 +167,7 @@ As telas novas são abertas no Expo Go (Android e iPhone) antes de a tarefa ser 
 <a id="t13"></a>
 ### T13. Review e retrospectiva
 
-- [ ] **Pronto quando:** o roteiro do critério de aceite passou (inclusive com o RabbitMQ parado e o e-mail no
+- [x] **Pronto quando:** o roteiro do critério de aceite passou (inclusive com o RabbitMQ parado e o e-mail no
   Mailpit), e o mapa dos fluxos (10, 13, 14, 15 e 16), a matriz de stacks, o README, as versões e as releases estão
   atualizados.
 - **Atende:** a sprint inteira · [Critério de aceite da sprint](requirements.md#critério-de-aceite-da-sprint-para-a-review)

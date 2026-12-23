@@ -37,6 +37,10 @@ passa pelo [LoggingBehavior](https://github.com/StartiProject/starti-api/blob/ma
 10. [Concluir o diagnóstico](#10-concluir-o-diagnóstico)
 11. [Ver os níveis](#11-ver-os-níveis)
 12. [Curadoria: entrar no CMS e ver a fila](#12-curadoria-entrar-no-cms-e-ver-a-fila)
+13. [Publicar os eventos da outbox (Worker)](#13-publicar-os-eventos-da-outbox-worker)
+14. [Calcular a recomendação (Worker)](#14-calcular-a-recomendação-worker)
+15. [Ver e escolher a trilha](#15-ver-e-escolher-a-trilha)
+16. [Recuperar a senha](#16-recuperar-a-senha)
 
 ---
 
@@ -319,6 +323,7 @@ flowchart TD
   D -->|sim| C["ProfileCalculator: 5 dimensões de 0 a 100"]:::dom
   C --> P1[("diagnostic_attempts: status completed + profile (jsonb)")]:::db
   U --> P2[("audit_events: diagnostic_completed")]:::db
+  U --> P3[("outbox_messages: diagnostico.concluido.v1<br/>(mesma transação, fluxo 13)")]:::db
   C --> F["vai para a aba Níveis"]:::front
   classDef front fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
   classDef api fill:#ede7f6,stroke:#5e35b1,color:#311b92
@@ -336,6 +341,7 @@ A taxa de conclusão (começaram × concluíram) sai dos eventos de auditoria:
 | API | [DiagnosticController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/DiagnosticController.cs) |
 | Caso de uso | [DiagnosticUseCases.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Diagnostics/DiagnosticUseCases.cs) (`CompleteDiagnostic`) |
 | Domínio | [DiagnosticAttempt.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Diagnostics/DiagnosticAttempt.cs) (`Complete`) · [DiagnosticProfile.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Diagnostics/DiagnosticProfile.cs) (cálculo do perfil) |
+| Evento | [IntegrationEvents.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Events/IntegrationEvents.cs) (`DiagnosticoConcluido`, `IOutbox`) · [OutboxWriter.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Persistence/Outbox/OutboxWriter.cs) |
 
 ---
 
@@ -393,3 +399,135 @@ flowchart TD
 ---
 
 Ao criar um fluxo novo, acrescente a seção aqui na mesma tarefa (regra do [CLAUDE.md](../../CLAUDE.md)).
+
+---
+
+## 13. Publicar os eventos da outbox (Worker)
+
+O Worker é um processo à parte (ADR 0018): a API só grava o evento na outbox, e nada na requisição espera o RabbitMQ.
+
+```mermaid
+flowchart TD
+  L["OutboxRelay, a cada 1 s"]:::app --> Q[("outbox_messages pendentes<br/>FOR UPDATE SKIP LOCKED")]:::db
+  Q --> P["RabbitMqPublisher: exchange startti.events,<br/>routing key = tipo do evento"]:::infra
+  P --> K{"o broker confirmou?"}:::dom
+  K -->|sim| S[("sent_at preenchido")]:::db
+  K -->|não| R[("attempts + 1, last_error,<br/>nova tentativa em 1 s, 2 s, 4 s… até 30 s")]:::db
+  S --> F["fila recomendacao.diagnostico-concluido<br/>(fluxo 14)"]:::infra
+  classDef front fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+  classDef api fill:#ede7f6,stroke:#5e35b1,color:#311b92
+  classDef app fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+  classDef dom fill:#fff8e1,stroke:#f9a825,color:#6d4c00
+  classDef db fill:#eceff1,stroke:#546e7a,color:#263238
+  classDef infra fill:#fce4ec,stroke:#ad1457,color:#880e4f
+```
+
+| Camada | Arquivo |
+|---|---|
+| Relay | [OutboxRelay.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Worker/Outbox/OutboxRelay.cs) |
+| RabbitMQ | [RabbitMqPublisher.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Messaging.RabbitMq/RabbitMqPublisher.cs) · [Topology.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Messaging.RabbitMq/Topology.cs) |
+| Tabela | [OutboxMessage.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Persistence/Outbox/OutboxMessage.cs) |
+
+---
+
+## 14. Calcular a recomendação (Worker)
+
+```mermaid
+flowchart TD
+  M["mensagem diagnostico.concluido.v1"]:::infra --> H["RabbitMqConsumerHost<br/>ack manual, prefetch 10"]:::infra
+  H --> I{"inbox: já processada?"}:::dom
+  I -->|sim| A["ack, sem efeito"]:::infra
+  I -->|não| U["RecommendationConsumer → RecommendTrails"]:::app
+  U --> D["TrailRecommender: afinidade = peso × nota,<br/>mínimo 60, até 3, ou perfil equilibrado"]:::dom
+  D --> P[("recommendations + inbox_messages<br/>(mesma transação)")]:::db
+  P --> A
+  U -->|falhou| R["fila .retry.1, .2, .3<br/>(5 s, 30 s, 2 min)"]:::infra
+  R -->|4ª falha| X["fila .dlq, com o erro no cabeçalho x-error"]:::infra
+  classDef front fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+  classDef api fill:#ede7f6,stroke:#5e35b1,color:#311b92
+  classDef app fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+  classDef dom fill:#fff8e1,stroke:#f9a825,color:#6d4c00
+  classDef db fill:#eceff1,stroke:#546e7a,color:#263238
+  classDef infra fill:#fce4ec,stroke:#ad1457,color:#880e4f
+```
+
+| Camada | Arquivo |
+|---|---|
+| Consumidor | [RecommendationConsumer.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Worker/Consumers/RecommendationConsumer.cs) · [IdempotentHandler.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Worker/Consumers/IdempotentHandler.cs) (inbox) |
+| Retry e DLQ | [RabbitMqConsumerHost.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Messaging.RabbitMq/RabbitMqConsumerHost.cs) |
+| Caso de uso | [RecommendationUseCases.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Recommendations/RecommendationUseCases.cs) (`RecommendTrails`) |
+| Domínio | [TrailRecommender.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Recommendations/TrailRecommender.cs) · [TrailCatalog.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Recommendations/TrailCatalog.cs) |
+| Conteúdo | [content/trilhas/v1.yaml](https://github.com/StartiProject/starti-api/blob/main/content/trilhas/v1.yaml) · [YamlTrailCatalog.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Infrastructure/Content/YamlTrailCatalog.cs) |
+
+---
+
+## 15. Ver e escolher a trilha
+
+No app, a seção "Trilhas para você" da aba Níveis repete a consulta a cada 2 s enquanto a recomendação está `pending`,
+por até 30 s; depois para e avisa, sem erro. Concluir o diagnóstico invalida o cache da recomendação.
+
+```mermaid
+flowchart TD
+  E["GET /api/recommendation"]:::api --> U["GetRecommendation:<br/>último diagnóstico concluído"]:::app
+  U -->|nenhum| N["404"]:::front
+  U --> Q[("recommendations do diagnóstico")]:::db
+  Q -->|ainda não calculada| W["pending, com a anterior em previous"]:::front
+  W -.->|app: de novo a cada 2 s, até 30 s| E
+  Q -->|pronta| R["ready: trilhas, afinidade, o porquê,<br/>chosenTrailId, chosenTrailName e chosenTrailOutdated"]:::front
+  R --> T["App: TrailCard na aba Níveis;<br/>aba Início: Sua trilha ou Escolha a sua trilha"]:::front
+  T -->|Seguir esta trilha| C["PUT /api/recommendation/choice"]:::api --> H["ChooseTrail"]:::app
+  H --> V{"a trilha está na recomendação<br/>pronta mais recente?"}:::dom
+  V -->|não| B["400 no campo trailId"]:::front
+  V -->|sim| P[("trail_choices (uma por pessoa)<br/>+ audit_events: trail_chosen")]:::db
+  classDef front fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+  classDef api fill:#ede7f6,stroke:#5e35b1,color:#311b92
+  classDef app fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+  classDef dom fill:#fff8e1,stroke:#f9a825,color:#6d4c00
+  classDef db fill:#eceff1,stroke:#546e7a,color:#263238
+  classDef infra fill:#fce4ec,stroke:#ad1457,color:#880e4f
+```
+
+| Camada | Arquivo |
+|---|---|
+| API | [RecommendationController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/RecommendationController.cs) |
+| Caso de uso | [RecommendationUseCases.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Recommendations/RecommendationUseCases.cs) (`GetRecommendation`, `ChooseTrail`) |
+| Domínio | [Recommendation.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Recommendations/Recommendation.cs) (`Recommendation`, `TrailChoice`) |
+| App | [TrailsSection.tsx](https://github.com/StartiProject/starti-app/blob/main/src/pages/Home/TrailsSection.tsx) · [TrailCard.tsx](https://github.com/StartiProject/starti-app/blob/main/src/components/TrailCard/TrailCard.tsx) · [useRecommendation.ts](https://github.com/StartiProject/starti-app/blob/main/src/core/recommendation/useRecommendation.ts) (espera do cálculo) · [Home.tsx](https://github.com/StartiProject/starti-app/blob/main/src/pages/Home/Home.tsx) |
+
+---
+
+## 16. Recuperar a senha
+
+No app, o login leva a "Esqueci a senha" (`/esqueci-senha`), e o link do e-mail abre `/redefinir-senha` (na web) ou
+`startti://redefinir-senha` (no celular), com ou sem sessão. O e-mail sai pelo Worker; no
+compose, ele cai no Mailpit (http://localhost:8025).
+
+```mermaid
+flowchart TD
+  A["App: Esqueci a senha"]:::front --> P["POST /api/auth/password-reset<br/>(limite por IP)"]:::api --> U["RequestPasswordReset"]:::app
+  U --> R["202, exista a conta ou não"]:::front
+  U -->|conta existe, até 3 pedidos em 15 min| O[("outbox: recuperacao-de-senha.solicitada.v1<br/>+ audit_events: password_reset_requested")]:::db
+  O -.->|fluxo 13| C["PasswordResetConsumer → SendPasswordResetEmail"]:::app
+  C --> T[("password_reset_tokens: só o hash, 30 min<br/>(nova tentativa troca o token)")]:::db
+  T --> M["SmtpEmailSender: e-mail com<br/>App:PublicUrl/redefinir-senha?token=…"]:::infra
+  M --> I[("inbox_messages, só depois do envio")]:::db
+  M --> F["App: /redefinir-senha?token=…<br/>senha nova duas vezes"]:::front --> L["POST /api/auth/password-reset/confirm"]:::api --> H["ResetPassword"]:::app
+  H --> V{"token existe, não usado, não vencido<br/>e o mais novo da conta?"}:::dom
+  V -->|não| B["400, a mesma mensagem;<br/>app oferece pedir outro link"]:::front
+  V -->|sim| S[("users: senha nova; token usado;<br/>refresh_tokens revogados; audit_events: password_reset")]:::db
+  classDef front fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+  classDef api fill:#ede7f6,stroke:#5e35b1,color:#311b92
+  classDef app fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20
+  classDef dom fill:#fff8e1,stroke:#f9a825,color:#6d4c00
+  classDef db fill:#eceff1,stroke:#546e7a,color:#263238
+  classDef infra fill:#fce4ec,stroke:#ad1457,color:#880e4f
+```
+
+| Camada | Arquivo |
+|---|---|
+| API | [AuthController.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Controllers/AuthController.cs) (`password-reset`) · [AuthConfiguration.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Api/Auth/AuthConfiguration.cs) (limite por IP) |
+| Caso de uso | [PasswordReset.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Application/Auth/PasswordReset.cs) (`RequestPasswordReset`, `ResetPassword`, `SendPasswordResetEmail`, texto do e-mail) |
+| Consumidor | [PasswordResetConsumer.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Worker/Consumers/PasswordResetConsumer.cs) |
+| Domínio | [PasswordResetToken.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/PasswordResetToken.cs) · [User.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Domain/Users/User.cs) (`ChangePassword`) |
+| E-mail | [SmtpEmailSender.cs](https://github.com/StartiProject/starti-api/blob/main/src/StartTI.Infrastructure/Email/SmtpEmailSender.cs) (MailKit) |
+| App | [ForgotPassword.tsx](https://github.com/StartiProject/starti-app/blob/main/src/pages/ForgotPassword/ForgotPassword.tsx) · [ResetPassword.tsx](https://github.com/StartiProject/starti-app/blob/main/src/pages/ResetPassword/ResetPassword.tsx) · [password-rules.ts](https://github.com/StartiProject/starti-app/blob/main/src/core/auth/password-rules.ts) |

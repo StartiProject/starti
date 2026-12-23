@@ -12,8 +12,9 @@ mostrar processo ágil aplicado, não só código.
 ## Decisão
 
 - **Sprints de 2 semanas** (~20 h). As seis sprints do roadmap cobrem as 12 semanas do MVP.
-- **Spec-driven dentro do Scrum:** a Sprint Planning é a escrita e a aprovação de `specs/sprint-NN-tema/`
-  (Sprint Goal, user stories com critérios de aceite, design e Sprint Backlog).
+- **Spec-driven dentro do Scrum:** na Sprint Planning, o PO primeiro escolhe os itens do Product Backlog que entram
+  na sprint (o marco da sprint no GitHub); depois, `specs/sprint-NN-tema/` detalha esses itens (user stories com
+  critérios de aceite, design e tarefas) e é aprovada pelo PO. *(Ordem corrigida em 2026-12-22, na Sprint 4.)*
 - **Artefatos:** Product Backlog por épicos, Sprint Backlog, incremento como release `vX.Y.Z` (ADR 0004)
   e uma Definition of Done única.
 - **Review e retrospectiva** por escrito em `docs/scrum/sprints/`. Toda ação da retro vira regra no `CLAUDE.md`

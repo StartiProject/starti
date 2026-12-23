@@ -6,6 +6,8 @@
 #   API .NET                http://localhost:5080
 #   Serviço Python (CMS)    http://localhost:5090
 #   Postgres                localhost:5432
+#   RabbitMQ (painel)       http://localhost:15672   (startti / startti)
+#   E-mail de teste         http://localhost:8025    (Mailpit: nada sai para fora)
 services:
   db:
     image: pgvector/pgvector:pg17
@@ -38,9 +40,73 @@ services:
       Curatorship__Emails__0: ${CURATOR_EMAIL:-curadoria@startti.local}
     ports:
       - "5080:8080"
+    # A imagem não tem curl: o bash pede /health/ready. A API só abre a porta depois das migrations.
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf "GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n" >&3 && grep -q "200 OK" <&3'
+      interval: 5s
+      timeout: 3s
+      retries: 20
     depends_on:
       db:
         condition: service_healthy
+
+  # Publica a outbox no RabbitMQ e roda os consumidores (ADR 0018). A API não depende dele.
+  worker:
+    build:
+      context: ../starti-api
+      target: worker
+    environment:
+      DOTNET_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=db;Port=5432;Database=startti;Username=startti;Password=startti;Gss Encryption Mode=Disable
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: startti
+      RabbitMq__Password: startti
+      Smtp__Host: mailpit
+      Smtp__Port: "1025"
+      Smtp__From: StartTI <nao-responda@startti.local>
+      App__PublicUrl: http://localhost:8080
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+      # As tabelas da outbox e da inbox vêm das migrations que a API aplica ao subir.
+      api:
+        condition: service_healthy
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    environment:
+      # Credenciais só para o ambiente local.
+      RABBITMQ_DEFAULT_USER: startti
+      RABBITMQ_DEFAULT_PASS: startti
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Servidor de e-mail de teste: recebe o SMTP do Worker e mostra a caixa de entrada. Não entrega nada.
+  mailpit:
+    image: axllent/mailpit:v1.35
+    ports:
+      - "8025:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   cms-api:
     build: ../starti-cms-api
@@ -72,3 +138,4 @@ services:
 
 volumes:
   db-data:
+  rabbitmq-data:

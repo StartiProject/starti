@@ -1,5 +1,7 @@
 # Sprint 2: design
 
+**Navegação:** [Visão da sprint](README.md) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md)
+
 ## Decisões (cada uma vira um ADR)
 
 | ADR | Decisão | Alternativa descartada | Por quê |

@@ -19,6 +19,20 @@ Sprint 5 (regra do doc de estratégia: nada fora do MVP antes da semana 12).
   das Sprints 2 e 3, que acharam defeitos de tela que os testes de unidade não pegavam. Cuidar do rate limiting do
   login (retro da Sprint 3).
 
+## Diagnóstico e recomendação
+
+Vindos do teste da Sprint 4 no iPhone, feito pelo Product Owner na review (2026-12-23).
+
+- **Diagnóstico v2: mais perguntas por dimensão e calibração da recomendação.** Hoje são 15 perguntas, mas só 11
+  pontuam, pouco mais de 2 por dimensão. O sinal fica fraco: no teste, o perfil saiu equilibrado e a melhor trilha
+  ficou com afinidade 49, abaixo do mínimo de 60, e veio uma trilha só. Escopo: um `content/diagnostico/v2.yaml` no
+  `starti-api` com mais perguntas que pontuam e pesos revistos (a v1 não muda, ADR 0010), e a revisão do limite
+  `MinimumAffinity` e do vínculo das trilhas com as dimensões (`content/trilhas`), conferidos com perfis de exemplo.
+  Cuidar do tempo de resposta (hoje cerca de 5 minutos).
+- **O que vem depois de escolher a trilha.** A jornada para na escolha: o Início mostra "Sua trilha: …" e mais nada.
+  Até o plano de 30 dias existir (épico Plano e demo), o app diz à pessoa o próximo passo, por exemplo "Em breve: o
+  seu plano de 30 dias" no Início. Pequeno, no `starti-app`.
+
 ## Experiência do app
 
 - Revisão de UX e design do `starti-app` com padrões atuais: tema e componentes base, revisão das telas (login,
