@@ -2,6 +2,14 @@
 
 Uma pasta por sprint (`sprint-NN-tema`), escrita antes do código e aprovada na Sprint Planning:
 
+- `README.md`: **a visão da sprint, por onde começar a ler.** Traz:
+  - a apresentação: o objetivo e o que será feito;
+  - a Definition of Done da sprint: o que dá para fazer na aplicação quando ela termina;
+  - um painel das histórias;
+  - para cada história, as funcionalidades que ela entrega, com o desenho, a tarefa e a situação;
+  - o que foi entregue, preenchido na review.
+
+  O GitHub mostra esse arquivo ao abrir a pasta.
 - `requirements.md`: Sprint Goal, user stories (US-NN) e critérios de aceite
 - `design.md`: como (decisões viram ADR)
 - `tasks.md`: Sprint Backlog, tarefas pequenas ligadas às user stories

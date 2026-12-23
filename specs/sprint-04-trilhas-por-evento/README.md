@@ -1,15 +1,39 @@
-# Sprint 4: visão por história
+# Sprint 4: trilhas por evento
 
 **Navegação:** Visão da sprint (este) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
 
-**Sprint Goal:** quem conclui o diagnóstico recebe de 1 a 3 trilhas, cada uma com o porquê, e escolhe a que vai seguir.
-O cálculo roda em segundo plano, disparado por um evento numa fila (RabbitMQ). A mesma fila envia o e-mail de
-recuperação de senha.
+**Período:** 2026-12-22 a 2027-01-11 (3 semanas) · **Situação:** em desenvolvimento, 11 de 13 tarefas prontas.
 
-**Período:** 2026-12-22 a 2027-01-11 (3 semanas) · **Situação:** 11 de 13 tarefas prontas.
+## Apresentação
 
-Esta página é a porta de entrada: para cada história, o que ela entrega (as funcionalidades) e onde está cada uma na
-spec. O detalhe fica nos três arquivos da navegação.
+**Objetivo:** quem conclui o diagnóstico recebe de 1 a 3 trilhas, cada uma com o porquê, e escolhe a que vai seguir.
+O cálculo roda em segundo plano, disparado por um evento numa fila (RabbitMQ), e não se perde se a fila cair. A mesma
+fila envia o e-mail de recuperação de senha.
+
+**O que será feito:**
+
+- Recomendação de trilhas a partir do perfil do diagnóstico ([US-23](#us-23-receber-as-trilhas-recomendadas)).
+- Escolha e troca da trilha que a pessoa vai seguir ([US-24](#us-24-escolher-a-minha-trilha)).
+- Recuperação de senha por e-mail ([US-30](#us-30-recuperar-a-senha-por-e-mail)).
+- Mensageria: eventos numa fila, gravados sem perda e processados sem repetir ([EN-06](#en-06-mensageria-com-outbox-e-inbox)).
+- RabbitMQ, o processo Worker e uma caixa de e-mail de teste no compose ([EN-07](#en-07-rabbitmq-worker-e-e-mail-de-teste-no-compose)).
+
+**Fora desta sprint:** o plano de 30 dias, a explicação das trilhas com IA e o envio de e-mail de verdade
+([lista completa](requirements.md#fora-do-escopo-desta-sprint)).
+
+## Definition of Done da sprint
+
+Ao terminar a sprint, na aplicação (`docker compose up`, no navegador e no celular), dá para:
+
+- [ ] Concluir o diagnóstico e ver "Calculando as suas trilhas…" e, em seguida, de 1 a 3 trilhas com o porquê.
+- [ ] Seguir uma trilha, ver "Sua trilha: …" na aba Início e trocar por outra.
+- [ ] Refazer o diagnóstico e receber trilhas novas, com aviso se a trilha atual ficou de fora.
+- [ ] Pedir "Esqueci a senha", receber o e-mail na caixa de teste e trocar a senha pelo link (que só vale uma vez).
+- [ ] Concluir o diagnóstico com o RabbitMQ parado, sem erro, e ver as trilhas quando ele volta.
+- [ ] Ver uma mensagem com falha na fila de falhas (DLQ), no painel do RabbitMQ.
+
+Cada item é um passo do [roteiro da review](requirements.md#critério-de-aceite-da-sprint-para-a-review). Além dele, valem
+os itens da [Definition of Done geral](../../docs/scrum/definition-of-done.md) (testes, CI, versões, review e retro).
 
 ## Painel
 
@@ -102,3 +126,13 @@ teste.
 | Item | Onde | Tarefa | Situação |
 |---|---|---|---|
 | Roteiro do critério de aceite, review e retrospectiva | [Critério de aceite da sprint](requirements.md#critério-de-aceite-da-sprint-para-a-review) | [T13](tasks.md#t13) | ⏳ |
+
+## O que foi entregue
+
+Preenchido na review ([T13](tasks.md#t13)): o que ficou pronto, as versões de cada repositório, as capturas e o link
+para a review e a retrospectiva. Até lá, as mudanças fora do plano ficam anotadas aqui:
+
+- A resposta das trilhas ganhou o nome da trilha atual (`chosenTrailName`), para a aba Início mostrá-la mesmo fora da
+  recomendação nova.
+- YamlDotNet atualizado no `starti-api`: a versão antiga tem uma falha de segurança que quebrava o build.
+- O cliente HTTP do app passou a aceitar resposta de sucesso sem corpo (o `202` do pedido de recuperação).
