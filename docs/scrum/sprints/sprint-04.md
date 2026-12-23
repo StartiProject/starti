@@ -49,8 +49,10 @@ branches da sprint, por um roteiro Playwright num viewport de iPhone 13:
   computador dele, na mesma rede: diagnóstico, trilha recomendada, escolha e troca de senha pelo link do e-mail. Tudo
   funcionou. O Android não foi testado nesta sprint.
 - **Card da trilha (piloto do padrão visual novo):** aprovado pelo Product Owner.
-- **Depois da review:** a entrega do código no `starti-api` e no `starti-app` com o CI verde, e o merge na `main` de
-  cada repositório, que cria as releases.
+- **Fechamento:** merge na `main` dos três repositórios, com as releases v0.5.0 (`starti` e `starti-api`) e v0.3.0
+  (`starti-app`). O CI da API caiu numa regra de análise nova do SDK do GitHub Actions (CA2026, em dois testes que não
+  descartavam o `JsonDocument`), corrigida em seguida. A imagem da API no GHCR não publicou, a mesma falha da release
+  da Sprint 3: as permissões do pacote ficam com o Product Owner.
 
 ### Mudanças em relação ao planejado
 

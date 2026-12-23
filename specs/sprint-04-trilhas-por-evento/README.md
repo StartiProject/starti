@@ -2,7 +2,7 @@
 
 **Navegação:** Visão da sprint (este) · [Requisitos](requirements.md) · [Desenho](design.md) · [Tarefas](tasks.md) · [Review e retrospectiva](../../docs/scrum/sprints/sprint-04.md) · [Marco no GitHub](https://github.com/StartiProject/starti/milestone/5)
 
-**Período:** 2026-12-22 a 2027-01-11 (3 semanas) · **Situação:** ✅ review concluída (falta a entrega e as releases) · **Incremento:** v0.5.0
+**Período:** 2026-12-22 a 2027-01-11 (3 semanas) · **Situação:** ✅ concluída · **Incremento:** v0.5.0
 
 ## Apresentação
 
@@ -145,8 +145,10 @@ teste.
     antes de a API criá-la.
 - **Teste no iPhone (Expo Go):** feito pelo Product Owner; o card de trilha foi aprovado. Dele saíram dois itens no
   Product Backlog: diagnóstico v2 com mais perguntas e o próximo passo depois de escolher a trilha.
-- **Falta para fechar:** a entrega no `starti-api` e no `starti-app` com o CI verde, e os merges na `main`, que criam
-  as releases.
+- **Fechamento:** merge na `main` dos três repositórios em 2026-12-23, com as releases v0.5.0 (`starti` e
+  `starti-api`) e v0.3.0 (`starti-app`). O CI da API caiu numa regra nova do SDK (CA2026, em dois testes) e foi
+  corrigido logo depois. A imagem da API no GHCR não publicou, como já acontecia na Sprint 3: falta ajustar as
+  permissões do pacote.
 - Review e retrospectiva: [`docs/scrum/sprints/sprint-04.md`](../../docs/scrum/sprints/sprint-04.md).
 
 | Trilhas com o porquê | Trilha atual no Início | E-mail no Mailpit | Mensagem na DLQ |
